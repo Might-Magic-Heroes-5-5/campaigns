@@ -420,6 +420,7 @@ The name-to-ID mappings for all in-game objects can be found in the `types.xml` 
 ### C3M5 – Necropolis: Lord of Heresh
 - fix: Godric's Angel trap sometimes did not trigger which broke the main quest line
 - fix: Renegade upgrade type units did not run away from Isabella. Now they are and Godric receives them as True upgrade type reinforcements for the final battle
+- fix: Godric untis with enraged creature ability gained abysmal attack bonus when additional stacks were added by scripts and killed later in combat
 - change: The ambush is more challenging based on game difficulty
 - change: Godric gain his artifacts saved in C1M5 for heroic and impossible difficulty 
 - change: Godric reinforcement mechanic now scales with difficulty level
@@ -974,8 +975,11 @@ Changes that affect quality of dialogue scenes or lore. Credit goes to Rommy and
 ### Maahir's Gambit (SL1)
     - change: Instant travel spell is no longer available on this map.
 ### An Island of One's Own(SL2)
-    - fix: Onslaught heroes were sailing in sea aimlessly, now they will try to conquer the town closest to them and settle there.
-    - fix(cinematics): camera was not properly showing the onslaught arrivals 
+    - fix: Mage Invasion sailors moved aimlessly at sea, now they will try to conquer the town closest to them and settle there.
+	- change: Mage Invasion sailors skill builds and army types are redesigned. There will be additional sailor for each difficulty above normal. Moreover they will be also more challenging on higher difficulties.
+	- change: Mage players have more resources to build armies and fortify towns on higher difficulties.
+    - fix(cinematics): camera was not properly showing the onslaught arrivals
+    - fix(cinematics): Cero T-posing at the conversation with arrivals
 ### A Tear of Ossir (SL3)
     - fix: Signs were broken and mission could not be completed
     - fix(cinematics): Sign 6 dialog camera was not showing conversation participants but was looking at the sky.
