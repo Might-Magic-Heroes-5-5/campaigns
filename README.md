@@ -287,7 +287,7 @@ The name-to-ID mappings for all in-game objects can be found in the `types.xml` 
 
 ### C1M3 – Haven: The Siege
 - fix: Tutorial is available and updated for 5.5
-- change: enemy hero army formula was based on Isabel army size **OR** a flat limit whichever is higher. This allowed for abuse as the limit value was static and quite low. The limit formula is now based on the weeks passed since start and increase faster based on diffiuclty.
+- change: final boss hero army formula allowed for abuse as it depends on Isabel army size **OR** a flat limit which was very low. The limit formula is now based on game weeks passed and its volcity is based on diffiuclty.
 - change: The final enemy is set to onslaught mode, he will charge at player town and target any player heroes along the way
 - new: added Memory Mentor
 - new: Added a commented ambush battle vs necro units (likely leftover by Nival developers). Winning grants a random minor artifact
@@ -298,24 +298,25 @@ The name-to-ID mappings for all in-game objects can be found in the `types.xml` 
 
 ### C1M5 – Haven: The Fall of the King
 - fix: Tutorial is available and updated for 5.5
-- fix: Siege enemy heroes are now in Onslaught mode as they were often wandering around instead of going for player's town.
-- change: "Protect Dunmor" quest - Siege attacks against Dunmor will continue inifinitely (previously were only up to 3) and will stop only when the condition for that has triggered.
+- fix: Siege enemy heroes are now in Onslaught mode as they were often wandering around instead of going for player's town
+- change: level cap increased from 32 to 35
+- change: "Protect Dunmor" quest - Siege attacks against Dunmor will continue inifinitely (previously were only up to 3) and will stop only when the condition for that has triggered
 - change: Agrael and siege heroes build, stats, skills and army depend and increase with game difficulty
 - change: reworked Godric starting level and army
 - change: The guardian of Isabel's prison gain more Pit Lords based on game difficulty
 - change: Dunmor defending army is now stronger and gets even more so on higher game difficulty levels
-- change: "Protect Dunmor" quest - Siege attacks will stop, on normal and hard difficulties - when the Grail is built, on Heroic and Impossible difficulties - when Godric has left.
+- change: "Protect Dunmor" quest - Siege attacks will stop, on normal and hard difficulties - when the Grail is built, on Heroic and Impossible difficulties - when Godric has left
 - change: The garrison blocking the path to Nicolay is now stronger and scales with game difficulty
+
 - new: added Memory Mentor
 - new: increased possible grail spawn locations from 3 to 11
-- change: level cap increased from 32 to 35
 
 ### C2M1 – Inferno: The Betrayal
 - change: Level cap increased from 12 to 35 so Godric can be imported from previous missions
 - change: Final fight vs Erasiel is more challenging on higher difficulties
 - change: Starting bonus choices:
 	- replaced artifact bonus Necklace of the Lion with Cape of the Lion's Mane
-	- increased army bonus Cerberus from 12 to 15
+	- increased army bonus from 12 to 15 Cerberus
 	- replaced army bonus 3 Hell Chargers to 8 Succubus 
 	
 ### C2M2 – Inferno: The Betrayal
@@ -326,54 +327,54 @@ The name-to-ID mappings for all in-game objects can be found in the `types.xml` 
 - change: Veyer final army is now stronger based on game difficulty
 - change: Starting bonus choices:
 	- replaced resource bonus of 3600 gold with artifact bonus Boots of the Swift Journey
-	- increased army bonus Succubus from 8 to 12
+	- increased army bonus from 8 to 12 Succubus
 	
 ### C2M3 – Inferno: The Conquest
 - fix: Druid weekly growth magic did not start unless player captured Wenlan, now that happens on any captured Sylvan town.
 - fix: Player 2 heroes no longer flee battles
 - change: Elven magic spawn count from 4 to random 5-7 stacks, where ancient treant stacks are up from 1 to 3, the stack size formula is:
-	- druids: GetDate(DAY) - 10;
-	- treants: (GetDate(DAY) - 10)/2;
+	- druids: GetDate(DAY) - 10
+	- treants: (GetDate(DAY) - 10)/2
 - change: Increased the strength of monster stacks from druid magic source weekly on impossible game difficulty
 - change: Elder Druids circle fight is now more challenging
 - change: Removed Inferno town build restrictions. Town can be fully built.
-- change: Ynthil has been developed further and can recruit any unupgraded units. Gilraen will recruit and upgrade those once he's enabled to move freely at the start of 2nd month.
+- change: Ynthil is more developed and alow recruiting any unupgraded units so Gilraen will recruit/upgrade those once he becomes active
 - change: Gilraen skills, spells and army are now more challenging based on game difficulty
-- new: Added Memory Mentor
 - change: Starting bonus choices:
 	- replaced army bonus of 2 Pit Fiends with 3 Pit Lords
-	- increased army bonus Horned Overseers from 36 to 48
+	- increased army bonus from 36 to 48 Horned Overseers
 	- replaced army bonus of 4 Hell Stallion with 12 Succubus Mistress
+- new: Added Memory Mentor
 	
 ### C2M4 – Inferno: The Ship
 - fix: Erewel stopped being reinforced after week 4
 - change: Increased the quantity of various stacks throughout the map that will join the player
 - change: Mines around Erewel are owned by the enemy Sylvan player at the start of the game
 - change: Erewel town is fully developed and reinforcements are now more challenging on higher difficulties
-- change: Garnissons are more chalenging on higher difficulties
+- change: garrisons are more chalenging on higher difficulties
 - change: Aglan, Giladan and Hallin enemy towns are better developed (scale with difficulty)
 - change: Enemy Sylvan heroes (Dirael, Wyngaal, Alaron) stats and starting army are now more challenging
 - change: Dirael and Wyngaal will respawn and be more agressive towards the player on higher difficulty levels
 - change: Inferno enemy hero Erasiel stats and army are now more challenging
 - change: Bone Dragons stack size defending the underground garnission scale with difficulty
-- new: Added Memory Mentor
 - change: Starting bonus choices:
 	- replaced army bonus of 10 Druids with 20 Master Hunters
 	- increased resource bonus of 20 Wood to 10 Wood, 10 Ore, 5 Mercury, 5 Crystal, 5 Sulfur, 5 Gems, 5000 Gold
 	- replaced resource bonus of 6000 for artifact bonus Ring of the Broken Will
+- new: Added Memory Mentor
 
 ### C2M5 – Inferno: Agrael's Decision
 - change: The creature stack defending Tieru bridge scales with difficulty
 - change: The creature stack defending the Cartographer scales with difficulty
-- new: Added War Machine factory on the map
 - change: Starting bonus choices:
-	- increased army bonus of Succubus Mistress from 4 to 16
+	- increased army bonus from 4 to 16 Succubus Mistress
 	- replaced army bonus of 12 Hell Hounds with artifact bonus Crest of the Legion 
 	- replaced artifact bonus of Sextant of the Sea Elves with War Drums of the Legion
+- new: Added War Machine factory on the map
 
 ### C3M1 – Necropolis: The Temptation
 - fix: Enemy hero Amin did not patrol the map as inteneded
-- change: Academy heroes tracking works on all difficulties (was heroic and impossible) but their detection range is now shorter on lower difficulties (from 0/0/13/15 to 8/10/12/14).
+- change: The two Academy hunter heroes now hunt on all difficutles and have their detection range from 0/0/13/15 to 8/10/12/14 based on difficulty
 - change: Level cap increased from 12 to 35 so Godric can be imported from previous missions
 - change: Mardigo has Expert Light skill and his army is more challenging on higher difficulties
 - change: Starting bonus choice set from 20 Skeletons, Breastplate of Eldritch Might, Curse spell to 30 Skeletons, Helm of Chaos, Rupture spell
@@ -393,12 +394,12 @@ The name-to-ID mappings for all in-game objects can be found in the `types.xml` 
   - Nathir - destro spells + Irresistible Magic skill
 - change: Level cap increased from 24 to 35 so Godric can be imported from previous missions
 - change: Starting bonus choices:
-	- increased army bonus Liches from 2 to 5
-	- increased army bonus Wights from 1 to 2
+	- increased army bonus from 2 to 5 Liches
+	- increased army bonus from 1 to 2 Wights
 	
 ### C3M3 – Necropolis: The Invasion
 - fix: Sometimes player heroes were not granted Cloak of Death's Shadow when visiting Bahiyaa
-- change: Level cap increased from 32 to 40.
+- change: Level cap increased from 32 to 40
 - change: Cloak of Death's Shadow and Staff of the Netherworld are given only when Markal visits Ziyad and Bahiyaa instead of any player hero. That is reflected in quests description
 - change: Lorekeep build level is now unrestricted
 - change: Newpost magic guild limit increased from 3 to 5
@@ -413,8 +414,8 @@ The name-to-ID mappings for all in-game objects can be found in the `types.xml` 
 - change: Cyrus skills reworked, he will gain more of them as well as his army will be more challenging on higher game difficulty
 - new: Added Hill Fort
 - change: Starting bonus choices:
-	- increased army bonus Spectres from 20 to 30
-	- increased army bonus Liches from 4 to 7
+	- increased army bonus from 20 to 30 Spectres
+	- increased army bonus from 4 to 7 Liches
 	- replaced spell bonus Hypnotize with Vampirism
 
 ### C3M5 – Necropolis: Lord of Heresh
@@ -430,13 +431,13 @@ The name-to-ID mappings for all in-game objects can be found in the `types.xml` 
 - change: All mines are now guarded from start
 - new: Added Memory Mentor
 - change: Starting bonus choices:
-	- increased army bonus Liches from 4 to 7
+	- increased army bonus from 4 to 7 Liches
 	- replaced artifact bonus Cape of Lion's Mane with Sack of Endless Gold
 
 ### C4M1 – Dungeon: The Clanlord
 - change: Level cap raised from 14 to 18
-- change: Improved army power of some contestants (Erina, Vayshan,Yrbeth). They also scale based on difficulty.
-- change: When Raelag win the competition and take the ring he also gains 500 xp.
+- change: Improved army power of some contestants (Erina, Vayshan,Yrbeth) and in addition also scales based on difficulty
+- change: When Raelag win the competition and take the ring he also gains 500 xp
 - change: Starting bonus choices:
 	- increased army bonus from 7 to 15 Assasins
 	- increased resource bonus from 10 ore to 10 wood, 10 ore
@@ -449,7 +450,7 @@ The name-to-ID mappings for all in-game objects can be found in the `types.xml` 
 	- increased resource bonus from 4400 gold to 5000 gold, 10 wood, 10 ore, 5 mercury, 5 crystal, 5 sulfur and 5 gems
 	- replaced artifact bonus Boots of the Swift Journey with Crown of Sar-Issus
 	- replaced army bonus 10 Minotaur guards with 30 Blood Furies
-- change: Enemy heroes and garnisson strongholds are more challenging based on difficulty
+- change: Enemy heroes and garrison strongholds are more challenging based on difficulty
 - change: The messenger heroes that try to call Soulscar reinforcements are more experienced on higher game difficulty
 - change: Prisoner hero Vladimir comes with a better build and more troops
 - change: town Virbeth has Trade Guild
@@ -460,16 +461,15 @@ The name-to-ID mappings for all in-game objects can be found in the `types.xml` 
 ### C4M3 – Dungeon: The Cultists
 - fix: Red AI player (Inferno) heroes are now in Onslaught mode, they will charge at player towns and heroes instead of wandering around the map
 - fix: Red AI player (Inferno) heroes sometimes froze and stopped moving till end of the game
-- fix: Blue AI player (Dungeon) and Red AI player (Inferno) heroes were fleeing midcombat. Now they will fight to the very end.
 - fix: multiple MMH55 script bugs frequently caused engine crash and prevented mission objectives from completion
 - fix: Shadya artifacts were not transferred from the previous mission
-- change: Enemy hero Sorgal relpaced with Yrwanna due to lore reasons (mentioned in conversations)
 - change: Level cap raised from 32 to 40
+- change: Replaced enemy hero Sorgal with Yrwanna due to lore incombatibility (mentioned in conversations)
 - change: The enemy garrison is more challenging on higher game difficulty
-- change: Lethos is now town defender and has redesigned skillset, his army is more challenging on higher game difficulty. His town is also more fortified.
+- change: Lethos is now town defender, has redesigned skillset,  more fortified town and more challenging army on higher game difficulty
 - change: Graal build will be built in Sorfail on hard and imposisble difficulty
-- change: The game will start with the 4 mines around Sorfail being owned by the Soulscar player.
-- change: Other Soulscar heroes have a specific skill build which becomes more developed on higher game difficulty. They army will be more powerful as well.
+- change: The game will start with the 4 mines around Sorfail being owned by the Soulscar player
+- change: Other Soulscar heroes have specific skill and army builds which are more developed and stronger on higher game difficulty
 - new: Added Memory Mentor
 
 ### C4M4 – Dungeon: The March
@@ -481,8 +481,8 @@ The name-to-ID mappings for all in-game objects can be found in the `types.xml` 
 - change: The stack of minotaur that can join the player has been buffed 
 - change: Starting bonus choices:
 	- replaced artifact bonus Ring of Lightning protection with Ring of Celerity
-	- increased army bonus Assassins from 14 to 30
-	- increased army bonus Minotaurs from 8 to 15
+	- increased army bonus from 14 to 30 Assassins
+	- increased army bonus from 8 to 15 Minotaurs
 - new: Raelag gets a level up when he finds the key
 - new: Raelag gets a level up when he escapes the Labyrinth
 
@@ -507,12 +507,13 @@ The name-to-ID mappings for all in-game objects can be found in the `types.xml` 
 - fix: Orson onslaught hero could not spawn and attack because he was already present on map
 - fix: Onslaught heroes did not attack or rarely attack any posts due to bug into ToE engine
 - change: Level cap from 14 to 18
-- change: Biara experience and army is now more challenging based on game difficulty. Her level changed from 14/14/14/14 to 12/14/16/18.
+- change: Biara starting levelfrom 14/14/14/14 to 12/14/16/18 based on game diffuclty
+- change: Biara army is more challenging on higher game difficulty
 - change: Findan starting army has more shooters an he also starts with Ballista
 - change: On difficulty above normal the player cannot build Castle fortification in town
 - change: Starting bonus choices:
 	- replaced army bonus of 2 Elder Druids with 18 War Dancers 
-	- increased army bonus of Master Hunters from 4 to 9
+	- increased army bonus from 4 to 9 Master Hunters
 	- replaced resource bonus of 5 crystals with artifact bonus Ankh of the Saint
 
 ### C5M2 – Sylvan: The Emerald Ones
@@ -526,7 +527,7 @@ The name-to-ID mappings for all in-game objects can be found in the `types.xml` 
 - change: Starting bonus choices:
 	- replaced spell bonus Wasp Swarm with artifact bonus Crest of the Legion
 	- replaced army bonus of 12 sprites with 3 Ancient Treants
-	- increased army bonus of Hunters from 4 to 20
+	- increased army bonus from 4 to 20 Hunters
 
 ### C5M3 - Sylvan: The Defense
 - fix: Purple player oslaught heroes sometimes did not appear and attack Syris Thalla
@@ -542,22 +543,22 @@ The name-to-ID mappings for all in-game objects can be found in the `types.xml` 
 - change: Teal player heroes Orson and Zoltan are more challenging on higher game difficulty
 - change: Buffed Anwen during the first siege as the new combat AI made the siege even more dire for the human player
 - change: Starting bonus choices:
-	- increased army bonus of Silver Unicorns from 2 to 10
+	- increased army bonus from 2 to 10 Silver Unicorns
 	- replaced artifact bonus Tarrot Deck with Dragon Bone Greaves
 	- replaced army bonus of 20 sprites with artifact bonus Horn of the Legion
 - new: Once Findan capture Syris Thalla the player gets Jenova as prize
 - new: Added Memory Mentor
 
 ### C5M4 - Sylvan: The Archipelago
-- new: Added Memory Mentor
-- new: added a naval fight ( originally prepared by Nival but was never introduced in the scenario )
 - change: Most neutral stacks have their size increased (reverted to original numbers from Vanilla 1.0 version); moreover, some of them have secondary tacks which will become stronger on higher game diffculty.
 - change: Inferno heroes have been reworked (Jezebeth and Biara are closer to what they were in Vanilla) and their armies are now stronger and will be more challenging on higher game difficulty
 - change: "Collect Artifacts" quest experience rewards for each collected artifact from 5k,10k,15k,20k to 5k,10k,15k,20k/10k,15k,20k,25k/15k,20k,25k,30k/20k,25k,30k,35k based on game difficulty
 - change: Starting bonus choices:
 	- replaced army bonus of 12 War Dancers with spell bonus Celestial shield
-	- increased army bonus of Master Hunters from 8 to 22
+	- increased army bonus from 8 to 22 Master Hunters
 	- replaced army bonus of 6 Druids with artifact bonus Shield of Crystal Ice 
+- new: Added Memory Mentor
+- new: added a naval fight which originally staged by Nival but was never introduced
 
 ### C5M5 - Sylvan: The Vampire Lord
 - fix: Nikolai occasionally transferred his army to other heroes due to AI not considering him the main player hero.
@@ -593,12 +594,12 @@ The name-to-ID mappings for all in-game objects can be found in the `types.xml` 
 - change: Enemy hero Zoltan is more experienced on higher game difficulties
 - change: Angel creature stack guarding Lorekeep island from the left side now grows every week
 - change: removed building construction restrictions for Newpost town
-- new: Lorekeep is now fully developed and has a town defender hero - Thant. His army power scales with game difficulty.
-- new: Added Memory Mentor
 - change: Starting bonus choices:
 	- replaced spell bonus of Cleansing with Firewall
 	- replaced army bonus of 9 Iron Golems with artifact bonus Ancient Tome
-	- replaced artifact bonus of Breastplate of Eldritch Might with Dragon Eye Ring 
+	- replaced artifact bonus of Breastplate of Eldritch Might with Dragon Eye Ring
+- new: Lorekeep is now fully developed and has a town defender hero - Thant. His army power scales with game difficulty
+- new: Added Memory Mentor
 
 ### C6M3 - Academy: The Triumvirate
 - fix: final Markal fight (vs Findan) used dummy Markal hero instead of the one importred from C3M5
@@ -608,7 +609,6 @@ The name-to-ID mappings for all in-game objects can be found in the `types.xml` 
 - change: enemy player 2 heroes army is more challenging on higher game difficulty
 - change: First garrison army increased by 30% and in addition 250 angels and 500 cavalery units are added who will abandon garrison when it is captured by Godric
 - change: Exchanged Razzak hero with Vittorio, as at the time Griffin empire is at war with the Mages
-- new: Enemy player 2 gets undead hero Lucretia ( griffin and undeads fight side by side under Markal control). She gains the same exp and stats as others but no extra units. After the player meets Findan, Lucretia becomes an onslaught hero and gains more vampires based on difficulty (150/250/500/750)
 - change: Experience gained by Zehir for various tasks:
 	- freeing Godric from 1532 to an amount-to-level up
 	- meeting Findan from 1473 to 30000
@@ -621,19 +621,29 @@ The name-to-ID mappings for all in-game objects can be found in the `types.xml` 
 - change: Starting bonus choices:
 	- replaced spell bonus of Endurance with Hypnotize
 	- replaced army bonus of 4 Rakshasas with 8 Rakshasa Rajas
-	- replaced artifact bonus Staff of Grand Vizier has been replaced with artifact Scale Mail of Enlightenment
+	- replaced artifact bonus of Staff of Grand Vizier has been replaced with artifact Scale Mail of Enlightenment
+- new: Enemy player 2 gets undead hero Lucretia ( griffin and undeads fight side by side under Markal control). She gains the same exp and stats as others but no extra units. After the player meets Findan, Lucretia becomes an onslaught hero and gains more vampires based on difficulty (150/250/500/750)
 
 ### C6M4 - Academy: The Alliance
 - fix: archer dwelling (at 150,148) could not transport units via caravan due to terrain block
-- new: Added Memory Mentor
+- change: level cap increased from 40 to 99
 - change: Isabel army size significantly increased and is based on difficulty
 - change: All enemy garrisons are significantly stronger
+- change: Starting bonus choices:
+	- replaced spell bonus of Shadow Image with artifact bonus War Drums of the Legion
+	- replaced army bonus of 4 Treants with artifact bonus Admiral's Hat
+	- replaced artifact bonus of Shield of the Crystal Ice with artifact Staff of the Netherworld
+- new: Added Memory Mentor
 
 ### C6M5 - Academy: Zehir's Hope
-- new: Added Hill Fort on the map and the player starts with 500000 gold so he can swap army alternative upgrades.
 - change: Reworked Biara and Sovereign fights, they are significantly stronger on higher difficulties.
 - change: Buffed Godric's army as his army value was considerably lower then the other heroes.
 - change: Increased Magic Wall health from 500 to 750
+- change: Starting bonus choices:
+	- replaced spell bonus of Earthquake with artifact bonus Tome of Light
+	- increased army bonus from 2 to 6 Titans
+	- replaced artifact bonus of Dragon Scale Armor of the Dragon Gods
+- new: Added Hill Fort on the map and the player starts with 500000 gold so he can swap army alternative upgrades.
 
 ### A1C1M1 - Freyda: Rebels
 - fix: Overlapping messages during troop desertion made them unreadable
