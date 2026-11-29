@@ -514,10 +514,13 @@ OBJECTIVES = {
 	eventManager = function()
 		if OBJECTIVES.date >= OBJECTIVES.eventManager_day then
 			if OBJECTIVES.date >= OBJECTIVES.eventManager_riderActivation and IsHeroAlive(EnemyHero2) == nil then
+				print("time for a rider...");
 				EnemyHero2 = A2S3_RIDERS[A2S3_RIDERS.current];
+				print("rider: ",EnemyHero2);
 				for town, coords in A2S3_ENEMY_TOWNS do
 					if GetObjectOwner(town) == PLAYER_2 then
 						DeployReserveHero(EnemyHero2, coords[1], coords[2], coords[3]);
+						print("Deployed at ",coords);
 						ride_target();
 						A2S3_RIDERS.current = math.mod(A2S3_RIDERS.current, 4) + 1;
 						OBJECTIVES.eventManager_riderActivation = OBJECTIVES.date + 14;
