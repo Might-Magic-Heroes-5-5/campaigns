@@ -20,6 +20,28 @@
 					<Type>E_BONUS_CREATURE</Type>
 					<BonusArmy>
 						<Creature>CREATURE_AXE_THROWER</Creature>
+						<Count>20</Count>
+					</BonusArmy>
+					<BonusArtifactID>ARTIFACT_NONE</BonusArtifactID>
+					<BonusResources>
+						<Wood>0</Wood>
+						<Ore>0</Ore>
+						<Mercury>0</Mercury>
+						<Crystal>0</Crystal>
+						<Sulfur>0</Sulfur>
+						<Gem>0</Gem>
+						<Gold>0</Gold>
+					</BonusResources>
+					<BonusSpellID>SPELL_NONE</BonusSpellID>
+					<Building>TB_TOWN_HALL</Building>
+				</Item>
+				<Item>
+					<Target>
+						<Hero/>
+					</Target>
+					<Type>E_BONUS_CREATURE</Type>
+					<BonusArmy>
+						<Creature>CREATURE_BLACKBEAR_RIDER</Creature>
 						<Count>15</Count>
 					</BonusArmy>
 					<BonusArtifactID>ARTIFACT_NONE</BonusArtifactID>
@@ -41,30 +63,8 @@
 					</Target>
 					<Type>E_BONUS_CREATURE</Type>
 					<BonusArmy>
-						<Creature>CREATURE_BEAR_RIDER</Creature>
-						<Count>10</Count>
-					</BonusArmy>
-					<BonusArtifactID>ARTIFACT_NONE</BonusArtifactID>
-					<BonusResources>
-						<Wood>0</Wood>
-						<Ore>0</Ore>
-						<Mercury>0</Mercury>
-						<Crystal>0</Crystal>
-						<Sulfur>0</Sulfur>
-						<Gem>0</Gem>
-						<Gold>0</Gold>
-					</BonusResources>
-					<BonusSpellID>SPELL_NONE</BonusSpellID>
-					<Building>TB_TOWN_HALL</Building>
-				</Item>
-				<Item>
-					<Target>
-						<Hero/>
-					</Target>
-					<Type>E_BONUS_CREATURE</Type>
-					<BonusArmy>
 						<Creature>CREATURE_BERSERKER</Creature>
-						<Count>7</Count>
+						<Count>10</Count>
 					</BonusArmy>
 					<BonusArtifactID>ARTIFACT_NONE</BonusArtifactID>
 					<BonusResources>
@@ -118,7 +118,7 @@
 						<Creature>CREATURE_UNKNOWN</Creature>
 						<Count>0</Count>
 					</BonusArmy>
-					<BonusArtifactID>ARTIFACT_VALORIOUS_ARMOR</BonusArtifactID>
+					<BonusArtifactID>ARTIFACT_RING_OF_MACHINE_AFFINITY</BonusArtifactID>
 					<BonusResources>
 						<Wood>0</Wood>
 						<Ore>0</Ore>
@@ -135,12 +135,12 @@
 					<Target>
 						<Hero/>
 					</Target>
-					<Type>E_BONUS_RESOURCE</Type>
+					<Type>E_BONUS_ARTIFACT</Type>
 					<BonusArmy>
 						<Creature>CREATURE_UNKNOWN</Creature>
 						<Count>0</Count>
 					</BonusArmy>
-					<BonusArtifactID>ARTIFACT_NONE</BonusArtifactID>
+					<BonusArtifactID>ENDLESS_SACK_OF_GOLD</BonusArtifactID>
 					<BonusResources>
 						<Wood>0</Wood>
 						<Ore>0</Ore>
@@ -148,7 +148,7 @@
 						<Crystal>0</Crystal>
 						<Sulfur>0</Sulfur>
 						<Gem>0</Gem>
-						<Gold>3000</Gold>
+						<Gold>0</Gold>
 					</BonusResources>
 					<BonusSpellID>SPELL_DISPEL</BonusSpellID>
 					<Building>TB_TOWN_HALL</Building>
@@ -159,7 +159,7 @@
 					</Target>
 					<Type>E_BONUS_CREATURE</Type>
 					<BonusArmy>
-						<Creature>CREATURE_BLACKBEAR_RIDER</Creature>
+						<Creature>CREATURE_FLAME_MAGE</Creature>
 						<Count>6</Count>
 					</BonusArmy>
 					<BonusArtifactID>ARTIFACT_NONE</BonusArtifactID>
@@ -211,7 +211,7 @@
 					<Type>E_BONUS_CREATURE</Type>
 					<BonusArmy>
 						<Creature>CREATURE_AXE_THROWER</Creature>
-						<Count>20</Count>
+						<Count>30</Count>
 					</BonusArmy>
 					<BonusArtifactID>ARTIFACT_NONE</BonusArtifactID>
 					<BonusResources>
@@ -235,7 +235,7 @@
 						<Creature>CREATURE_UNKNOWN</Creature>
 						<Count>0</Count>
 					</BonusArmy>
-					<BonusArtifactID>ARTIFACT_OGRE_CLUB</BonusArtifactID>
+					<BonusArtifactID>ARTIFACT_CROWN_OF_LEADER</BonusArtifactID>
 					<BonusResources>
 						<Wood>0</Wood>
 						<Ore>0</Ore>
@@ -267,7 +267,7 @@
 						<Gem>0</Gem>
 						<Gold>0</Gold>
 					</BonusResources>
-					<BonusSpellID>SPELL_ICE_BOLT</BonusSpellID>
+					<BonusSpellID>SPELL_RESURRECT</BonusSpellID>
 					<Building>TB_TOWN_HALL</Building>
 				</Item>
 			</Bonuses>
@@ -410,12 +410,12 @@
 					<Target>
 						<Hero/>
 					</Target>
-					<Type>E_BONUS_RESOURCE</Type>
+					<Type>E_BONUS_ARTIFACT</Type>
 					<BonusArmy>
 						<Creature>CREATURE_UNKNOWN</Creature>
 						<Count>0</Count>
 					</BonusArmy>
-					<BonusArtifactID>ARTIFACT_NONE</BonusArtifactID>
+					<BonusArtifactID>HORN_OF_PLENTY</BonusArtifactID>
 					<BonusResources>
 						<Wood>0</Wood>
 						<Ore>0</Ore>
@@ -423,7 +423,7 @@
 						<Crystal>0</Crystal>
 						<Sulfur>0</Sulfur>
 						<Gem>0</Gem>
-						<Gold>5000</Gold>
+						<Gold>0</Gold>
 					</BonusResources>
 					<BonusSpellID>SPELL_NONE</BonusSpellID>
 					<Building>TB_TOWN_HALL</Building>
@@ -437,7 +437,7 @@
 						<Creature>CREATURE_UNKNOWN</Creature>
 						<Count>0</Count>
 					</BonusArmy>
-					<BonusArtifactID>ARTIFACT_DWARVEN_SMITHY_HUMMER</BonusArtifactID>
+					<BonusArtifactID>ARTIFACT_RES_SULPHUR</BonusArtifactID>
 					<BonusResources>
 						<Wood>0</Wood>
 						<Ore>0</Ore>
@@ -454,12 +454,12 @@
 					<Target>
 						<Hero/>
 					</Target>
-					<Type>E_BONUS_SPELL</Type>
+					<Type>E_BONUS_ARTIFACT</Type>
 					<BonusArmy>
 						<Creature>CREATURE_UNKNOWN</Creature>
 						<Count>0</Count>
 					</BonusArmy>
-					<BonusArtifactID>ARTIFACT_NONE</BonusArtifactID>
+					<BonusArtifactID>ARTIFACT_UPG_HM3</BonusArtifactID>
 					<BonusResources>
 						<Wood>0</Wood>
 						<Ore>0</Ore>
@@ -469,7 +469,7 @@
 						<Gem>0</Gem>
 						<Gold>0</Gold>
 					</BonusResources>
-					<BonusSpellID>SPELL_RESURRECT</BonusSpellID>
+					<BonusSpellID>SPELL_NONE</BonusSpellID>
 					<Building>TB_TOWN_HALL</Building>
 				</Item>
 			</Bonuses>

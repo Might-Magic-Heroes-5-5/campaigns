@@ -287,7 +287,7 @@ The name-to-ID mappings for all in-game objects can be found in the `types.xml` 
 
 ### C1M3 – Haven: The Siege
 - fix: Tutorial is available and updated for 5.5
-- change: final boss hero army formula allowed for abuse as it depends on Isabel army size **OR** a flat limit which was very low. The limit formula is now based on game weeks passed and its volcity is based on diffiuclty.
+- change: final boss hero army formula allowed for abuse as it depends on Isabel army size **OR** a flat limit which was very low. The new limit formula is based on game weeks passed with volcity based on diffiuclty.
 - change: The final enemy is set to onslaught mode, he will charge at player town and target any player heroes along the way
 - new: added Memory Mentor
 - new: Added a commented ambush battle vs necro units (likely leftover by Nival developers). Winning grants a random minor artifact
@@ -400,12 +400,12 @@ The name-to-ID mappings for all in-game objects can be found in the `types.xml` 
 ### C3M3 – Necropolis: The Invasion
 - fix: Sometimes player heroes were not granted Cloak of Death's Shadow when visiting Bahiyaa
 - change: Level cap increased from 32 to 40
-- change: Cloak of Death's Shadow and Staff of the Netherworld are given only when Markal visits Ziyad and Bahiyaa instead of any player hero. That is reflected in quests description
+- change: Cloak of Death's Shadow and Staff of the Netherworld are given only when Markal visits Ziyad and Bahiyaa instead of any player hero
 - change: Lorekeep build level is now unrestricted
 - change: Newpost magic guild limit increased from 3 to 5
 - change: Removed the tavern in Al-Safir to prevent enemy from hiring heroes in that town
 - change: The 3 garrisons outside Al-Safir are more chalenging on higher difficulties. Moreover, in the 1st garrison, the unupgraded units become upgraded, while in the 2nd, the units become alternative upgrade
-- change: More heroes will be available to the Academy player on higher difficulty levels (heroic +1, impossible +2).
+- change: More heroes will be available to the Academy player on higher difficulty levels (heroic +1, impossible +2)
 - change: Sylvan player hero Talanar and Academy player heroes get more stats, skills and army based on game difficulty
 - new: Added Memory Mentor
 
@@ -420,7 +420,7 @@ The name-to-ID mappings for all in-game objects can be found in the `types.xml` 
 
 ### C3M5 – Necropolis: Lord of Heresh
 - fix: Godric's Angel trap sometimes did not trigger which broke the main quest line
-- fix: Renegade upgrade type units did not run away from Isabella. Now they are and Godric receives them as True upgrade type reinforcements for the final battle
+- fix: Renegade upgrade type units did not run away from Isabella. Now they are and Godric receives them as True upgrade type reinforcements for the final battle.
 - fix: Godric untis with enraged creature ability gained abysmal attack bonus when additional stacks were added by scripts and killed later in combat
 - change: The ambush is more challenging based on game difficulty
 - change: Godric gain his artifacts saved in C1M5 for heroic and impossible difficulty 
@@ -617,7 +617,7 @@ The name-to-ID mappings for all in-game objects can be found in the `types.xml` 
    - Dwellings: T1, T2, T3, T4, T5 built up to level 1 (provide non upgraded units).
    - Magic Guilds from level 0 to 3
    - Common buildings: Village is now Town Hall, added Marketplace, added Blacksmith, Taverns cannot be built.
-- change: Markal fights are now more challenging, scale with game difficulty and time passed.
+- change: Markal fights are now more challenging, scale with game difficulty and time passed
 - change: Starting bonus choices:
 	- replaced spell bonus of Endurance with Hypnotize
 	- replaced army bonus of 4 Rakshasas with 8 Rakshasa Rajas
@@ -636,68 +636,86 @@ The name-to-ID mappings for all in-game objects can be found in the `types.xml` 
 - new: Added Memory Mentor
 
 ### C6M5 - Academy: Zehir's Hope
-- change: Reworked Biara and Sovereign fights, they are significantly stronger on higher difficulties.
-- change: Buffed Godric's army as his army value was considerably lower then the other heroes.
+- change: Reworked Biara and Sovereign fights, they are significantly stronger on higher difficulties
+- change: Buffed Godric's army as his army value was considerably lower then the other heroes
 - change: Increased Magic Wall health from 500 to 750
 - change: Starting bonus choices:
 	- replaced spell bonus of Earthquake with artifact bonus Tome of Light
 	- increased army bonus from 2 to 6 Titans
 	- replaced artifact bonus of Dragon Scale Armor of the Dragon Gods
-- new: Added Hill Fort on the map and the player starts with 500000 gold so he can swap army alternative upgrades.
+- new: Added Hill Fort on the map and the player starts with 500000 gold so he can swap army alternative upgrades
 
 ### A1C1M1 - Freyda: Rebels
 - fix: Overlapping messages during troop desertion made them unreadable
 - change: level cap increased from 12 to 15
-- change: Freyda starting army increased
+- change: Freyda starting army increased and is always unupgraded
 - change: Caldwell and Randell enemy hero armies are now more challenging on higher difficulties
+- new: Starting bonus choices:
+	- army bonus of 1 Paladin
+	- army bonus of 10 marksman
+	- army bonus of 4 Royal Griffins
 
 ### A1C1M2 - Freyda: The Suspicion
 - change: final inferno attack is now more challenging on higher difficulties
+- new: Starting bonus choices:
+	- replaced artifact bonus Armor of Valor with Cape of the Lion's Mane
+	- increased resources bonus from 5000 to 8000 gold
 
 ### A1C1M3 - Freyda: Duncan
-- new: Teal enemy player now has a layered defense by a triage of heroes and garrisons and Duncan sits at the very core if it. Enemy armies are stronger on higher game difficulty.
-- fix: Teal enemy player sabotage groups against Freyda was not working as intended. Now town recruits will desert, mines will get stolen, rebel forces will appear on map to block pathing.The chance to get one mine stolen at the start of the day (5%/6%/8%/10% per owned mine by the player).
+- fix: Teal enemy player sabotage groups were not working as intended. Now town recruits will desert, mines will get stolen, rebel forces will appear on map to block pathing. The chance to get one mine stolen at the start of the day (5%/6%/8%/10% per owned mine by the player)
 - change: level cap increased from 28 to 30
 - change: Duncan town is now more fortified
-- change: Inferno ambushes are now more challenging on higher difficulty levels.
+- change: Inferno ambushes are now more challenging on higher difficulty levels
+- new: Teal enemy player now has a layered defense by a triage of heroes and garrisons and Duncan sits at the very core if it. Enemy armies are stronger on higher game difficulty
 
 ### A1C1M4 - Freyda: Negotiations
 - new: Added Memory Mentor
 
 ### A1C1M5 - Freyda: The Choice
-- new: Added Memory Mentor
 - change: Once you free Duncan he will gain exp to reach level 30.
 - change: Starting Freyda's army is now stronger considering the 80% of the size required to go to Thor Hrall in previous mission (same for all difficulties)
-- change: Red Heaven player hero Lorenzo is deployed at Castlegate, with a role of town defender. His level depends on game difficulty.
-- change: Red Heaven player hero Andreas level and army power depend on game difficulty. 
-- change: Teal Heaven player heroes Klaus and Rutger levels depend on game difficulty.
-- change: Mission final naval combat is now more challenging on higher difficulty levels.
+- change: Red Heaven player hero Lorenzo is deployed at Castlegate, with a role of town defender. His level depends on game difficulty
+- change: Red Heaven player hero Andreas level and army power depend on game difficulty
+- change: Teal Heaven player heroes Klaus and Rutger levels depend on game difficulty
+- change: Mission final naval combat is now more challenging on higher difficulty levels
+- new: Added Memory Mentor
 
 ### A1C2M1 - Wulfstan: The Borderzone
-- change: Starting bonus set from 15 defenders, 5 bears, 5 berserkers to 15 axe throwers, 10 bears, 7 berserkers.
 - change: Raised level cap from 14 to 20
-- change: Red Heaven onslaught waves have been redesigned and are more challenging on higher difficulties.
+- change: Red Heaven onslaught waves have been redesigned and are more challenging on higher difficulties
+- change: Starting bonus choices:
+	- increased army bonus from 15 Defenders to 20 Skirmishers
+	- replaced army bonus of 5 Bear Riders with 15 Blackbear Riders
+	- increased army bonus from 5 to 10 Bersekers
 
 ### A1C2M2 - Wulfstan: The Ambush
-- change: Enemy hero leading the final attack is more challenging on higher game difficulty.
-- change: Lich stack with hidden army at Dungeon entry is more challenging on higher game difficulty.
-- change: Raised level cap from 22 to 25.
+- change: Enemy hero leading the final attack is more challenging on higher game difficulty
+- change: Lich stack with hidden army at Dungeon entry is more challenging on higher game difficulty
+- change: Raised level cap from 22 to 25
+- change: Starting bonus choices:
+	- replaced artifact bonus Armor of Valor with Ring of Machine Affinity
+	- replaced resource bonus 3000 gold with artifact bonus Sack of Endless Gold
+	- replaced army bonus of 6 Blackbear Riders replaced with 6 Rune Patriarchs
 - new: Added Memory Mentor
 
 ### A1C2M3 - Wulfstan: The Guerrillas
 - fix: Enemy hero Andreas did not patrol the underground as intended
-- fix: Quest Caravan occasionally did not appear which made the mission unable to complete.
-- fix: Asking the underground dwarves to lure enemy hero Andreas made them also joining him on visit instead of getting sacrificed.
-- change: Enemy hero Andreas (patrol) is now more challenging on higher difficulty levels.
-- change: Enemy hero Valeria (town guard) is now more challenging on higher difficulty levels.
-- change: Quest Caravan acompanying army is now more challenging on higher difficulty levels.
+- fix: Quest Caravan occasionally did not appear which made the mission unable to complete
+- fix: Asking the underground dwarves to lure enemy hero Andreas made them also joining him on visit instead of getting sacrificed
+- change: Patroling enemy hero Andreas is now more challenging on higher difficulty levels
+- change: Enemy town defender hero Valeria is now more challenging on higher difficulty levels
+- change: Quest Caravan acompanying army is now more challenging on higher difficulty levels
 - change: Reduced Quest Caravan travel time from 4 days to 7/6/5/4 days based on difficulty level
+- change: Starting bonus choices:
+	- increased army bonus from 20 to 30 Skirmishers
+	- replaced artifact bonus Ogre Club with Crown of Leadership
+	- replaced spell bonus Ice bolt with Resurrection
 - new: Added a Hill Fort that is available to the player
 
 ### A1C2M4 - Wulfstan: Two Brothers
 - fix: Enemy hero interacting with scripted creatures invoked player recruiting dialogue instead of invoking a fight
 - fix: Duncan artifacts from mission A1C1M5 were not loaded
-- change: Torhall final siege combat is now more challenging on higher difficulty levels.
+- change: Torhall final siege combat is now more challenging on higher difficulty levels
 - change: Enemy hero Rolf army is now more challenging on higher difficulty levels.
 - change: Replaced Cartographer with Memory Mentor
 
@@ -705,6 +723,10 @@ The name-to-ID mappings for all in-game objects can be found in the `types.xml` 
 - fix: Duncan artifacts from previous mission were not loaded
 - fix: Dwarven Treasury could not be entered/attacked.
 - change: Laszlo is now is now more challenging on higher difficulty levels and will agressively attack the player as intended
+- change: Starting bonus choices:
+	- replaced artifact bonus Phoenix Feather Cape with Magic Box of the Dragon Breeder
+	- replaced spell bonus Resurrection with artifact bonus Holy Griffin Ring
+	- replaced resource bonus of 5000 gold with artifact bonus Endless Chest of Gold
 
 ### A1C3M1 - Ylaya: The Spy
 - change: Raised level cap from 14 to 20
@@ -712,30 +734,45 @@ The name-to-ID mappings for all in-game objects can be found in the `types.xml` 
 
 ### A1C3M2 - Ylaya: The Break
 - change: Raised level cap from 22 to 25
+- change: Starting bonus choices:
+	- replaced army bonus of 8 Assassins with artifact bonus Coif of the Prophet
+	- increased army bonus from 5 to 12 Blood Maiden
+	- replaced artifact bonus Tarot Deck with Bracelet of the Saint
 
 ### A1C3M3 - Ylaya: The Meeting
 - fix: unreachable resource pile near the town towards the north
 - change: Raised level cap from 30 to 32
+- change: Starting bonus choices:
+	- increased army bonus from 14 to 20 Assassins
+	- replaced artifact bonus Four Leaf Clover replaced with Ring of the Shadowbrand
+	- replaced resource bonus of 8 crystals with army bonus of 10 Minotaur Guards
 - new: Added Memory Mentor
 
 ### A1C3M4 - Ylaya: The Dragons
 - change: Soulscar heroes roamed and collected resources, dwellings, mines instead of charging player garrisons or towns
 - change: Soulscar hero waves consist of 2 heroes that attack together
-- change: Thralsai and his army are now more challenging on higher difficulty levels.
+- change: Thralsai and his army are now more challenging on higher difficulty levels
+- change: Starting bonus choices:
+	- increased resource bonus from 4000 to 7000 gold
+	- replaced army bonus of 6 Dark Raider with artifact bonus Crystal Eyeball
 
 ### A1C3M5 - Ylaya: The Decoupling
 - fix: Duncan and Wulfstan artifacts from mission A1C2M5 were not loaded
 - change: Horncrest town is nearly fully developped
-- change: Horncrest siege enemy hero Lorenzo power and surounding neutral stacks are now more challenging on higher difficulty levels.
+- change: Horncrest siege enemy hero Lorenzo power and surounding neutral stacks are now more challenging on higher difficulty levels
 - change: Lostdale siege enemy hero Andreas level increased
 - change: Lostdale town receive more reinforcements each week + additional from day 1 based on difficulty
-- change: King Toulghar level increased and his army is now more challenging on higher difficulty levels.
+- change: King Toulghar level increased and his army is now more challenging on higher difficulty levels
 - change: Increased the strength of Inferno garrisons
 - change: Inferno towns now have heroes serving as protectors who will guard the towns at all cost.
-- change: Inferno enemy will spawn Marbason the first day of the week after Horncrest has been conquered by the player. Marbas will start an osnalught against the player and if defeated he will respawn on the following week to continue to do so. The attacks will stop once the Inferno player is fully defeated.
+- change: Enemy Inferno hero Marbas will begin onslaught against the player shortly after the player captures Horcrest. On defeat he will respawn and continue to attack unrelentlessly until all Inferno towns are conquered
 - change: Increased the strength of Dwarf garrisons
 - change: Increased the strength of Red Heaven garrison peasants from 10k to 12k
-- change: Increased the strength of Red Heaven units and dwarves that guard mines.
+- change: Increased the strength of Red Heaven units and dwarves that guard mines
+- change: Starting bonus choices:
+	- increased army bonus from 2 to 6 Black Dragons
+	- replaced artifact bonus Golden Horseshoe with Banner of the Legion
+	- replaced resource bonus of 5000 gold with artifact bonus Golden Goose
 - new: Removed Tavern from inferno towns; will be exchanged to deploy additional 2 inferno Heroes (need to be added)
 - new: Added Memory Mentor
 
