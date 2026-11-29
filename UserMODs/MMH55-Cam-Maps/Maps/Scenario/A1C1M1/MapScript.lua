@@ -120,60 +120,55 @@ obj_count = 0; --- Счетчик выполненных обжективов при достижении значения 3 мисс
 
 if GetDifficulty() == DIFFICULTY_EASY then
 	diff = 0;
-	print ("easy");
-	AddHeroCreatures(PlayerHero1, CREATURE_PEASANT, 80);
-	AddHeroCreatures(PlayerHero1, CREATURE_ARCHER, 50);
-	AddHeroCreatures(PlayerHero1, CREATURE_FOOTMAN, 40);
-	AddHeroCreatures(PlayerHero1, CREATURE_GRIFFIN, 30);
-	AddHeroCreatures(PlayerHero1, CREATURE_PRIEST, 16);
-	AddHeroCreatures(PlayerHero1, CREATURE_CAVALIER, 8);
-	sleep (1);
-	RemoveObjectCreatures(PlayerHero1, CREATURE_MILITIAMAN, 10);
-	AddHeroCreatures(PlayerHero2, CREATURE_PEASANT, 80);
-	AddHeroCreatures(PlayerHero2, CREATURE_ARCHER, 50);
-	AddHeroCreatures(PlayerHero2, CREATURE_FOOTMAN, 40);
-	AddHeroCreatures(PlayerHero2, CREATURE_GRIFFIN, 30);
-	AddHeroCreatures(PlayerHero2, CREATURE_PRIEST, 16);
-	AddHeroCreatures(PlayerHero2, CREATURE_CAVALIER, 8);
-	sleep (1);
-	RemoveObjectCreatures(PlayerHero2, CREATURE_MILITIAMAN, 10);
+	print ("Normal");
+	AddHeroCreatures(PlayerHero1, CREATURE_MILITIAMAN, 60);
+	AddHeroCreatures(PlayerHero1, CREATURE_MARKSMAN, 40);
+	AddHeroCreatures(PlayerHero1, CREATURE_SWORDSMAN, 32);
+	AddHeroCreatures(PlayerHero1, CREATURE_ROYAL_GRIFFIN, 23);
+	AddHeroCreatures(PlayerHero1, CREATURE_CLERIC, 13);
+	AddHeroCreatures(PlayerHero1, CREATURE_PALADIN, 6);
+
+	AddHeroCreatures(PlayerHero2, CREATURE_MILITIAMAN, 60);
+	AddHeroCreatures(PlayerHero2, CREATURE_MARKSMAN, 40);
+	AddHeroCreatures(PlayerHero2, CREATURE_SWORDSMAN, 32);
+	AddHeroCreatures(PlayerHero2, CREATURE_ROYAL_GRIFFIN, 23);
+	AddHeroCreatures(PlayerHero2, CREATURE_CLERIC, 13);
+	AddHeroCreatures(PlayerHero2, CREATURE_PALADIN, 6);
 end
 
 if GetDifficulty() == DIFFICULTY_NORMAL then
 	diff = 1;
-    print ("normal");
-	AddHeroCreatures(PlayerHero1, CREATURE_PEASANT, 70);
-	AddHeroCreatures(PlayerHero1, CREATURE_ARCHER, 40);
-	AddHeroCreatures(PlayerHero1, CREATURE_FOOTMAN, 37);
-	AddHeroCreatures(PlayerHero1, CREATURE_GRIFFIN, 29);
-	AddHeroCreatures(PlayerHero1, CREATURE_PRIEST, 14);
-	AddHeroCreatures(PlayerHero1, CREATURE_CAVALIER, 6);
-	sleep (1);
-	RemoveObjectCreatures(PlayerHero1, CREATURE_MILITIAMAN, 10);
-	AddHeroCreatures(PlayerHero2, CREATURE_PEASANT, 70);
-	AddHeroCreatures(PlayerHero2, CREATURE_ARCHER, 44);
-	AddHeroCreatures(PlayerHero2, CREATURE_FOOTMAN, 37);
-	AddHeroCreatures(PlayerHero2, CREATURE_GRIFFIN, 29);
-	AddHeroCreatures(PlayerHero2, CREATURE_PRIEST, 14);
-	AddHeroCreatures(PlayerHero2, CREATURE_CAVALIER, 6);
-	sleep (1);
-	RemoveObjectCreatures(PlayerHero2, CREATURE_MILITIAMAN, 10);
-end
-
-if GetDifficulty() == DIFFICULTY_HARD then
-	diff = 2;
     print ("Hard");
 	AddHeroCreatures(PlayerHero1, CREATURE_MILITIAMAN, 50);
 	AddHeroCreatures(PlayerHero1, CREATURE_MARKSMAN, 35);
 	AddHeroCreatures(PlayerHero1, CREATURE_SWORDSMAN, 28);
 	AddHeroCreatures(PlayerHero1, CREATURE_ROYAL_GRIFFIN, 20);
-	AddHeroCreatures(PlayerHero1, CREATURE_CLERIC, 10);
-	AddHeroCreatures(PlayerHero1, CREATURE_PALADIN, 4);
+	AddHeroCreatures(PlayerHero1, CREATURE_CLERIC, 11);
+	AddHeroCreatures(PlayerHero1, CREATURE_PALADIN, 5);
+
 	AddHeroCreatures(PlayerHero2, CREATURE_MILITIAMAN, 50);
 	AddHeroCreatures(PlayerHero2, CREATURE_MARKSMAN, 35);
 	AddHeroCreatures(PlayerHero2, CREATURE_SWORDSMAN, 28);
 	AddHeroCreatures(PlayerHero2, CREATURE_ROYAL_GRIFFIN, 20);
-	AddHeroCreatures(PlayerHero2, CREATURE_CLERIC, 10);
+	AddHeroCreatures(PlayerHero2, CREATURE_CLERIC, 11);
+	AddHeroCreatures(PlayerHero2, CREATURE_PALADIN, 5);
+end
+
+if GetDifficulty() == DIFFICULTY_HARD then
+	diff = 2;
+    print ("Heroic");
+	AddHeroCreatures(PlayerHero1, CREATURE_MILITIAMAN, 45);
+	AddHeroCreatures(PlayerHero1, CREATURE_MARKSMAN, 30);
+	AddHeroCreatures(PlayerHero1, CREATURE_SWORDSMAN, 24);
+	AddHeroCreatures(PlayerHero1, CREATURE_ROYAL_GRIFFIN, 18);
+	AddHeroCreatures(PlayerHero1, CREATURE_CLERIC, 9);
+	AddHeroCreatures(PlayerHero1, CREATURE_PALADIN, 4);
+	
+	AddHeroCreatures(PlayerHero2, CREATURE_MILITIAMAN, 50);
+	AddHeroCreatures(PlayerHero2, CREATURE_MARKSMAN, 30);
+	AddHeroCreatures(PlayerHero2, CREATURE_SWORDSMAN, 24);
+	AddHeroCreatures(PlayerHero2, CREATURE_ROYAL_GRIFFIN, 18);
+	AddHeroCreatures(PlayerHero2, CREATURE_CLERIC, 9);
 	AddHeroCreatures(PlayerHero2, CREATURE_PALADIN, 4);
 end
 
@@ -186,6 +181,7 @@ if GetDifficulty() == DIFFICULTY_HEROIC then
 	AddHeroCreatures(PlayerHero1, CREATURE_ROYAL_GRIFFIN, 15);
 	AddHeroCreatures(PlayerHero1, CREATURE_CLERIC, 7);
 	AddHeroCreatures(PlayerHero1, CREATURE_PALADIN, 3);
+	
 	AddHeroCreatures(PlayerHero2, CREATURE_MILITIAMAN, 40);
 	AddHeroCreatures(PlayerHero2, CREATURE_MARKSMAN, 25);
 	AddHeroCreatures(PlayerHero2, CREATURE_SWORDSMAN, 20);
@@ -422,6 +418,7 @@ function ambush1( HeroName )
 	RazeBuilding("Destroy");
 	Trigger(REGION_ENTER_AND_STOP_TRIGGER, "archers1", nil);
 	Trigger(REGION_ENTER_AND_STOP_TRIGGER, "archers2", nil);
+	sleep (3);
 	SetObjectiveState("sec1", OBJECTIVE_ACTIVE);
 	sleep(15);
 	BlockGame();
@@ -730,7 +727,7 @@ end
 function Winer() ---- Обработчик победы
 	if obj_count == 3 then
 		SaveHeroAllSetArtifactsEquipped("Freyda", "A1C1M1");
-		sleep (50);
+		sleep (30);
 		Win()
 	end
 end
