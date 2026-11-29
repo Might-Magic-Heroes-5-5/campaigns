@@ -276,34 +276,12 @@
 					<Target>
 						<Hero/>
 					</Target>
-					<Type>E_BONUS_SPELL</Type>
+					<Type>E_BONUS_ARTIFACT</Type>
 					<BonusArmy>
 						<Creature>CREATURE_UNKNOWN</Creature>
 						<Count>0</Count>
 					</BonusArmy>
-					<BonusArtifactID>ARTIFACT_NONE</BonusArtifactID>
-					<BonusResources>
-						<Wood>0</Wood>
-						<Ore>0</Ore>
-						<Mercury>0</Mercury>
-						<Crystal>0</Crystal>
-						<Sulfur>0</Sulfur>
-						<Gem>0</Gem>
-						<Gold>0</Gold>
-					</BonusResources>
-					<BonusSpellID>SPELL_PHANTOM</BonusSpellID>
-					<Building>TB_TOWN_HALL</Building>
-				</Item>
-				<Item>
-					<Target>
-						<Hero/>
-					</Target>
-					<Type>E_BONUS_CREATURE</Type>
-					<BonusArmy>
-						<Creature>CREATURE_TREANT</Creature>
-						<Count>4</Count>
-					</BonusArmy>
-					<BonusArtifactID>ARTIFACT_NONE</BonusArtifactID>
+					<BonusArtifactID>ARTIFACT_LEGION_T4</BonusArtifactID>
 					<BonusResources>
 						<Wood>0</Wood>
 						<Ore>0</Ore>
@@ -325,7 +303,29 @@
 						<Creature>CREATURE_UNKNOWN</Creature>
 						<Count>0</Count>
 					</BonusArmy>
-					<BonusArtifactID>ICEBERG_SHIELD</BonusArtifactID>
+					<BonusArtifactID>ARTIFACT_PIRATE01</BonusArtifactID>
+					<BonusResources>
+						<Wood>0</Wood>
+						<Ore>0</Ore>
+						<Mercury>0</Mercury>
+						<Crystal>0</Crystal>
+						<Sulfur>0</Sulfur>
+						<Gem>0</Gem>
+						<Gold>0</Gold>
+					</BonusResources>
+					<BonusSpellID>SPELL_NONE</BonusSpellID>
+					<Building>TB_TOWN_HALL</Building>
+				</Item>
+				<Item>
+					<Target>
+						<Hero/>
+					</Target>
+					<Type>E_BONUS_ARTIFACT</Type>
+					<BonusArmy>
+						<Creature>CREATURE_UNKNOWN</Creature>
+						<Count>0</Count>
+					</BonusArmy>
+					<BonusArtifactID>STAFF_OF_VEXINGS</BonusArtifactID>
 					<BonusResources>
 						<Wood>0</Wood>
 						<Ore>0</Ore>
@@ -374,12 +374,12 @@
 					<Target>
 						<Hero/>
 					</Target>
-					<Type>E_BONUS_SPELL</Type>
+					<Type>E_BONUS_ARTIFACT</Type>
 					<BonusArmy>
 						<Creature>CREATURE_UNKNOWN</Creature>
 						<Count>0</Count>
 					</BonusArmy>
-					<BonusArtifactID>ARTIFACT_NONE</BonusArtifactID>
+					<BonusArtifactID>ARTIFACT_TOME_OF_LIGHT_MAGIC</BonusArtifactID>
 					<BonusResources>
 						<Wood>0</Wood>
 						<Ore>0</Ore>
@@ -389,7 +389,7 @@
 						<Gem>0</Gem>
 						<Gold>0</Gold>
 					</BonusResources>
-					<BonusSpellID>SPELL_EARTHQUAKE</BonusSpellID>
+					<BonusSpellID>SPELL_NONE</BonusSpellID>
 					<Building>TB_TOWN_HALL</Building>
 				</Item>
 				<Item>
@@ -399,7 +399,7 @@
 					<Type>E_BONUS_CREATURE</Type>
 					<BonusArmy>
 						<Creature>CREATURE_TITAN</Creature>
-						<Count>2</Count>
+						<Count>6</Count>
 					</BonusArmy>
 					<BonusArtifactID>ARTIFACT_NONE</BonusArtifactID>
 					<BonusResources>
@@ -423,7 +423,7 @@
 						<Creature>CREATURE_UNKNOWN</Creature>
 						<Count>0</Count>
 					</BonusArmy>
-					<BonusArtifactID>DRAGON_SCALE_ARMOR</BonusArtifactID>
+					<BonusArtifactID>ARTIFACT_DRACONIC</BonusArtifactID>
 					<BonusResources>
 						<Wood>0</Wood>
 						<Ore>0</Ore>
