@@ -49,7 +49,7 @@
 						<Wood>0</Wood>
 						<Ore>0</Ore>
 						<Mercury>0</Mercury>
-						<Crystal>7</Crystal>
+						<Crystal>0</Crystal>
 						<Sulfur>0</Sulfur>
 						<Gem>0</Gem>
 						<Gold>0</Gold>
@@ -110,12 +110,12 @@
 					<Target>
 						<Hero/>
 					</Target>
-					<Type>E_BONUS_CREATURE</Type>
+					<Type>E_BONUS_ARTIFACT</Type>
 					<BonusArmy>
-						<Creature>CREATURE_ASSASSIN</Creature>
-						<Count>8</Count>
+						<Creature>CREATURE_UNKNOWN</Creature>
+						<Count>0</Count>
 					</BonusArmy>
-					<BonusArtifactID>ARTIFACT_NONE</BonusArtifactID>
+					<BonusArtifactID>MONK_01</BonusArtifactID>
 					<BonusResources>
 						<Wood>0</Wood>
 						<Ore>0</Ore>
@@ -135,7 +135,7 @@
 					<Type>E_BONUS_CREATURE</Type>
 					<BonusArmy>
 						<Creature>CREATURE_WITCH</Creature>
-						<Count>5</Count>
+						<Count>12</Count>
 					</BonusArmy>
 					<BonusArtifactID>ARTIFACT_NONE</BonusArtifactID>
 					<BonusResources>
@@ -159,7 +159,7 @@
 						<Creature>CREATURE_UNKNOWN</Creature>
 						<Count>0</Count>
 					</BonusArmy>
-					<BonusArtifactID>ARTIFACT_TAROT_DECK</BonusArtifactID>
+					<BonusArtifactID>ARTIFACT_LIFE_02</BonusArtifactID>
 					<BonusResources>
 						<Wood>0</Wood>
 						<Ore>0</Ore>
@@ -204,7 +204,7 @@
 					<Type>E_BONUS_CREATURE</Type>
 					<BonusArmy>
 						<Creature>CREATURE_ASSASSIN</Creature>
-						<Count>14</Count>
+						<Count>20</Count>
 					</BonusArmy>
 					<BonusArtifactID>ARTIFACT_NONE</BonusArtifactID>
 					<BonusResources>
@@ -223,17 +223,17 @@
 					<Target>
 						<Hero/>
 					</Target>
-					<Type>E_BONUS_RESOURCE</Type>
+					<Type>E_BONUS_CREATURE</Type>
 					<BonusArmy>
-						<Creature>CREATURE_UNKNOWN</Creature>
-						<Count>0</Count>
+						<Creature>CREATURE_MINOTAUR_KING</Creature>
+						<Count>10</Count>
 					</BonusArmy>
 					<BonusArtifactID>ARTIFACT_NONE</BonusArtifactID>
 					<BonusResources>
 						<Wood>0</Wood>
 						<Ore>0</Ore>
 						<Mercury>0</Mercury>
-						<Crystal>8</Crystal>
+						<Crystal>0</Crystal>
 						<Sulfur>0</Sulfur>
 						<Gem>0</Gem>
 						<Gold>0</Gold>
@@ -250,7 +250,7 @@
 						<Creature>CREATURE_UNKNOWN</Creature>
 						<Count>0</Count>
 					</BonusArmy>
-					<BonusArtifactID>FOUR_LEAF_CLOVER</BonusArtifactID>
+					<BonusArtifactID>ARTIFACT_RING_OF_THE_SHADOWBRAND</BonusArtifactID>
 					<BonusResources>
 						<Wood>0</Wood>
 						<Ore>0</Ore>
@@ -311,7 +311,7 @@
 						<Crystal>0</Crystal>
 						<Sulfur>0</Sulfur>
 						<Gem>0</Gem>
-						<Gold>4000</Gold>
+						<Gold>7000</Gold>
 					</BonusResources>
 					<BonusSpellID>SPELL_NONE</BonusSpellID>
 					<Building>TB_TOWN_HALL</Building>
@@ -320,12 +320,12 @@
 					<Target>
 						<Hero/>
 					</Target>
-					<Type>E_BONUS_CREATURE</Type>
+					<Type>E_BONUS_ARTIFACT</Type>
 					<BonusArmy>
-						<Creature>CREATURE_RAVAGER</Creature>
-						<Count>6</Count>
+						<Creature>CREATURE_UNKNOWN</Creature>
+						<Count>0</Count>
 					</BonusArmy>
-					<BonusArtifactID>ARTIFACT_NONE</BonusArtifactID>
+					<BonusArtifactID>ARTIFACT_RES_CRYSTAL</BonusArtifactID>
 					<BonusResources>
 						<Wood>0</Wood>
 						<Ore>0</Ore>
@@ -402,7 +402,7 @@
 					<Type>E_BONUS_CREATURE</Type>
 					<BonusArmy>
 						<Creature>CREATURE_BLACK_DRAGON</Creature>
-						<Count>2</Count>
+						<Count>6</Count>
 					</BonusArmy>
 					<BonusArtifactID>ARTIFACT_NONE</BonusArtifactID>
 					<BonusResources>
@@ -426,7 +426,7 @@
 						<Creature>CREATURE_UNKNOWN</Creature>
 						<Count>0</Count>
 					</BonusArmy>
-					<BonusArtifactID>GOLDEN_HORSESHOE</BonusArtifactID>
+					<BonusArtifactID>ARTIFACT_LEGION_T7</BonusArtifactID>
 					<BonusResources>
 						<Wood>0</Wood>
 						<Ore>0</Ore>
@@ -443,12 +443,12 @@
 					<Target>
 						<Hero/>
 					</Target>
-					<Type>E_BONUS_RESOURCE</Type>
+					<Type>E_BONUS_ARTIFACT</Type>
 					<BonusArmy>
 						<Creature>CREATURE_UNKNOWN</Creature>
 						<Count>0</Count>
 					</BonusArmy>
-					<BonusArtifactID>ARTIFACT_NONE</BonusArtifactID>
+					<BonusArtifactID>ARTIFACT_GEAR_08</BonusArtifactID>
 					<BonusResources>
 						<Wood>0</Wood>
 						<Ore>0</Ore>
@@ -456,7 +456,7 @@
 						<Crystal>0</Crystal>
 						<Sulfur>0</Sulfur>
 						<Gem>0</Gem>
-						<Gold>5000</Gold>
+						<Gold>0</Gold>
 					</BonusResources>
 					<BonusSpellID>SPELL_NONE</BonusSpellID>
 					<Building>TB_TOWN_HALL</Building>
