@@ -28,7 +28,7 @@
 						<Ore>0</Ore>
 						<Mercury>0</Mercury>
 						<Crystal>0</Crystal>
-						<Sulfur>10</Sulfur>
+						<Sulfur>15</Sulfur>
 						<Gem>0</Gem>
 						<Gold>0</Gold>
 					</BonusResources>
@@ -44,7 +44,7 @@
 						<Creature>CREATURE_UNKNOWN</Creature>
 						<Count>0</Count>
 					</BonusArmy>
-					<BonusArtifactID>ARTIFACT_VALORIOUS_ARMOR</BonusArtifactID>
+					<BonusArtifactID>TITANS_TRIDENT</BonusArtifactID>
 					<BonusResources>
 						<Wood>0</Wood>
 						<Ore>0</Ore>
@@ -216,7 +216,7 @@
 						<Ore>0</Ore>
 						<Mercury>10</Mercury>
 						<Crystal>0</Crystal>
-						<Sulfur>0</Sulfur>
+						<Sulfur>10</Sulfur>
 						<Gem>0</Gem>
 						<Gold>0</Gold>
 					</BonusResources>
@@ -230,7 +230,7 @@
 					<Type>E_BONUS_CREATURE</Type>
 					<BonusArmy>
 						<Creature>CREATURE_TITAN</Creature>
-						<Count>1</Count>
+						<Count>2</Count>
 					</BonusArmy>
 					<BonusArtifactID>ARTIFACT_NONE</BonusArtifactID>
 					<BonusResources>
@@ -302,7 +302,7 @@
 					<Type>E_BONUS_CREATURE</Type>
 					<BonusArmy>
 						<Creature>CREATURE_PHOENIX</Creature>
-						<Count>3</Count>
+						<Count>10</Count>
 					</BonusArmy>
 					<BonusArtifactID>ARTIFACT_NONE</BonusArtifactID>
 					<BonusResources>
@@ -326,7 +326,7 @@
 						<Creature>CREATURE_UNKNOWN</Creature>
 						<Count>0</Count>
 					</BonusArmy>
-					<BonusArtifactID>HELM_OF_ENLIGHTMENT</BonusArtifactID>
+					<BonusArtifactID>CLOAK_OF_MOURNING</BonusArtifactID>
 					<BonusResources>
 						<Wood>0</Wood>
 						<Ore>0</Ore>
@@ -346,7 +346,7 @@
 					<Type>E_BONUS_CREATURE</Type>
 					<BonusArmy>
 						<Creature>CREATURE_AIR_ELEMENTAL</Creature>
-						<Count>30</Count>
+						<Count>65</Count>
 					</BonusArmy>
 					<BonusArtifactID>ARTIFACT_NONE</BonusArtifactID>
 					<BonusResources>

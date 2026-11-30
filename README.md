@@ -781,11 +781,15 @@ The name-to-ID mappings for all in-game objects can be found in the `types.xml` 
 - change: Voron Peak defending army is more challenging on higher difficulty levels.
 
 ### A2C1M1 - The Will of Asha: Last Soul Standing
-- change: Removed tutorial messages as player has already been introduced to Necromancy in previous missions.
-- change: Reduced amount of defenders (difficulty increase) for troops in the first Necro town.
-- fix: Iluma-Nadin town was not revealed as primary quest target at game start.
+- fix: Iluma-Nadin town was not revealed as primary quest target at game start
 - fix: Objective buildings (Forge, Which Hut, Portal) triggered messages for the human player when visited by the AI player heroes.
 - fix: Ornella artifacts were not transferred to her Necromancer version at the end of the mission
+- change: Removed tutorial messages as player has already been introduced to Necromancy in previous missions
+- change: Reduced amount of defenders for troops in the first Necro town
+- change: Starting bonus choices:
+	- replaced artifact bonus Tarrot Deck with army bonus of 18 Squires 
+	- increased army bonus from 6 to 8 Liches
+- new: Removed Tavern from inferno towns; will be exchanged to deploy additional 2 inferno Heroes (need to be added)
 
 ### A2C1M2 - The Will of Asha: The Grim Crusade
 - change: enemy heroes Faiz and Gamor armies are now more challenging on higher difficulty levels.
@@ -801,6 +805,9 @@ The name-to-ID mappings for all in-game objects can be found in the `types.xml` 
 - fix: Units from Inferno town could be taken by Inferno onsalught heroes
 - change: Inferno wave heroes army are now more challenging on higher difficulty levels and scale with time.
 - change: Stronghold wave heroes are now more challenging on higher difficulty levels and scale with time.
+- change: Starting bonus choices:
+	- replaced resource bonus of 4000 gold with army bonus of 2 Shadow Dragons
+	- replaced artifact bonus Armor of Valor with Robe of Sar-Issus
 
 ### A2C1M5 - The Will of Asha: The Bull's Wake
 - fix: Camera angle on Arantir caravan with reinforcements was messed up
@@ -808,10 +815,18 @@ The name-to-ID mappings for all in-game objects can be found in the `types.xml` 
 - change: Orlando army is now more challenging on higher difficulty levels and scale with time.
 - change: Enemy Haven towns are now fully built
 - change: Infernal heroes that spawn from the demon portal are now in onlaught mode and will prioritize closest player owned town
+- change: Starting bonus choices:
+	- replaced army bonus 8 Mummies with 8 Lich Masters
+	- replaced artifact bonus Bag of Endless Gold with Sack of Endless Gold
+	- replaced resource bonus 10 Mercury with artifact bonus Ring of Banishment
 
 ### A2C2M1 - To Honour our Fathers: Collecting Skulls
 - change: reduced skulls granted by castle and by goblins on higher difficulties
 - change: reduced army size on some creature stacks on adventure map
+- change: Starting bonus choices:
+	- replaced artifact bonus Four Leaf Clover with Golden Horseshoe
+	- increased army bonus from 24 to 40 Centaurs
+	- increased army bonus from 22 to 30 Warriors
 
 ### A2C2M2 - To Honour our Fathers: One Khan, One Clan
 - fix: Dungeon pirate heroes sometimes jammed and stopped moving.
@@ -831,10 +846,18 @@ The name-to-ID mappings for all in-game objects can be found in the `types.xml` 
 - change: Enemy heroes are more experienced on higher difficulties
 - change: Blue player town Sheller and red player town Greystone are considered strongholds and will never be left unguarded
 - change: Heroes guarding Sheller and Greystone will become onslaught heroes if they survive town destruction.
+- change: Starting bonus choices:
+	- replaced artifact bonus Dwarven Smithy Hammer with Axe of the Mountain Lords
+	- increased resource bonus from 5000 gold to 5000 gold, 10 wood, 10 ore, 5 crystal, 5 sulfur, 5 mercury 5 gems
+	- replaced army bonus 1 Cyclop with 8 Executioners
 
 ### A2C2M4 - To Honour our Fathers: Mother Earth's Wisdom
 - fix: Quest Huts asked questions before their dialogs were played
 - change: Alastor final fight is now more challenging on higher difficulty
+- change: Starting bonus choices:
+	- increased army bonus from 30 to 50 Goblins
+	- increased army bonus from 10 to 20 Centaurs
+	- replaced artifact bonus Armor of Valor with Whisper of Malassa
 
 ### A2C2M5 - To Honour our Fathers: Hunting the Hunter
 - fix: sometimes Alaric did not appear which prevented the questline to move forward
@@ -842,11 +865,18 @@ The name-to-ID mappings for all in-game objects can be found in the `types.xml` 
 - change: The army defending mage town is now more challenging on higher difficulty levels
 - change: Alaric and his army are now more challenging on higher difficulty levels
 - change: Alaric will now more agressively chase player heroes and conquer his towns
+- change: Starting bonus choices:
+	- replaced artifact bonus Axe of the Mountain Lords with Horn of the Legion
+	- replaced army bonus 5 Wyverns with 15 Sky Daughters
+	- increased army bonus from 2 to 3 Cyclops
 
 ### A2C3M1 - Flying to the Rescue: Dark Ways and Deeds
 - fix: Quest to find and deliver the Dwarven Smithy Hammer artifact would resolve only if Zehir was carrying the artifact
 - change: Zehir skills and stats are now transfered from his last mission Zehir's Hope
 - change: Summoning Ilkhm town will consume Zehir XP and bring him to level 10 as well as scale down his stats
+- change: Starting bonus choices:
+	- increased resource bonus from 10 to 15 Sulfur
+	- replaced artifact bonus Armor of Valor with Trident of the Titans
 
 ### A2C3M2 - Flying to the Rescue: Tearing the Veil
 - fix: Sometimes not all affiliated heroes/mines/dwellings were transfered to the player when bottom left Heaven town capitulated
@@ -854,6 +884,9 @@ The name-to-ID mappings for all in-game objects can be found in the `types.xml` 
 ### A2C3M3 - Flying to the Rescue: Summoning the Dragon
 - change: Enemy onslaught heroes are more experienced, come in variety of class flavours and their army strength now depend on game difficulty
 - change: Starting on week 3, enemy town gets weekly reinforcements that depend on game difficulty
+- change: Starting bonus choices:
+	- increased resource bonus from 10 Mercury to 10 Mercury, 10 Sulfur
+	- increased army bonus from 1 to 2 Titans
 
 ### A2C3M4 - Flying to the Rescue: A Flamboyant Exit
 - fix: Dungeon player heroes could not access the Subterranean gate (at 69, 152) and thus gain access to mines and resources.
@@ -865,6 +898,10 @@ The name-to-ID mappings for all in-game objects can be found in the `types.xml` 
 - change: Siege led by Ylaya is now more challenging on normal difficulty
 - change: Adventure map guards for locations (keymasters, dwarven treasuries, gold mines etc..) related to questline progression are now more powerful based on difficulty
 - change: Inferno portal guardian heroes (Nymus, Marbas, Deleb) level and army now scale with difficulty
+- change: Starting bonus choices:
+	- increased army bonus from 3 to 10 Phoenix
+	- replaced artifact bonus Turban of Enlightenment with Cloak of Death's Shadow
+	- increased army bonus from 30 to 65 Air Elementals
 
 ## Dialogue changes
 
