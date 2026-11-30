@@ -160,7 +160,7 @@ elseif GetDifficulty() == DIFFICULTY_NORMAL then
 	AddObjectCreatures( "Necropolis", CREATURE_VINDICATOR, 5);
 	AddObjectCreatures( "Necropolis", CREATURE_CHAMPION, 1);
 	AddObjectCreatures( "Necropolis", CREATURE_LANDLORD, 10);
-	AddObjectiveCreatures( "Necropolis", CREATURE_LONGBOWMAN, 7);
+	AddObjectCreatures( "Necropolis", CREATURE_LONGBOWMAN, 7);
 	print ("Difficulty level is NORMAL");
 
 elseif GetDifficulty() == DIFFICULTY_HARD then

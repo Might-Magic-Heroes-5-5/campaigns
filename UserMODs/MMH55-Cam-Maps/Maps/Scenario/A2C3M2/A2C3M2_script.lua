@@ -389,11 +389,11 @@ CINEMATICS = {
 	
 	startRite = function()
 		BlockGame();
-		local Rx, Ry, Rf =  RegionToPoint( "ZehirRegion" );
+		local Rx, Ry, Rz =  RegionToPoint( "ZehirRegion" );
 		MoveHeroRealTimeAndReachPoint( "Zehir", Rx, Ry, Rf);
 		while 1 do
 			sleep(10);
-			local x, y, f = GetObjectPosition("Zehir");
+			local x, y, z = GetObjectPosition("Zehir");
 			if x == Rx and y == Ry and z == Rz then
 				break
 			end

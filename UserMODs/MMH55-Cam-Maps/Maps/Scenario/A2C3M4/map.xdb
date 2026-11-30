@@ -411,7 +411,7 @@
 							<FavoriteEnemies/>
 							<TalismanLevel>0</TalismanLevel>
 						</Editable>
-						<OverrideMask>56</OverrideMask>
+						<OverrideMask>120</OverrideMask>
 						<PrimarySkillMastery>MASTERY_EXPERT</PrimarySkillMastery>
 						<LossTrigger>
 							<Action>
@@ -2559,7 +2559,7 @@
 							<FavoriteEnemies/>
 							<TalismanLevel>5</TalismanLevel>
 						</Editable>
-						<OverrideMask>32</OverrideMask>
+						<OverrideMask>120</OverrideMask>
 						<PrimarySkillMastery>MASTERY_EXPERT</PrimarySkillMastery>
 						<LossTrigger>
 							<Action>
@@ -3522,7 +3522,7 @@
 							<FavoriteEnemies/>
 							<TalismanLevel>5</TalismanLevel>
 						</Editable>
-						<OverrideMask>56</OverrideMask>
+						<OverrideMask>120</OverrideMask>
 						<PrimarySkillMastery>MASTERY_BASIC</PrimarySkillMastery>
 						<LossTrigger>
 							<Action>
@@ -3943,7 +3943,7 @@
 							<FavoriteEnemies/>
 							<TalismanLevel>0</TalismanLevel>
 						</Editable>
-						<OverrideMask>48</OverrideMask>
+						<OverrideMask>120</OverrideMask>
 						<PrimarySkillMastery>MASTERY_EXPERT</PrimarySkillMastery>
 						<LossTrigger>
 							<Action>
@@ -23685,7 +23685,7 @@
 						<Name/>
 						<CombatScript/>
 						<pointLights/>
-						<Shared href="/MapObjects/Dungeon/Ferigl.(AdvMapHeroShared).xdb#xpointer(/AdvMapHeroShared)"/>
+						<Shared href="/MapObjects/Dungeon/Ranleth.xdb#xpointer(/AdvMapHeroShared)"/>
 						<PlayerID>PLAYER_1</PlayerID>
 						<Experience>1</Experience>
 						<armySlots/>
@@ -23767,7 +23767,7 @@
 							<FavoriteEnemies/>
 							<TalismanLevel>0</TalismanLevel>
 						</Editable>
-						<OverrideMask>32</OverrideMask>
+						<OverrideMask>120</OverrideMask>
 						<PrimarySkillMastery>MASTERY_EXPERT</PrimarySkillMastery>
 						<LossTrigger>
 							<Action>
@@ -26135,7 +26135,7 @@
 					<FavoriteEnemies/>
 					<TalismanLevel>0</TalismanLevel>
 				</Editable>
-				<OverrideMask>32</OverrideMask>
+				<OverrideMask>120</OverrideMask>
 				<PrimarySkillMastery>MASTERY_EXPERT</PrimarySkillMastery>
 				<LossTrigger>
 					<Action>
@@ -26240,7 +26240,7 @@
 					<FavoriteEnemies/>
 					<TalismanLevel>0</TalismanLevel>
 				</Editable>
-				<OverrideMask>32</OverrideMask>
+				<OverrideMask>120</OverrideMask>
 				<PrimarySkillMastery>MASTERY_EXPERT</PrimarySkillMastery>
 				<LossTrigger>
 					<Action>
@@ -45888,6 +45888,7 @@
 					<Item>GREAT_AXE_OF_GIANT_SLAYING</Item>
 					<Item>PHOENIX_FEATHER_CAPE</Item>
 					<Item>RING_OF_LIFE</Item>
+					<Item>HELM_OF_ENLIGHTMENT</Item>					
 					<Item>CHAIN_MAIL_OF_ENLIGHTMENT</Item>
 					<Item>BOOTS_OF_SPEED</Item>
 					<Item>GOLDEN_HORSESHOE</Item>
@@ -45899,6 +45900,7 @@
 					<Item>0</Item>
 					<Item>0</Item>
 					<Item>0</Item>
+					<Item>0</Item>					
 				</isUntransferable>
 				<Editable>
 					<NameFileRef href=""/>
@@ -45951,7 +45953,7 @@
 					<FavoriteEnemies/>
 					<TalismanLevel>0</TalismanLevel>
 				</Editable>
-				<OverrideMask>8</OverrideMask>
+				<OverrideMask>120</OverrideMask>
 				<PrimarySkillMastery>MASTERY_BASIC</PrimarySkillMastery>
 				<LossTrigger>
 					<Action>
@@ -68035,7 +68037,7 @@
 					<FavoriteEnemies/>
 					<TalismanLevel>0</TalismanLevel>
 				</Editable>
-				<OverrideMask>32</OverrideMask>
+				<OverrideMask>120</OverrideMask>
 				<PrimarySkillMastery>MASTERY_EXPERT</PrimarySkillMastery>
 				<LossTrigger>
 					<Action>
@@ -68167,7 +68169,7 @@
 					<FavoriteEnemies/>
 					<TalismanLevel>0</TalismanLevel>
 				</Editable>
-				<OverrideMask>36</OverrideMask>
+				<OverrideMask>120</OverrideMask>
 				<PrimarySkillMastery>MASTERY_EXPERT</PrimarySkillMastery>
 				<LossTrigger>
 					<Action>
@@ -73449,7 +73451,7 @@
 						<pointLights/>
 						<Shared href="/MapObjects/Dungeon/Shadwyn.(AdvMapHeroShared).xdb#xpointer(/AdvMapHeroShared)"/>
 						<PlayerID>PLAYER_1</PlayerID>
-						<Experience>2000000</Experience>
+						<Experience>846000</Experience>
 						<armySlots>
 							<Item>
 								<Creature>CREATURE_BLOOD_WITCH</Creature>
@@ -73495,60 +73497,54 @@
 						<Editable>
 							<NameFileRef href=""/>
 							<BiographyFileRef href=""/>
-							<Offence>35</Offence>
-							<Defence>25</Defence>
-							<Spellpower>62</Spellpower>
-							<Knowledge>44</Knowledge>
+							<Offence>8</Offence>
+							<Defence>3</Defence>
+							<Spellpower>32</Spellpower>
+							<Knowledge>14</Knowledge>
 							<skills>
 								<Item>
 									<Mastery>MASTERY_EXPERT</Mastery>
-									<SkillID>HERO_SKILL_LUCK</SkillID>
-								</Item>
-								<Item>
-									<Mastery>MASTERY_EXPERT</Mastery>
-									<SkillID>HERO_SKILL_DEFENCE</SkillID>
-								</Item>
+									<SkillID>HERO_SKILL_SORCERY</SkillID>
+								</Item>	
 								<Item>
 									<Mastery>MASTERY_EXPERT</Mastery>
 									<SkillID>HERO_SKILL_DESTRUCTIVE_MAGIC</SkillID>
 								</Item>
 								<Item>
 									<Mastery>MASTERY_EXPERT</Mastery>
-									<SkillID>HERO_SKILL_SORCERY</SkillID>
-								</Item>
-								<Item>
-									<Mastery>MASTERY_EXPERT</Mastery>
-									<SkillID>HERO_SKILL_LOGISTICS</SkillID>
-								</Item>
-								<Item>
-									<Mastery>MASTERY_EXPERT</Mastery>
-									<SkillID>HERO_SKILL_LEARNING</SkillID>
-								</Item>
-								<Item>
-									<Mastery>MASTERY_EXPERT</Mastery>
 									<SkillID>HERO_SKILL_DARK_MAGIC</SkillID>
+								</Item>
+								<Item>
+									<Mastery>MASTERY_EXPERT</Mastery>
+									<SkillID>HERO_SKILL_LUCK</SkillID>
+								</Item>
+								<Item>
+									<Mastery>MASTERY_ADVANCED</Mastery>
+									<SkillID>HERO_SKILL_DEFENCE</SkillID>
+								</Item>
+								<Item>
+									<Mastery>MASTERY_ADVANCED</Mastery>
+									<SkillID>HERO_SKILL_OFFENCE</SkillID>
 								</Item>								
 							</skills>
 							<perkIDs>
-								<Item>HERO_SKILL_CHAOTIC_SPELLS</Item>
-								<Item>HERO_SKILL_RESISTANCE</Item>
-								<Item>HERO_SKILL_DWARVEN_LUCK</Item>
+								<Item>HERO_SKILL_EMPOWERED_SPELLS</Item>
+								<Item>HERO_SKILL_ELEMENTAL_VISION</Item>
+								<Item>HERO_SKILL_ARCANE_TRAINING</Item>
 								<Item>HERO_SKILL_MYSTICISM</Item>
 								<Item>HERO_SKILL_ELITE_CASTERS</Item>
-								<Item>HERO_SKILL_PROTECTION</Item>
+								<Item>HERO_SKILL_TOUGHNESS</Item>
 								<Item>HERO_SKILL_EVASION</Item>
-								<Item>HERO_SKILL_SPELLPROOF_BONES</Item>
-								<Item>HERO_SKILL_INTELLIGENCE</Item>
-								<Item>HERO_SKILL_EAGLE_EYE</Item>
-								<Item>HERO_SKILL_QUICKNESS_OF_MIND</Item>
-								<Item>HERO_SKILL_MASTER_OF_LIGHTNINGS</Item>				
-								<Item>HERO_SKILL_MAGIC_CUSHION</Item>
-								<Item>HERO_SKILL_CONSUME_CORPSE</Item>
-								<Item>HERO_SKILL_RESISTANCE</Item>
-								<Item>HERO_SKILL_DWARVEN_LUCK</Item>
+								<Item>HERO_SKILL_MASTER_OF_FIRE</Item>
+								<Item>HERO_SKILL_MASTER_OF_ICE</Item>
+								<Item>HERO_SKILL_MASTER_OF_LIGHTNINGS</Item>
+								<Item>HERO_SKILL_CHAOTIC_SPELLS</Item>
+								<Item>HERO_SKILL_DEAD_LUCK</Item>				
+								<Item>HERO_SKILL_LUCKY_SPELLS</Item>
+								<Item>HERO_SKILL_ARCHERY</Item>
+								<Item>HERO_SKILL_FRENZY</Item>
 								<Item>HERO_SKILL_MASTER_OF_CURSES</Item>
-								<Item>HERO_SKILL_WEAKENING_STRIKE</Item>
-								<Item>HERO_SKILL_SOIL_BURN</Item>
+								<Item>HERO_SKILL_ABSOLUTE_CHAINS</Item>
 							</perkIDs>
 							<spellIDs>
 								<Item>SPELL_MAGIC_ARROW</Item>

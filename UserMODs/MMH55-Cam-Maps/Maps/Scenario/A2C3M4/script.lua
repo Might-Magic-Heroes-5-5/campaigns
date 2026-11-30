@@ -129,10 +129,13 @@ function Summon_town()
 	AddTownPoint(9, 90, GROUND, 90, "zehir", 35000, "zehir1");
 end
 
-function SetUpTownFights(koef)
-	if GetDifficulty() == DIFFICULTY_EASY then
-        AddHeroCreatures("Zehir", CREATURE_STORM_LORD, 8);
-	elseif GetDifficulty() == DIFFICULTY_NORMAL then
+function SetUpTownFights(diff)
+	AddHeroCreatures("Zehir", CREATURE_STORM_LORD, 8);
+		
+	if diff == 2 then
+	
+	-- Inferno defenders
+        -- vs Wulfstan	
 		AddHeroCreatures( "Oddrema", CREATURE_HORNED_DEMON , 466 );
 		AddHeroCreatures( "Oddrema", CREATURE_INFERNAL_SUCCUBUS , 83 );
 		AddHeroCreatures( "Oddrema", CREATURE_SUCCUBUS , 103 );
@@ -144,6 +147,9 @@ function SetUpTownFights(koef)
 		ChangeHeroStat("Oddrema", STAT_DEFENCE, 4);
 		ChangeHeroStat("Oddrema", STAT_SPELL_POWER, 4);
 		ChangeHeroStat("Oddrema", STAT_KNOWLEDGE, 4);
+		
+        GiveHeroSkill("Oddrema", SKILL_GATING);		
+        -- vs Freyda
 		AddHeroCreatures( "Efion", CREATURE_FRIGHTFUL_NIGHTMARE, 40 );
 		AddHeroCreatures( "Efion", CREATURE_HORNED_LEAPER, 65 );		
 		AddHeroCreatures( "Efion", CREATURE_ARCHDEVIL, 15 );
@@ -153,6 +159,10 @@ function SetUpTownFights(koef)
 		ChangeHeroStat("Efion", STAT_DEFENCE, 4);
 		ChangeHeroStat("Efion", STAT_SPELL_POWER, 4);
 		ChangeHeroStat("Efion", STAT_KNOWLEDGE, 4);	
+		
+        GiveHeroSkill("Efion", SKILL_GATING);
+        GiveHeroSkill("Efion", PERK_DEMONIC_FIRE);		
+		-- vs Gotai
 		AddHeroCreatures( "Calid", CREATURE_ARCHDEVIL, 17 );
 		AddHeroCreatures( "Calid", CREATURE_INFERNAL_SUCCUBUS, 116 );
 		AddHeroCreatures( "Calid", CREATURE_CERBERI, 333 );
@@ -163,7 +173,11 @@ function SetUpTownFights(koef)
 		ChangeHeroStat("Calid", STAT_ATTACK, 8);
 		ChangeHeroStat("Calid", STAT_DEFENCE, 8);
 		ChangeHeroStat("Calid", STAT_SPELL_POWER, 4);
-		ChangeHeroStat("Calid", STAT_KNOWLEDGE, 3);	
+		ChangeHeroStat("Calid", STAT_KNOWLEDGE, 3);
+		
+        GiveHeroSkill("Calid", SKILL_GATING);
+        GiveHeroSkill("Calid", PERK_DEMONIC_FIRE);		
+		-- vs Ylaya
 		AddHeroCreatures( "Jazaz", CREATURE_ARCH_DEMON, 37 );
 		AddHeroCreatures( "Jazaz", CREATURE_FIREBREATHER_HOUND, 500 );
 		AddHeroCreatures( "Jazaz", CREATURE_BALOR, 66);
@@ -172,34 +186,57 @@ function SetUpTownFights(koef)
 		ChangeHeroStat("Jazaz", STAT_ATTACK, 4);
 		ChangeHeroStat("Jazaz", STAT_DEFENCE, 4);
 		ChangeHeroStat("Jazaz", STAT_SPELL_POWER, 22);
-		ChangeHeroStat("Jazaz", STAT_KNOWLEDGE, 4);		
+		ChangeHeroStat("Jazaz", STAT_KNOWLEDGE, 4);
+		
+        GiveHeroSkill("Jazaz", SKILL_GATING);
+		GiveHeroSkill("Jazaz", PERK_DEMONIC_FIRE);			
+		
+	-- 	Side heroes that guard the barrier
+		GiveExp("Marder", 706000);
         AddHeroCreatures("Marder", CREATURE_ARCHDEVIL, 8);	
         AddHeroCreatures("Marder", CREATURE_INFERNAL_SUCCUBUS, 75);	
         AddHeroCreatures("Marder", CREATURE_CERBERI, 150);		
-		AddHeroCreatures("Marder", CREATURE_HORNED_DEMON, 190);	
+		AddHeroCreatures("Marder", CREATURE_HORNED_DEMON, 190);
+		
+		GiveExp("Nymus", 706000);		
 		AddHeroCreatures("Nymus", CREATURE_ARCH_DEMON, 10);
 		AddHeroCreatures("Nymus", CREATURE_FIREBREATHER_HOUND, 150);
 		AddHeroCreatures("Nymus", CREATURE_SUCCUBUS_SEDUCER, 55);
-		AddHeroCreatures("Nymus", CREATURE_QUASIT, 350);	
+		AddHeroCreatures("Nymus", CREATURE_QUASIT, 350);
+		
+	-- Chief demon 	
+		GiveExp("Deleb", 3000000);
+		GiveHeroSkill("Deleb", SKILL_LEARNING);	
         AddHeroCreatures("Deleb", CREATURE_CERBERI, 100);
         AddHeroCreatures("Deleb", CREATURE_FIRE_ELEMENTAL, 50);	
         AddHeroCreatures("Deleb", CREATURE_HELLMARE, 40);
         AddHeroCreatures("Deleb", CREATURE_BALOR, 20);
-        AddHeroCreatures("Deleb", CREATURE_IMP, 150);		
+        AddHeroCreatures("Deleb", CREATURE_IMP, 150);	
+		
+	-- Extra units for mines 
+        -- Gold mines	
 		AddObjectCreatures("mine1", CREATURE_ARCH_DEMON, 14);
 		AddObjectCreatures("mine2", CREATURE_SUCCUBUS_SEDUCER, 110);
 		AddObjectCreatures("mine3", CREATURE_HELLMARE, 75);	
+		--Dwarven treasuries
         AddObjectCreatures("DT1", CREATURE_HORNED_LEAPER, 200);
-        AddObjectCreatures("DT1", CREATURE_SUCCUBUS_SEDUCER, 45);	
+        AddObjectCreatures("DT1", CREATURE_SUCCUBUS_SEDUCER, 45);
+		
         AddObjectCreatures("DT2", CREATURE_FIREBREATHER_HOUND, 85);
         AddObjectCreatures("DT2", CREATURE_QUASIT, 250);
+		-- Sawnwill 
         AddObjectCreatures("SW2", CREATURE_QUASIT, 400);
         AddObjectCreatures("SW2", CREATURE_FRIGHTFUL_NIGHTMARE, 25);
+		-- Key guards 
         AddObjectCreatures("KG1", CREATURE_HELLMARE, 65);
         AddObjectCreatures("KG1", CREATURE_IMP, 260);	
+		
         AddObjectCreatures("KG2", CREATURE_HELLMARE, 65);
-        AddObjectCreatures("KG2", CREATURE_FIRE_ELEMENTAL, 65);			
-	elseif GetDifficulty() == DIFFICULTY_HARD then
+        AddObjectCreatures("KG2", CREATURE_FIRE_ELEMENTAL, 65);	
+		
+	elseif diff == 3 then
+	-- Inferno defenders
+        -- vs Wulfstan	
 		AddHeroCreatures( "Oddrema", CREATURE_HORNED_DEMON , 933 );
 		AddHeroCreatures( "Oddrema", CREATURE_INFERNAL_SUCCUBUS , 167 );
 		AddHeroCreatures( "Oddrema", CREATURE_SUCCUBUS , 207 );
@@ -210,7 +247,11 @@ function SetUpTownFights(koef)
 		ChangeHeroStat("Oddrema", STAT_ATTACK, 8);
 		ChangeHeroStat("Oddrema", STAT_DEFENCE, 8);
 		ChangeHeroStat("Oddrema", STAT_SPELL_POWER, 8);
-		ChangeHeroStat("Oddrema", STAT_KNOWLEDGE, 8);		
+		ChangeHeroStat("Oddrema", STAT_KNOWLEDGE, 8);
+
+        GiveHeroSkill("Oddrema", SKILL_GATING);	
+        GiveHeroSkill("Oddrema", SKILL_GATING);			
+		-- vs Freyda
 		AddHeroCreatures( "Efion", CREATURE_FRIGHTFUL_NIGHTMARE, 60 );
 		AddHeroCreatures( "Efion", CREATURE_HORNED_LEAPER, 130 );		
 		AddHeroCreatures( "Efion", CREATURE_ARCHDEVIL, 25 );
@@ -220,6 +261,12 @@ function SetUpTownFights(koef)
 		ChangeHeroStat("Efion", STAT_DEFENCE, 8);
 		ChangeHeroStat("Efion", STAT_SPELL_POWER, 8);
 		ChangeHeroStat("Efion", STAT_KNOWLEDGE, 8);
+		
+        GiveHeroSkill("Efion", SKILL_GATING);	
+        GiveHeroSkill("Efion", SKILL_GATING);
+        GiveHeroSkill("Efion", PERK_DEMONIC_FIRE);
+        GiveHeroSkill("Efion", DEMON_FEAT_DEMONIC_RETALIATION);		
+		-- vs Gotai
 		AddHeroCreatures( "Calid", CREATURE_ARCHDEVIL, 33 );
 		AddHeroCreatures( "Calid", CREATURE_CERBERI, 666 );
 		AddHeroCreatures( "Calid", CREATURE_FIREBREATHER_HOUND, 666 );
@@ -231,6 +278,14 @@ function SetUpTownFights(koef)
 		ChangeHeroStat("Calid", STAT_DEFENCE, 16);
 		ChangeHeroStat("Calid", STAT_SPELL_POWER, 8);
 		ChangeHeroStat("Calid", STAT_KNOWLEDGE, 6);
+
+        GiveHeroSkill("Calid", SKILL_GATING);
+        GiveHeroSkill("Calid", SKILL_GATING);
+        GiveHeroSkill("Calid", PERK_DEMONIC_FIRE);
+        GiveHeroSkill("Calid", DEMON_FEAT_GATING_MASTERY);	
+		GiveHeroSkill("Calid", SKILL_WAR_MACHINES);		
+		GiveHeroSkill("Calid", PERK_CATAPULT);		
+		-- vs Ylaya
 		AddHeroCreatures( "Jazaz", CREATURE_ARCH_DEMON, 73 );
 		AddHeroCreatures( "Jazaz", CREATURE_FIREBREATHER_HOUND, 1000 );
 		AddHeroCreatures( "Jazaz", CREATURE_BALOR, 133);
@@ -240,25 +295,43 @@ function SetUpTownFights(koef)
 		ChangeHeroStat("Jazaz", STAT_DEFENCE, 8);
 		ChangeHeroStat("Jazaz", STAT_SPELL_POWER, 44);
 		ChangeHeroStat("Jazaz", STAT_KNOWLEDGE, 8);
+		
+        GiveHeroSkill("Jazaz", SKILL_GATING);
+        GiveHeroSkill("Jazaz", SKILL_GATING);
+		GiveHeroSkill("Jazaz", PERK_DEMONIC_FIRE);
+        GiveHeroSkill("Jazaz", DEMON_FEAT_DEMONIC_RETALIATION);		
+	-- 	Side heroes that guard the barrier	
+		GiveExp("Marder", 846000);
+		GiveHeroSkill("Marder", SKILL_LEARNING);
+		GiveHeroSkill("Marder", SKILL_GATING);	
         AddHeroCreatures("Marder", CREATURE_ARCHDEVIL, 16);	
         AddHeroCreatures("Marder", CREATURE_INFERNAL_SUCCUBUS, 150);	
         AddHeroCreatures("Marder", CREATURE_CERBERI, 300);		
 		AddHeroCreatures("Marder", CREATURE_HORNED_DEMON, 380);
+
+		GiveExp("Nymus", 846000);
+		GiveHeroSkill("Nymus", SKILL_LEARNING);			
 		AddHeroCreatures("Nymus", CREATURE_ARCH_DEMON, 20);
 		AddHeroCreatures("Nymus", CREATURE_FIREBREATHER_HOUND, 300);
 		AddHeroCreatures("Nymus", CREATURE_SUCCUBUS_SEDUCER, 110);
 		AddHeroCreatures("Nymus", CREATURE_QUASIT, 700);
+	-- chief demon	
+		GiveExp("Deleb", 7640000);		
+		GiveHeroSkill("Deleb", SKILL_LEARNING);	
         AddHeroCreatures("Deleb", CREATURE_CERBERI, 200);
         AddHeroCreatures("Deleb", CREATURE_FIRE_ELEMENTAL, 100);	
         AddHeroCreatures("Deleb", CREATURE_HELLMARE, 80);
         AddHeroCreatures("Deleb", CREATURE_BALOR, 40);
-        AddHeroCreatures("Deleb", CREATURE_IMP, 300);		
+        AddHeroCreatures("Deleb", CREATURE_IMP, 300);
+	-- Extra units for mines 
+        -- Gold mines		
         AddObjectCreatures("mine1", CREATURE_ARCHDEVIL, 28);
         AddObjectCreatures("mine1", CREATURE_ARCH_DEMON, 28);
 		AddObjectCreatures("mine2", CREATURE_SUCCUBUS_SEDUCER, 220);
 		AddObjectCreatures("mine2", CREATURE_INFERNAL_SUCCUBUS, 220);
 		AddObjectCreatures("mine3", CREATURE_HELLMARE, 150);	
 		AddObjectCreatures("mine3", CREATURE_FRIGHTFUL_NIGHTMARE, 150);	
+		--Dwarven treasuries
         AddObjectCreatures("DT1", CREATURE_HORNED_LEAPER, 400);
         AddObjectCreatures("DT1", CREATURE_SUCCUBUS_SEDUCER, 90);
         AddObjectCreatures("DT1", CREATURE_HORNED_DEMON, 400);
@@ -267,10 +340,12 @@ function SetUpTownFights(koef)
         AddObjectCreatures("DT2", CREATURE_QUASIT, 500);
         AddObjectCreatures("DT2", CREATURE_CERBERI, 170);
         AddObjectCreatures("DT2", CREATURE_IMP, 500);
+		-- Sawnwills
         AddObjectCreatures("SW2", CREATURE_QUASIT, 600);
         AddObjectCreatures("SW2", CREATURE_FRIGHTFUL_NIGHTMARE, 50);
         AddObjectCreatures("SW2", CREATURE_IMP, 600);
-        AddObjectCreatures("SW2", CREATURE_HELLMARE, 50);	
+        AddObjectCreatures("SW2", CREATURE_HELLMARE, 50);
+		-- Key guards  
         AddObjectCreatures("KG1", CREATURE_FRIGHTFUL_NIGHTMARE, 130);
         AddObjectCreatures("KG1", CREATURE_HELLMARE, 130);
 		AddObjectCreatures("KG1", CREATURE_IMP, 520);
@@ -278,7 +353,10 @@ function SetUpTownFights(koef)
 		AddObjectCreatures("KG2", CREATURE_HELLMARE, 130);
 		AddObjectCreatures("KG2", CREATURE_FRIGHTFUL_NIGHTMARE, 130);		
         AddObjectCreatures("KG2", CREATURE_FIRE_ELEMENTAL, 130);
-	elseif GetDifficulty()==DIFFICULTY_HEROIC then
+		
+	elseif diff == 4 then
+	-- Inferno defenders
+        -- vs Wulfstan	
 		AddHeroCreatures( "Oddrema", CREATURE_HORNED_DEMON , 1400 );
 		AddHeroCreatures( "Oddrema", CREATURE_INFERNAL_SUCCUBUS , 250 );
 		AddHeroCreatures( "Oddrema", CREATURE_SUCCUBUS , 310 );
@@ -289,7 +367,11 @@ function SetUpTownFights(koef)
 		ChangeHeroStat("Oddrema", STAT_ATTACK, 12);
 		ChangeHeroStat("Oddrema", STAT_DEFENCE, 12);
 		ChangeHeroStat("Oddrema", STAT_SPELL_POWER, 12);
-		ChangeHeroStat("Oddrema", STAT_KNOWLEDGE, 9);		
+		ChangeHeroStat("Oddrema", STAT_KNOWLEDGE, 9);
+		
+        GiveHeroSkill("Oddrema", SKILL_GATING);	
+        GiveHeroSkill("Oddrema", SKILL_GATING);			
+		-- vs Freyda
 		AddHeroCreatures( "Efion", CREATURE_FRIGHTFUL_NIGHTMARE, 80 );
 		AddHeroCreatures( "Efion", CREATURE_HORNED_LEAPER, 195 );		
 		AddHeroCreatures( "Efion", CREATURE_ARCHDEVIL, 35 );
@@ -298,7 +380,15 @@ function SetUpTownFights(koef)
 		ChangeHeroStat("Efion", STAT_ATTACK, 12);
 		ChangeHeroStat("Efion", STAT_DEFENCE, 12);
 		ChangeHeroStat("Efion", STAT_SPELL_POWER, 12);
-		ChangeHeroStat("Efion", STAT_KNOWLEDGE, 9);		
+		ChangeHeroStat("Efion", STAT_KNOWLEDGE, 9);	
+	
+        GiveHeroSkill("Efion", SKILL_GATING);
+        GiveHeroSkill("Efion", SKILL_GATING);	
+        GiveHeroSkill("Efion", SKILL_GATING);
+        GiveHeroSkill("Efion", PERK_DEMONIC_FIRE);
+        GiveHeroSkill("Efion", DEMON_FEAT_DEMONIC_RETALIATION);	
+        GiveHeroSkill("Efion", DEMON_FEAT_CRITICAL_GATING);	
+		-- vs Gotai
 		AddHeroCreatures( "Calid", CREATURE_ARCHDEVIL, 50 );
 		AddHeroCreatures( "Calid", CREATURE_CERBERI, 1000 );
 		AddHeroCreatures( "Calid", CREATURE_FIREBREATHER_HOUND, 1000 );
@@ -310,6 +400,17 @@ function SetUpTownFights(koef)
 		ChangeHeroStat("Calid", STAT_DEFENCE, 24);
 		ChangeHeroStat("Calid", STAT_SPELL_POWER, 12);
 		ChangeHeroStat("Calid", STAT_KNOWLEDGE, 9);	
+		
+        GiveHeroSkill("Calid", SKILL_GATING);
+        GiveHeroSkill("Calid", SKILL_GATING);
+        GiveHeroSkill("Calid", SKILL_GATING);
+        GiveHeroSkill("Calid", PERK_DEMONIC_FIRE);
+        GiveHeroSkill("Calid", DEMON_FEAT_GATING_MASTERY);	
+        GiveHeroSkill("Calid", DEMON_FEAT_CRITICAL_GATING);	
+		GiveHeroSkill("Calid", SKILL_WAR_MACHINES);
+		GiveHeroSkill("Calid", SKILL_WAR_MACHINES);		
+		GiveHeroSkill("Calid", PERK_CATAPULT);		
+		-- vs Ylaya
 		AddHeroCreatures( "Jazaz", CREATURE_ARCH_DEMON, 111 );
 		AddHeroCreatures( "Jazaz", CREATURE_FIREBREATHER_HOUND, 1000 );
 		AddHeroCreatures( "Jazaz", CREATURE_BALOR, 200);
@@ -318,28 +419,49 @@ function SetUpTownFights(koef)
 		ChangeHeroStat("Jazaz", STAT_ATTACK, 12);
 		ChangeHeroStat("Jazaz", STAT_DEFENCE, 12);
 		ChangeHeroStat("Jazaz", STAT_SPELL_POWER, 66);
-		ChangeHeroStat("Jazaz", STAT_KNOWLEDGE, 12);		
+		ChangeHeroStat("Jazaz", STAT_KNOWLEDGE, 12);
+		
+        GiveHeroSkill("Jazaz", SKILL_GATING);
+        GiveHeroSkill("Jazaz", SKILL_GATING);
+        GiveHeroSkill("Jazaz", SKILL_GATING);
+		GiveHeroSkill("Jazaz", PERK_DEMONIC_FIRE);
+        GiveHeroSkill("Jazaz", DEMON_FEAT_DEMONIC_RETALIATION);	
+        GiveHeroSkill("Jazaz", DEMON_FEAT_CRITICAL_GATING);
+		
+	-- 	Side heroes that guard the barrier
+		GiveExp("Marder", 1210000);
+		GiveHeroSkill("Marder", SKILL_LEARNING);
+		GiveHeroSkill("Marder", SKILL_GATING);	
         AddHeroCreatures("Marder", CREATURE_ARCHDEVIL, 24);	
         AddHeroCreatures("Marder", CREATURE_INFERNAL_SUCCUBUS, 225);	
         AddHeroCreatures("Marder", CREATURE_CERBERI, 450);		
 		AddHeroCreatures("Marder", CREATURE_HORNED_DEMON, 540);
 		GiveHeroSkill("Marder", DEMON_FEAT_CRITICAL_GATING);
+
+		GiveExp("Nymus", 1210000);
+		GiveHeroSkill("Nymus", SKILL_LEARNING);		
 		AddHeroCreatures("Nymus", CREATURE_ARCH_DEMON, 30);
 		AddHeroCreatures("Nymus", CREATURE_FIREBREATHER_HOUND, 450);
 		AddHeroCreatures("Nymus", CREATURE_SUCCUBUS_SEDUCER, 165);
 		AddHeroCreatures("Nymus", CREATURE_QUASIT, 1050);
-		GiveHeroSkill("Nymus", DEMON_FEAT_CRITICAL_GATING);	
+		GiveHeroSkill("Nymus", DEMON_FEAT_CRITICAL_GATING);
+	-- chief demon	
+		GiveExp("Deleb", 20000000);
+		GiveHeroSkill("Deleb", SKILL_LEARNING);	
         AddHeroCreatures("Deleb", CREATURE_CERBERI, 300);
         AddHeroCreatures("Deleb", CREATURE_FIRE_ELEMENTAL, 150);	
         AddHeroCreatures("Deleb", CREATURE_HELLMARE, 120);
         AddHeroCreatures("Deleb", CREATURE_BALOR, 60);
-        AddHeroCreatures("Deleb", CREATURE_IMP, 450);			
+        AddHeroCreatures("Deleb", CREATURE_IMP, 450);
+	-- Extra units for mines 
+        -- Gold mines		
         AddObjectCreatures("mine1", CREATURE_ARCHDEVIL, 42);
         AddObjectCreatures("mine1", CREATURE_ARCH_DEMON, 42);
 		AddObjectCreatures("mine2", CREATURE_SUCCUBUS_SEDUCER, 330);
 		AddObjectCreatures("mine2", CREATURE_INFERNAL_SUCCUBUS, 330);
 		AddObjectCreatures("mine3", CREATURE_HELLMARE, 225);	
 		AddObjectCreatures("mine3", CREATURE_FRIGHTFUL_NIGHTMARE, 225);	
+		--Dwarven treasuries		
         AddObjectCreatures("DT1", CREATURE_HORNED_LEAPER, 600);
         AddObjectCreatures("DT1", CREATURE_SUCCUBUS_SEDUCER, 135);
         AddObjectCreatures("DT1", CREATURE_HORNED_DEMON, 600);
@@ -348,10 +470,12 @@ function SetUpTownFights(koef)
         AddObjectCreatures("DT2", CREATURE_QUASIT, 750);
         AddObjectCreatures("DT2", CREATURE_CERBERI, 255);
         AddObjectCreatures("DT2", CREATURE_IMP, 750);	
+		-- Sawnwills		
         AddObjectCreatures("SW2", CREATURE_QUASIT, 800);
         AddObjectCreatures("SW2", CREATURE_FRIGHTFUL_NIGHTMARE, 75);
         AddObjectCreatures("SW2", CREATURE_IMP, 800);
-        AddObjectCreatures("SW2", CREATURE_HELLMARE, 75);	
+        AddObjectCreatures("SW2", CREATURE_HELLMARE, 75);
+		-- Key guards		
         AddObjectCreatures("KG1", CREATURE_FRIGHTFUL_NIGHTMARE, 195);
         AddObjectCreatures("KG1", CREATURE_HELLMARE, 195);
 		AddObjectCreatures("KG1", CREATURE_IMP, 780);
@@ -359,6 +483,7 @@ function SetUpTownFights(koef)
 		AddObjectCreatures("KG2", CREATURE_HELLMARE, 195);
 		AddObjectCreatures("KG2", CREATURE_FRIGHTFUL_NIGHTMARE, 195);		
         AddObjectCreatures("KG2", CREATURE_FIRE_ELEMENTAL, 195);
+		-- Additional units for Freyda; only archangels and paladins will be added from this list
 	    AddHeroCreatures("Freyda", CREATURE_CLERIC, 5);
 	    AddHeroCreatures("Freyda", CREATURE_BATTLE_GRIFFIN, 6);		
 	    AddHeroCreatures("Freyda", CREATURE_SWORDSMAN, 5);
@@ -415,45 +540,18 @@ DIFFICULTY = {
 		GiveArtefact("Biara", 50); -- Helm of Dwarven Kings = immune to blind, 3 knowledge & defence
         GiveArtefact("Biara", 106); -- War drum of the legion = +T4 native units 		
 		GiveArtefact("Zehir", 76); -- tome of destruction
-		GiveExp("Deleb", 1210000);
-		GiveHeroWarMachine("Deleb", WAR_MACHINE_BALLISTA);
-		GiveHeroWarMachine("Deleb", WAR_MACHINE_AMMO_CART);
-		GiveHeroWarMachine("Deleb", WAR_MACHINE_FIRST_AID_TENT);		
-		GiveExp("Nymus", 492000);
-		GiveHeroWarMachine("Nymus", WAR_MACHINE_BALLISTA);
-		GiveHeroWarMachine("Nymus", WAR_MACHINE_AMMO_CART);
-		GiveHeroWarMachine("Nymus", WAR_MACHINE_FIRST_AID_TENT);		
+		GiveExp("Deleb", 1210000);		
+		GiveExp("Nymus", 492000);		
 		GiveExp("Marder", 492000);
-		GiveHeroWarMachine("Marder", WAR_MACHINE_BALLISTA);
-		GiveHeroWarMachine("Marder", WAR_MACHINE_AMMO_CART);
-		GiveHeroWarMachine("Marder", WAR_MACHINE_FIRST_AID_TENT);		
+		
+		--Dark elves
 		GiveExp("Dalom", 492000);
-		GiveHeroSkill("Dalom", PERK_NO_REST_FOR_THE_WICKED);
-		GiveHeroWarMachine("Dalom", WAR_MACHINE_BALLISTA);
-		GiveHeroWarMachine("Dalom", WAR_MACHINE_AMMO_CART);
-		GiveHeroWarMachine("Dalom", WAR_MACHINE_FIRST_AID_TENT);		
-		GiveExp("Menel", 492000);
-		GiveHeroWarMachine("Menel", WAR_MACHINE_BALLISTA);
-		GiveHeroWarMachine("Menel", WAR_MACHINE_AMMO_CART);
-		GiveHeroWarMachine("Menel", WAR_MACHINE_FIRST_AID_TENT);		
-		GiveExp("Ferigl", 1210000);
-		GiveHeroWarMachine("Ferigl", WAR_MACHINE_BALLISTA);
-		GiveHeroWarMachine("Ferigl", WAR_MACHINE_AMMO_CART);
-		GiveHeroWarMachine("Ferigl", WAR_MACHINE_FIRST_AID_TENT);	
-		GiveHeroWarMachine("Oddrema", WAR_MACHINE_BALLISTA);
-		GiveHeroWarMachine("Oddrema", WAR_MACHINE_AMMO_CART);
-		GiveHeroWarMachine("Oddrema", WAR_MACHINE_FIRST_AID_TENT);	
-		GiveHeroWarMachine("Efion", WAR_MACHINE_BALLISTA);
-		GiveHeroWarMachine("Efion", WAR_MACHINE_AMMO_CART);
-		GiveHeroWarMachine("Efion", WAR_MACHINE_FIRST_AID_TENT);
-		GiveHeroWarMachine("Calid", WAR_MACHINE_BALLISTA);
-		GiveHeroWarMachine("Calid", WAR_MACHINE_AMMO_CART);
-		GiveHeroWarMachine("Calid", WAR_MACHINE_FIRST_AID_TENT);	
-		GiveHeroWarMachine("Jazaz", WAR_MACHINE_BALLISTA);
-		GiveHeroWarMachine("Jazaz", WAR_MACHINE_AMMO_CART);
-		GiveHeroWarMachine("Jazaz", WAR_MACHINE_FIRST_AID_TENT);			
+		GiveHeroSkill("Dalom", PERK_NO_REST_FOR_THE_WICKED);		
+		GiveExp("Menel", 492000);		
+		GiveExp("Ranleth", 1210000);
+			
 		SetUpTownFights(1);
-		print("Difficulty level is easy.");
+		print("Difficulty level is Normal.");
 	end,
 	
 	[1] = function()
@@ -466,81 +564,45 @@ DIFFICULTY = {
 		GiveArtefact("Biara", 50); -- Helm of Dwarven Kings = immune to blind, 3 knowledge & defence	
         GiveArtefact("Biara", 107); -- Horn of the legion = +T5 native units 		
 		GiveArtefact("Zehir", 76); -- tome of destruction
-		GiveExp("Deleb", 3000000);
-		GiveHeroSkill("Deleb", SKILL_LEARNING);	
-		GiveHeroWarMachine("Deleb", WAR_MACHINE_BALLISTA);
-		GiveHeroWarMachine("Deleb", WAR_MACHINE_AMMO_CART);
-		GiveHeroWarMachine("Deleb", WAR_MACHINE_FIRST_AID_TENT);		
-		GiveExp("Nymus", 706000);
-		GiveHeroWarMachine("Nymus", WAR_MACHINE_BALLISTA);
-		GiveHeroWarMachine("Nymus", WAR_MACHINE_AMMO_CART);
-		GiveHeroWarMachine("Nymus", WAR_MACHINE_FIRST_AID_TENT);		
-		GiveExp("Marder", 706000);
-		GiveHeroWarMachine("Marder", WAR_MACHINE_BALLISTA);
-		GiveHeroWarMachine("Marder", WAR_MACHINE_AMMO_CART);
-		GiveHeroWarMachine("Marder", WAR_MACHINE_FIRST_AID_TENT);		
+
+	-- Dark elves 	
 		GiveExp("Dalom", 846000);
 		GiveHeroSkill("Dalom", PERK_NO_REST_FOR_THE_WICKED);
 		ChangeHeroStat("Dalom", STAT_ATTACK, 5);
 		ChangeHeroStat("Dalom", STAT_DEFENCE, 5);
 		ChangeHeroStat("Dalom", STAT_SPELL_POWER, 5);
 		ChangeHeroStat("Dalom", STAT_KNOWLEDGE, 5);
-		GiveHeroWarMachine("Dalom", WAR_MACHINE_BALLISTA);
-		GiveHeroWarMachine("Dalom", WAR_MACHINE_AMMO_CART);
-		GiveHeroWarMachine("Dalom", WAR_MACHINE_FIRST_AID_TENT);
         AddHeroCreatures("Dalom", CREATURE_BLACK_DRAGON, 10);	
         AddHeroCreatures("Dalom", CREATURE_MATRIARCH, 15);
         AddHeroCreatures("Dalom", CREATURE_ASSASSIN, 150);	
-        AddHeroCreatures("Dalom", CREATURE_BLOOD_WITCH, 100);		
+        AddHeroCreatures("Dalom", CREATURE_BLOOD_WITCH, 100);
+		
 		GiveExp("Menel", 706000);
 		ChangeHeroStat("Menel", STAT_ATTACK, 5);
 		ChangeHeroStat("Menel", STAT_DEFENCE, 5);
 		ChangeHeroStat("Menel", STAT_SPELL_POWER, 5);
 		ChangeHeroStat("Menel", STAT_KNOWLEDGE, 5);	
-		GiveHeroWarMachine("Menel", WAR_MACHINE_BALLISTA);
-		GiveHeroWarMachine("Menel", WAR_MACHINE_AMMO_CART);
-		GiveHeroWarMachine("Menel", WAR_MACHINE_FIRST_AID_TENT);
         AddHeroCreatures("Menel", CREATURE_ASSASSIN, 100);	
         AddHeroCreatures("Menel", CREATURE_BLOOD_WITCH, 70);	
         AddHeroCreatures("Menel", CREATURE_MATRIARCH, 15);
         AddHeroCreatures("Menel", CREATURE_MINOTAUR_KING, 50);	
-        AddHeroCreatures("Menel", CREATURE_BLACK_RIDER, 30);		
-		GiveExp("Ferigl", 3000000);
-		ChangeHeroStat("Ferigl", STAT_ATTACK, 5);
-		ChangeHeroStat("Ferigl", STAT_DEFENCE, 5);
-		ChangeHeroStat("Ferigl", STAT_SPELL_POWER, 5);
-		ChangeHeroStat("Ferigl", STAT_KNOWLEDGE, 5);
-        GiveHeroSkill("Ferigl", SKILL_LEARNING);
-		GiveHeroWarMachine("Ferigl", WAR_MACHINE_BALLISTA);
-		GiveHeroWarMachine("Ferigl", WAR_MACHINE_AMMO_CART);
-		GiveHeroWarMachine("Ferigl", WAR_MACHINE_FIRST_AID_TENT);
-		AddHeroCreatures("Ferigl", CREATURE_BLACK_RIDER, 10);
-		AddHeroCreatures("Ferigl", CREATURE_BLOOD_WITCH, 120);
-		AddHeroCreatures("Ferigl", CREATURE_RED_DRAGON, 15);
-		AddHeroCreatures("Ferigl", CREATURE_ASSASSIN, 160);
-		AddHeroCreatures("Ferigl", CREATURE_MINOTAUR_CAPTAIN, 80);
-		AddHeroCreatures("Ferigl", CREATURE_MATRIARCH, 22);		
-        GiveHeroSkill("Oddrema", SKILL_GATING);	
-		GiveHeroWarMachine("Oddrema", WAR_MACHINE_BALLISTA);
-		GiveHeroWarMachine("Oddrema", WAR_MACHINE_AMMO_CART);
-		GiveHeroWarMachine("Oddrema", WAR_MACHINE_FIRST_AID_TENT);		
-        GiveHeroSkill("Efion", SKILL_GATING);
-        GiveHeroSkill("Efion", PERK_DEMONIC_FIRE);
-		GiveHeroWarMachine("Efion", WAR_MACHINE_BALLISTA);
-		GiveHeroWarMachine("Efion", WAR_MACHINE_AMMO_CART);
-		GiveHeroWarMachine("Efion", WAR_MACHINE_FIRST_AID_TENT);		
-        GiveHeroSkill("Calid", SKILL_GATING);
-        GiveHeroSkill("Calid", PERK_DEMONIC_FIRE);
-		GiveHeroWarMachine("Calid", WAR_MACHINE_BALLISTA);
-		GiveHeroWarMachine("Calid", WAR_MACHINE_AMMO_CART);
-		GiveHeroWarMachine("Calid", WAR_MACHINE_FIRST_AID_TENT);		
-        GiveHeroSkill("Jazaz", SKILL_GATING);
-		GiveHeroSkill("Jazaz", PERK_DEMONIC_FIRE);
-		GiveHeroWarMachine("Jazaz", WAR_MACHINE_BALLISTA);
-		GiveHeroWarMachine("Jazaz", WAR_MACHINE_AMMO_CART);
-		GiveHeroWarMachine("Jazaz", WAR_MACHINE_FIRST_AID_TENT);		
+        AddHeroCreatures("Menel", CREATURE_BLACK_RIDER, 30);
+		
+		GiveExp("Ranleth", 3000000);
+		ChangeHeroStat("Ranleth", STAT_ATTACK, 5);
+		ChangeHeroStat("Ranleth", STAT_DEFENCE, 5);
+		ChangeHeroStat("Ranleth", STAT_SPELL_POWER, 5);
+		ChangeHeroStat("Ranleth", STAT_KNOWLEDGE, 5);
+        GiveHeroSkill("Ranleth", SKILL_LEARNING);
+		AddHeroCreatures("Ranleth", CREATURE_BLACK_RIDER, 10);
+		AddHeroCreatures("Ranleth", CREATURE_BLOOD_WITCH, 120);
+		AddHeroCreatures("Ranleth", CREATURE_RED_DRAGON, 15);
+		AddHeroCreatures("Ranleth", CREATURE_ASSASSIN, 160);
+		AddHeroCreatures("Ranleth", CREATURE_MINOTAUR_CAPTAIN, 80);
+		AddHeroCreatures("Ranleth", CREATURE_MATRIARCH, 22);
+		
 		SetUpTownFights(2);
-		print("Difficulty level is normal.");
+		print("Difficulty level is Hard.");
 	end,
 	
 	[2] = function()
@@ -556,22 +618,8 @@ DIFFICULTY = {
 		GiveArtefact("Biara", 50); -- Helm of Dwarven Kings = immune to blind, 3 knowledge & defence		
         GiveArtefact("Biara", 108); -- Mantle of the legion = +T6 native units 		
 		GiveArtefact("Zehir", 76); -- tome of destruction
-		GiveExp("Deleb", 7640000);
-		GiveHeroWarMachine("Deleb", WAR_MACHINE_BALLISTA);
-		GiveHeroWarMachine("Deleb", WAR_MACHINE_AMMO_CART);
-		GiveHeroWarMachine("Deleb", WAR_MACHINE_FIRST_AID_TENT);		
-		GiveHeroSkill("Deleb", SKILL_LEARNING);		
-		GiveExp("Nymus", 846000);
-		GiveHeroSkill("Nymus", SKILL_LEARNING);	
-		GiveHeroWarMachine("Nymus", WAR_MACHINE_BALLISTA);
-		GiveHeroWarMachine("Nymus", WAR_MACHINE_AMMO_CART);
-		GiveHeroWarMachine("Nymus", WAR_MACHINE_FIRST_AID_TENT);		
-		GiveExp("Marder", 846000);
-		GiveHeroSkill("Marder", SKILL_LEARNING);
-		GiveHeroSkill("Marder", SKILL_GATING);	
-		GiveHeroWarMachine("Marder", WAR_MACHINE_BALLISTA);
-		GiveHeroWarMachine("Marder", WAR_MACHINE_AMMO_CART);
-		GiveHeroWarMachine("Marder", WAR_MACHINE_FIRST_AID_TENT);		
+		
+    -- Dark elves		
 		GiveExp("Dalom", 1450000);
 		GiveHeroSkill("Dalom", SKILL_LEARNING);	
         GiveHeroSkill("Dalom", PERK_NO_REST_FOR_THE_WICKED);
@@ -580,71 +628,37 @@ DIFFICULTY = {
 		ChangeHeroStat("Dalom", STAT_SPELL_POWER, 10);
 		ChangeHeroStat("Dalom", STAT_KNOWLEDGE, 10);
         GiveArtefact("Dalom", 61); -- +15% earth damage	
-		GiveHeroWarMachine("Dalom", WAR_MACHINE_BALLISTA);
-		GiveHeroWarMachine("Dalom", WAR_MACHINE_AMMO_CART);
-		GiveHeroWarMachine("Dalom", WAR_MACHINE_FIRST_AID_TENT);
         AddHeroCreatures("Dalom", CREATURE_BLACK_DRAGON, 20);	
         AddHeroCreatures("Dalom", CREATURE_MATRIARCH, 30);
         AddHeroCreatures("Dalom", CREATURE_ASSASSIN, 300);	
-        AddHeroCreatures("Dalom", CREATURE_BLOOD_WITCH, 200);		
+        AddHeroCreatures("Dalom", CREATURE_BLOOD_WITCH, 200);
+		
 		GiveExp("Menel", 846000);	
 		ChangeHeroStat("Menel", STAT_ATTACK, 10);
 		ChangeHeroStat("Menel", STAT_DEFENCE, 10);
 		ChangeHeroStat("Menel", STAT_SPELL_POWER, 10);
 		ChangeHeroStat("Menel", STAT_KNOWLEDGE, 10);
-		GiveHeroWarMachine("Menel", WAR_MACHINE_BALLISTA);
-		GiveHeroWarMachine("Menel", WAR_MACHINE_AMMO_CART);
-		GiveHeroWarMachine("Menel", WAR_MACHINE_FIRST_AID_TENT);
         AddHeroCreatures("Menel", CREATURE_ASSASSIN, 200);	
         AddHeroCreatures("Menel", CREATURE_BLOOD_WITCH, 140);	
         AddHeroCreatures("Menel", CREATURE_MATRIARCH, 30);
         AddHeroCreatures("Menel", CREATURE_MINOTAUR_KING, 100);	
-        AddHeroCreatures("Menel", CREATURE_BLACK_RIDER, 60);		
-		GiveExp("Ferigl", 7640000);	
-        GiveHeroSkill("Ferigl", SKILL_LEARNING);
-		ChangeHeroStat("Ferigl", STAT_ATTACK, 10);
-		ChangeHeroStat("Ferigl", STAT_DEFENCE, 10);
-		ChangeHeroStat("Ferigl", STAT_SPELL_POWER, 10);
-		ChangeHeroStat("Ferigl", STAT_KNOWLEDGE, 10);
-		GiveHeroWarMachine("Ferigl", WAR_MACHINE_BALLISTA);
-		GiveHeroWarMachine("Ferigl", WAR_MACHINE_AMMO_CART);
-		GiveHeroWarMachine("Ferigl", WAR_MACHINE_FIRST_AID_TENT);	
-		AddHeroCreatures("Ferigl", CREATURE_BLACK_RIDER, 30);
-		AddHeroCreatures("Ferigl", CREATURE_BLOOD_WITCH, 240);
-		AddHeroCreatures("Ferigl", CREATURE_RED_DRAGON, 30);
-		AddHeroCreatures("Ferigl", CREATURE_ASSASSIN, 320);
-		AddHeroCreatures("Ferigl", CREATURE_MINOTAUR_CAPTAIN, 160);
-		AddHeroCreatures("Ferigl", CREATURE_MATRIARCH, 44);		
-        GiveHeroSkill("Oddrema", SKILL_GATING);	
-        GiveHeroSkill("Oddrema", SKILL_GATING);	
-		GiveHeroWarMachine("Oddrema", WAR_MACHINE_BALLISTA);
-		GiveHeroWarMachine("Oddrema", WAR_MACHINE_AMMO_CART);
-		GiveHeroWarMachine("Oddrema", WAR_MACHINE_FIRST_AID_TENT);		
-        GiveHeroSkill("Efion", SKILL_GATING);	
-        GiveHeroSkill("Efion", SKILL_GATING);
-        GiveHeroSkill("Efion", PERK_DEMONIC_FIRE);
-        GiveHeroSkill("Efion", DEMON_FEAT_DEMONIC_RETALIATION);
-		GiveHeroWarMachine("Efion", WAR_MACHINE_BALLISTA);
-		GiveHeroWarMachine("Efion", WAR_MACHINE_AMMO_CART);
-		GiveHeroWarMachine("Efion", WAR_MACHINE_FIRST_AID_TENT);		
-        GiveHeroSkill("Calid", SKILL_GATING);
-        GiveHeroSkill("Calid", SKILL_GATING);
-        GiveHeroSkill("Calid", PERK_DEMONIC_FIRE);
-        GiveHeroSkill("Calid", DEMON_FEAT_GATING_MASTERY);	
-		GiveHeroSkill("Calid", SKILL_WAR_MACHINES);		
-		GiveHeroSkill("Calid", PERK_CATAPULT);		
-		GiveHeroWarMachine("Calid", WAR_MACHINE_BALLISTA);
-		GiveHeroWarMachine("Calid", WAR_MACHINE_AMMO_CART);
-		GiveHeroWarMachine("Calid", WAR_MACHINE_FIRST_AID_TENT);		
-        GiveHeroSkill("Jazaz", SKILL_GATING);
-        GiveHeroSkill("Jazaz", SKILL_GATING);
-		GiveHeroSkill("Jazaz", PERK_DEMONIC_FIRE);
-        GiveHeroSkill("Jazaz", DEMON_FEAT_DEMONIC_RETALIATION);	
-		GiveHeroWarMachine("Jazaz", WAR_MACHINE_BALLISTA);
-		GiveHeroWarMachine("Jazaz", WAR_MACHINE_AMMO_CART);
-		GiveHeroWarMachine("Jazaz", WAR_MACHINE_FIRST_AID_TENT);		
+        AddHeroCreatures("Menel", CREATURE_BLACK_RIDER, 60);	
+		
+		GiveExp("Ranleth", 7640000);	
+        GiveHeroSkill("Ranleth", SKILL_LEARNING);
+		ChangeHeroStat("Ranleth", STAT_ATTACK, 10);
+		ChangeHeroStat("Ranleth", STAT_DEFENCE, 10);
+		ChangeHeroStat("Ranleth", STAT_SPELL_POWER, 10);
+		ChangeHeroStat("Ranleth", STAT_KNOWLEDGE, 10);	
+		AddHeroCreatures("Ranleth", CREATURE_BLACK_RIDER, 30);
+		AddHeroCreatures("Ranleth", CREATURE_BLOOD_WITCH, 240);
+		AddHeroCreatures("Ranleth", CREATURE_RED_DRAGON, 30);
+		AddHeroCreatures("Ranleth", CREATURE_ASSASSIN, 320);
+		AddHeroCreatures("Ranleth", CREATURE_MINOTAUR_CAPTAIN, 160);
+		AddHeroCreatures("Ranleth", CREATURE_MATRIARCH, 44);			
+		
 		SetUpTownFights(3);	
-		print("Difficulty level is hard.");
+		print("Difficulty level is Heroic.");
 	end,
 		
 	[3] = function()
@@ -667,22 +681,7 @@ DIFFICULTY = {
 		GiveHeroSkill("Biara", DEMON_FEAT_GATING_MASTERY);
 		GiveHeroSkill("Biara", DEMON_FEAT_CRITICAL_GATING);	
 		GiveHeroSkill("Biara", DEMON_FEAT_QUICK_GATING);			
-		GiveExp("Deleb", 20000000);
-		GiveHeroSkill("Deleb", SKILL_LEARNING);
-		GiveHeroWarMachine("Deleb", WAR_MACHINE_BALLISTA);
-		GiveHeroWarMachine("Deleb", WAR_MACHINE_AMMO_CART);
-		GiveHeroWarMachine("Deleb", WAR_MACHINE_FIRST_AID_TENT);
-		GiveExp("Nymus", 1210000);
-		GiveHeroSkill("Nymus", SKILL_LEARNING);
-		GiveHeroWarMachine("Nymus", WAR_MACHINE_BALLISTA);
-		GiveHeroWarMachine("Nymus", WAR_MACHINE_AMMO_CART);
-		GiveHeroWarMachine("Nymus", WAR_MACHINE_FIRST_AID_TENT);
-		GiveExp("Marder", 1210000);
-		GiveHeroSkill("Marder", SKILL_LEARNING);
-		GiveHeroSkill("Marder", SKILL_GATING);
-		GiveHeroWarMachine("Marder", WAR_MACHINE_BALLISTA);
-		GiveHeroWarMachine("Marder", WAR_MACHINE_AMMO_CART);
-		GiveHeroWarMachine("Marder", WAR_MACHINE_FIRST_AID_TENT);		
+    -- Dark elves		
 		GiveExp("Dalom", 3000000);
 		GiveHeroSkill("Dalom", SKILL_LEARNING);
 		GiveHeroSkill("Dalom", HERO_SKILL_SHRUG_DARKNESS);
@@ -692,79 +691,38 @@ DIFFICULTY = {
 		ChangeHeroStat("Dalom", STAT_DEFENCE, 15);
 		ChangeHeroStat("Dalom", STAT_SPELL_POWER, 15);
 		ChangeHeroStat("Dalom", STAT_KNOWLEDGE, 15);	
-		GiveHeroWarMachine("Dalom", WAR_MACHINE_BALLISTA);
-		GiveHeroWarMachine("Dalom", WAR_MACHINE_AMMO_CART);
-		GiveHeroWarMachine("Dalom", WAR_MACHINE_FIRST_AID_TENT);
         AddHeroCreatures("Dalom", CREATURE_BLACK_DRAGON, 30);	
         AddHeroCreatures("Dalom", CREATURE_MATRIARCH, 45);
         AddHeroCreatures("Dalom", CREATURE_ASSASSIN, 450);	
-        AddHeroCreatures("Dalom", CREATURE_BLOOD_WITCH, 300);		
+        AddHeroCreatures("Dalom", CREATURE_BLOOD_WITCH, 300);
+		
 		GiveExp("Menel", 1210000);
 		ChangeHeroStat("Menel", STAT_ATTACK, 15);
 		ChangeHeroStat("Menel", STAT_DEFENCE, 15);
 		ChangeHeroStat("Menel", STAT_SPELL_POWER, 15);
 		ChangeHeroStat("Menel", STAT_KNOWLEDGE, 15);
-		GiveArtefact("Menel", 57); -- +1 speed
-		GiveHeroWarMachine("Menel", WAR_MACHINE_BALLISTA);
-		GiveHeroWarMachine("Menel", WAR_MACHINE_AMMO_CART);
-		GiveHeroWarMachine("Menel", WAR_MACHINE_FIRST_AID_TENT);	
+		GiveArtefact("Menel", 57); -- +1 speed	
         AddHeroCreatures("Menel", CREATURE_ASSASSIN, 300);	
         AddHeroCreatures("Menel", CREATURE_BLOOD_WITCH, 210);	
         AddHeroCreatures("Menel", CREATURE_MATRIARCH, 45);
         AddHeroCreatures("Menel", CREATURE_MINOTAUR_KING, 150);	
-        AddHeroCreatures("Menel", CREATURE_BLACK_RIDER, 90);		
-		GiveExp("Ferigl", 20000000);
-        GiveHeroSkill("Ferigl", SKILL_LEARNING);
-		ChangeHeroStat("Ferigl", STAT_ATTACK, 15);
-		ChangeHeroStat("Ferigl", STAT_DEFENCE, 15);
-		ChangeHeroStat("Ferigl", STAT_SPELL_POWER, 15);
-		ChangeHeroStat("Ferigl", STAT_KNOWLEDGE, 15);	
-		GiveHeroWarMachine("Ferigl", WAR_MACHINE_BALLISTA);
-		GiveHeroWarMachine("Ferigl", WAR_MACHINE_AMMO_CART);
-		GiveHeroWarMachine("Ferigl", WAR_MACHINE_FIRST_AID_TENT);
-        AddHeroCreatures("Ferigl", CREATURE_BLACK_RIDER, 50);
-		AddHeroCreatures("Ferigl", CREATURE_BLOOD_WITCH, 360);
-		AddHeroCreatures("Ferigl", CREATURE_RED_DRAGON, 45);
-		AddHeroCreatures("Ferigl", CREATURE_ASSASSIN, 480);
-		AddHeroCreatures("Ferigl", CREATURE_MINOTAUR_CAPTAIN, 240);
-		AddHeroCreatures("Ferigl", CREATURE_MATRIARCH, 66);			
-        GiveHeroSkill("Oddrema", SKILL_GATING);	
-        GiveHeroSkill("Oddrema", SKILL_GATING);	
-		GiveHeroWarMachine("Oddrema", WAR_MACHINE_BALLISTA);
-		GiveHeroWarMachine("Oddrema", WAR_MACHINE_AMMO_CART);
-		GiveHeroWarMachine("Oddrema", WAR_MACHINE_FIRST_AID_TENT);		
-        GiveHeroSkill("Efion", SKILL_GATING);
-        GiveHeroSkill("Efion", SKILL_GATING);	
-        GiveHeroSkill("Efion", SKILL_GATING);
-        GiveHeroSkill("Efion", PERK_DEMONIC_FIRE);
-        GiveHeroSkill("Efion", DEMON_FEAT_DEMONIC_RETALIATION);	
-        GiveHeroSkill("Efion", DEMON_FEAT_CRITICAL_GATING);
-		GiveHeroWarMachine("Efion", WAR_MACHINE_BALLISTA);
-		GiveHeroWarMachine("Efion", WAR_MACHINE_AMMO_CART);
-		GiveHeroWarMachine("Efion", WAR_MACHINE_FIRST_AID_TENT);			
-        GiveHeroSkill("Calid", SKILL_GATING);
-        GiveHeroSkill("Calid", SKILL_GATING);
-        GiveHeroSkill("Calid", SKILL_GATING);
-        GiveHeroSkill("Calid", PERK_DEMONIC_FIRE);
-        GiveHeroSkill("Calid", DEMON_FEAT_GATING_MASTERY);	
-        GiveHeroSkill("Calid", DEMON_FEAT_CRITICAL_GATING);	
-		GiveHeroSkill("Calid", SKILL_WAR_MACHINES);
-		GiveHeroSkill("Calid", SKILL_WAR_MACHINES);		
-		GiveHeroSkill("Calid", PERK_CATAPULT);
-		GiveHeroWarMachine("Calid", WAR_MACHINE_BALLISTA);
-		GiveHeroWarMachine("Calid", WAR_MACHINE_AMMO_CART);
-		GiveHeroWarMachine("Calid", WAR_MACHINE_FIRST_AID_TENT);			
-        GiveHeroSkill("Jazaz", SKILL_GATING);
-        GiveHeroSkill("Jazaz", SKILL_GATING);
-        GiveHeroSkill("Jazaz", SKILL_GATING);
-		GiveHeroSkill("Jazaz", PERK_DEMONIC_FIRE);
-        GiveHeroSkill("Jazaz", DEMON_FEAT_DEMONIC_RETALIATION);	
-        GiveHeroSkill("Jazaz", DEMON_FEAT_CRITICAL_GATING);	
-		GiveHeroWarMachine("Jazaz", WAR_MACHINE_BALLISTA);
-		GiveHeroWarMachine("Jazaz", WAR_MACHINE_AMMO_CART);
-		GiveHeroWarMachine("Jazaz", WAR_MACHINE_FIRST_AID_TENT);			
+        AddHeroCreatures("Menel", CREATURE_BLACK_RIDER, 90);
+		
+		GiveExp("Ranleth", 20000000);
+        GiveHeroSkill("Ranleth", SKILL_LEARNING);
+		ChangeHeroStat("Ranleth", STAT_ATTACK, 15);
+		ChangeHeroStat("Ranleth", STAT_DEFENCE, 15);
+		ChangeHeroStat("Ranleth", STAT_SPELL_POWER, 15);
+		ChangeHeroStat("Ranleth", STAT_KNOWLEDGE, 15);	
+        AddHeroCreatures("Ranleth", CREATURE_BLACK_RIDER, 50);
+		AddHeroCreatures("Ranleth", CREATURE_BLOOD_WITCH, 360);
+		AddHeroCreatures("Ranleth", CREATURE_RED_DRAGON, 45);
+		AddHeroCreatures("Ranleth", CREATURE_ASSASSIN, 480);
+		AddHeroCreatures("Ranleth", CREATURE_MINOTAUR_CAPTAIN, 240);
+		AddHeroCreatures("Ranleth", CREATURE_MATRIARCH, 66);	
+			
 		SetUpTownFights(4);
-		print("Difficulty level is heroic.");
+		print("Difficulty level is Impossible.");
 	end,
 }
 
@@ -830,9 +788,9 @@ OBJECTIVES = {
 		BlockTownGarrisonForAI( "inf4", not nil )
 		H55c_SetCampaignResources( PLAYER_1, 0, 0, 0, 0, 0, 10, 10000 );
 		EnableHeroAI(   "Biara", nil );
-		EnableHeroAI(  "Ferigl", nil );
-		EnableHeroAI(  "Menel", nil ); -- First wave enganging fight with Zehir 
-		EnableHeroAI(  "Dalom", nil ); -- Second wave before deal with town garrison 
+		EnableHeroAI( "Ranleth", nil );
+		EnableHeroAI(   "Menel", nil ); -- First wave enganging fight with Zehir 
+		EnableHeroAI(   "Dalom", nil ); -- Second wave before deal with town garrison 
 		EnableHeroAI(   "Efion", nil );
 		EnableHeroAI( "Oddrema", nil );
 		EnableHeroAI(   "Calid", nil );
@@ -980,13 +938,13 @@ OBJECTIVES = {
 			sleep(80);
 			DeployReserveHero( "Shadwyn", 28, 154, 1 );
 			sleep(60);
-			ChangeHeroStat( "Shadwyn", STAT_MANA_POINTS, 500 );
 			GiveArtefact("Shadwyn", 39);
 			GiveArtefact("Shadwyn", 36);
 			GiveArtefact("Shadwyn", 40);
 			GiveArtefact("Shadwyn", 59);
 			GiveArtefact("Shadwyn", 37);
 			GiveArtefact("Shadwyn", 43);
+			ChangeHeroStat( "Shadwyn", STAT_MANA_POINTS, 500 );			
 			PlayVoiceoverAndBlockGame( "/Maps/Scenario/A2C3M4/C3M4_VO17_Ylaya_01sound.xdb#xpointer(/Sound)" ); 
 			ChangeHeroStat( "Shadwyn", STAT_MOVE_POINTS, 30000 );
 			MoveHeroRealTime( "Shadwyn", 28, 143, 1 );
