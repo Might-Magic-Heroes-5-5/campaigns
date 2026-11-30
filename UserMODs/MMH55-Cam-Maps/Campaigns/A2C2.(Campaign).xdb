@@ -42,7 +42,7 @@
 					<Type>E_BONUS_CREATURE</Type>
 					<BonusArmy>
 						<Creature>CREATURE_CENTAUR</Creature>
-						<Count>24</Count>
+						<Count>40</Count>
 					</BonusArmy>
 					<BonusArtifactID>ARTIFACT_NONE</BonusArtifactID>
 					<BonusResources>
@@ -64,7 +64,7 @@
 					<Type>E_BONUS_CREATURE</Type>
 					<BonusArmy>
 						<Creature>CREATURE_ORC_WARRIOR</Creature>
-						<Count>22</Count>
+						<Count>30</Count>
 					</BonusArmy>
 					<BonusArtifactID>ARTIFACT_NONE</BonusArtifactID>
 					<BonusResources>
@@ -201,8 +201,8 @@
 					</Target>
 					<Type>E_BONUS_CREATURE</Type>
 					<BonusArmy>
-						<Creature>CREATURE_CYCLOP</Creature>
-						<Count>1</Count>
+						<Creature>CREATURE_ORCCHIEF_EXECUTIONER</Creature>
+						<Count>8</Count>
 					</BonusArmy>
 					<BonusArtifactID>ARTIFACT_NONE</BonusArtifactID>
 					<BonusResources>
@@ -228,15 +228,15 @@
 					</BonusArmy>
 					<BonusArtifactID>ARTIFACT_NONE</BonusArtifactID>
 					<BonusResources>
-						<Wood>0</Wood>
-						<Ore>0</Ore>
-						<Mercury>0</Mercury>
-						<Crystal>0</Crystal>
-						<Sulfur>0</Sulfur>
-						<Gem>0</Gem>
+						<Wood>10</Wood>
+						<Ore>10</Ore>
+						<Mercury>5</Mercury>
+						<Crystal>5</Crystal>
+						<Sulfur>5</Sulfur>
+						<Gem>5</Gem>
 						<Gold>5000</Gold>
 					</BonusResources>
-					<BonusSpellID>SPELL_SUMMON_CREATURES</BonusSpellID>
+					<BonusSpellID>SPELL_NONE</BonusSpellID>
 					<Building>TB_TOWN_HALL</Building>
 				</Item>
 				<Item>
@@ -248,7 +248,7 @@
 						<Creature>CREATURE_UNKNOWN</Creature>
 						<Count>0</Count>
 					</BonusArmy>
-					<BonusArtifactID>ARTIFACT_DWARVEN_SMITHY_HUMMER</BonusArtifactID>
+					<BonusArtifactID>GREAT_AXE_OF_GIANT_SLAYING</BonusArtifactID>
 					<BonusResources>
 						<Wood>0</Wood>
 						<Ore>0</Ore>
@@ -289,7 +289,7 @@
 					<Type>E_BONUS_CREATURE</Type>
 					<BonusArmy>
 						<Creature>CREATURE_GOBLIN</Creature>
-						<Count>30</Count>
+						<Count>50</Count>
 					</BonusArmy>
 					<BonusArtifactID>ARTIFACT_NONE</BonusArtifactID>
 					<BonusResources>
@@ -311,7 +311,7 @@
 					<Type>E_BONUS_CREATURE</Type>
 					<BonusArmy>
 						<Creature>CREATURE_CENTAUR</Creature>
-						<Count>10</Count>
+						<Count>20</Count>
 					</BonusArmy>
 					<BonusArtifactID>ARTIFACT_NONE</BonusArtifactID>
 					<BonusResources>
@@ -335,7 +335,7 @@
 						<Creature>CREATURE_UNKNOWN</Creature>
 						<Count>0</Count>
 					</BonusArmy>
-					<BonusArtifactID>ARTIFACT_VALORIOUS_ARMOR</BonusArtifactID>
+					<BonusArtifactID>ARTIFACT_BOOK_R1</BonusArtifactID>
 					<BonusResources>
 						<Wood>0</Wood>
 						<Ore>0</Ore>
@@ -378,7 +378,7 @@
 					<Type>E_BONUS_CREATURE</Type>
 					<BonusArmy>
 						<Creature>CREATURE_CYCLOP</Creature>
-						<Count>2</Count>
+						<Count>3</Count>
 					</BonusArmy>
 					<BonusArtifactID>ARTIFACT_NONE</BonusArtifactID>
 					<BonusResources>
@@ -399,8 +399,8 @@
 					</Target>
 					<Type>E_BONUS_CREATURE</Type>
 					<BonusArmy>
-						<Creature>CREATURE_WYVERN</Creature>
-						<Count>5</Count>
+						<Creature>CREATURE_SHAMAN_WITCH</Creature>
+						<Count>15</Count>
 					</BonusArmy>
 					<BonusArtifactID>ARTIFACT_NONE</BonusArtifactID>
 					<BonusResources>
@@ -424,7 +424,7 @@
 						<Creature>CREATURE_UNKNOWN</Creature>
 						<Count>0</Count>
 					</BonusArmy>
-					<BonusArtifactID>GREAT_AXE_OF_GIANT_SLAYING</BonusArtifactID>
+					<BonusArtifactID>ARTIFACT_LEGION_T5</BonusArtifactID>
 					<BonusResources>
 						<Wood>0</Wood>
 						<Ore>0</Ore>
