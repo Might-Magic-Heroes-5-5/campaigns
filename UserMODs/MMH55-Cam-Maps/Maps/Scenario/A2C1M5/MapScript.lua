@@ -266,6 +266,7 @@ CINEMATICS = {
 	end,
 	
 	performRitual = function()
+        H55c_Message.show("/Maps/Scenario/A2C1M5/messagebox_008.txt");
 		OBJECTIVES.state.OrnellaIsAlive[2] = 2;
 		BlockGame();
 		MakeHeroReturnToTavernAfterDeath('Gles', 0); -- НЕВозвращение героя в таверну
@@ -275,9 +276,9 @@ CINEMATICS = {
 		for key, value in RITUAL_TILES do
 			OpenCircleFog(value[1], value[2], value[3], value[4], value[5]);		
 			MoveCamera(value[1], value[2], value[3], value[4] + 20, value[5], value[6], value[7], value[8],value[9]);	
-			sleep(40);
+			sleep(20);
 			PlayVisualEffect( "/Effects/_(Effect)/Spells/Plague.xdb#xpointer(/Effect)", key, 0, 0, 0, 0, 0 );
-			PlayVoiceoverAndBlockGame( "/Sounds/_(Sound)/Spells/Plague.xdb#xpointer(/Sound)" );
+			PlayVoiceoverAndBlockGame( "/Sounds/_(Sound)/Spells/Plague.xdb#xpointer(/Sound)", 2.35 );
 		end
 		OpenCircleFog(137, 128, 0, 10, 1);
 		for i = 1,4 do
@@ -286,13 +287,13 @@ CINEMATICS = {
 		end
 		if IsHeroAlive("GhostFSLord") ~= nil then RemoveObject('GhostFSLord'); 	end
 		MoveCamera(137, 128, 0, 30, 1, 4.71, 0, 0, 1);
-		sleep(40);
+		sleep(20);
 		if IsObjectExists( 'Fire_wall' ) ~= nil then
 			PlayVisualEffect( "/Effects/_(Effect)/Spells/UnholyWord.xdb#xpointer(/Effect)", 'Fire_wall', 0, 0, 0, 6, 0 );
-			PlayVoiceoverAndBlockGame("/Sounds/_(Sound)/Spells/UnholyWord.xdb#xpointer(/Sound)");
+			PlayVoiceoverAndBlockGame("/Sounds/_(Sound)/Spells/UnholyWord.xdb#xpointer(/Sound)", 1.8 );
 			RemoveObject('Fire_wall');
 		end
-		sleep(40);
+		sleep(20);
 		Play2DSound( "/Maps/Scenario/A2C1M5/C1M5_AM3_Arantir_01sound.xdb#xpointer(/Sound)" );
 		UnblockGame();
 	end,
@@ -301,11 +302,11 @@ CINEMATICS = {
 		BlockGame();
 		OpenCircleFog(145, 122, GROUND, 4, 1);
 		MoveCamera(145, 122, 0, 40, 1, 0, 0, 0, 1);
-		sleep(25);
+		sleep(15);
 		PlayVisualEffect( "/Effects/_(Effect)/Spells/Teleport_Start.xdb#xpointer(/Effect)", 'Summon_ghost', 0, 0, 0, 0, 0 );
 		sleep(20);
 		DeployReserveHero("GhostFSLord", 145, 123, GROUND);
-		sleep(50);
+		sleep(25);
 		EnableHeroAI("GhostFSLord", not nil);	
 		SetObjectRotation("GhostFSLord", 270);
 		MoveHeroRealTime("GhostFSLord", 139, 128, GROUND);
@@ -316,7 +317,7 @@ CINEMATICS = {
 		until x == 139 and y == 128;
 		MoveCamera(139, 128, 0, 40, 1, 0.785, 0, 0, 1);
 		SetObjectRotation( "GhostFSLord", 270 );
-		sleep(50);
+		sleep(25);
 		local x_ara_scene, y_ara_scene, floor_ara_scene = GetObjectPosition( 'Arantir' );
 		local x_orn_scene, y_orn_scene, floor_orn_scene = GetObjectPosition( 'OrnellaNecro' );
 		SetObjectPosition( 'Arantir', 134, 128, GROUND );
@@ -326,7 +327,7 @@ CINEMATICS = {
 		UnblockGame();
 		CINEMATICS.playAndWait( 0 );
 		BlockGame();
-		sleep(50);
+		sleep(10);
 		EnableHeroAI("GhostFSLord", nil);
 		SetObjectPosition( 'Arantir', x_ara_scene, y_ara_scene, floor_ara_scene );
 		SetObjectPosition( 'OrnellaNecro', x_orn_scene, y_orn_scene, floor_orn_scene );
@@ -340,7 +341,7 @@ CINEMATICS = {
 		local x_to_return, y_to_return, floor_to_return = GetObjectPosition( "Arantir" );
 		SetObjectRotation( "Arantir", 315 );
 		SetObjectPosition( "Arantir", x, y, GROUND );
-		sleep(20);
+		sleep(10);
 		UnblockGame();
 		CINEMATICS.playAndWait( 5 );
 		BlockGame();
@@ -349,25 +350,24 @@ CINEMATICS = {
 		end
 		OpenCircleFog(169, 67, 0, 12, 1);		
 		MoveCamera(169, 67, 0, 40, 1, 0.935, 0, 0, 1);
-		sleep(80);
+		sleep(40);
 		UnblockGame();
 	end,
 	
 	paladinToDeathKnight = function()
 		BlockGame();
 		MoveCamera(126, 2, 0, 30, 1, 2.355, 0, 0, 1);
-		sleep(35);
+		sleep(17);
 		PlayVisualEffect( "/Effects/_(Effect)/Spells/Plague.xdb#xpointer(/Effect)", 'Paladin', 0, 0, 0, 0, 0 );
-		sleep(35);
+		sleep(17);
 		if IsObjectExists('Paladin') then RemoveObject('Paladin'); end
-		sleep(10);
+		sleep(5);
 		CreateMonster("Death_Knight", CREATURE_DEATH_KNIGHT, 15, 126, 2, GROUND, MONSTER_MOOD_FRIENDLY, MONSTER_COURAGE_ALWAYS_JOIN, 135);
 		local x_ara_scene, y_ara_scene, floor_ara_scene = GetObjectPosition( 'Arantir' );
 		SetObjectPosition( 'Arantir', 129, 3, GROUND );
 		SetObjectRotation( 'Arantir', 270 );
 		CINEMATICS.playAndWait( 6 );
-		sleep(15);
-		sleep(10);
+		sleep(12);
 		SetObjectPosition( 'Arantir', x_ara_scene, y_ara_scene, floor_ara_scene );
 		SetDisabledObjectMode( "Death_Knight" , DISABLED_INTERACT );
 		UnblockGame();
@@ -377,13 +377,13 @@ CINEMATICS = {
 		BlockGame();
 		OpenCircleFog(93, 57, GROUND, 6, PLAYER_1);
 		MoveCamera(93, 57, 0, 30, 1, 1.57, 0, 0, 1);
-		sleep(60);
+		sleep(30);
 		OpenCircleFog(100, 60, GROUND, 6, 1);
 		MoveCamera(100, 60, 0, 30, 1, 1.57, 0, 0, 1);	
-		sleep(60);
+		sleep(30);
 		OpenCircleFog(122, 120, GROUND, 6, 1);		
 		MoveCamera(122, 120, 0, 30, 1, 1.57, 0, 0, 1);
-		sleep(60);
+		sleep(30);
 		UnblockGame();
 	end,
 	
@@ -391,7 +391,7 @@ CINEMATICS = {
 		BlockGame();
 		SetObjectPosition( 'Arantir', 94, 60, GROUND );
 		SetObjectRotation( 'Arantir', 0 );
-		sleep(20);
+		sleep(10);
 		UnblockGame();
 		CINEMATICS.playAndWait( 3 );
 	end,
@@ -403,25 +403,25 @@ CINEMATICS = {
 		if IsObjectExists('Ritual_Succubus') then RemoveObject('Ritual_Succubus'); end
 		if IsObjectExists('Assasin') then RemoveObject('Assasin'); end
 		if IsObjectExists('Fire_for_move_to_altar') then  RemoveObject('Fire_for_move_to_altar'); end
-		sleep(10);
+		sleep(5);
 		CreateMonster("Succubus_target", CREATURE_INFERNAL_SUCCUBUS , 1, 22, 138, GROUND, MONSTER_MOOD_AGGRESSIVE, MONSTER_COURAGE_ALWAYS_FIGHT, 90);
-		sleep(20);
+		sleep(10);
 		MoveCamera(21, 138, 0, 27, 1, 0, 0, 0, 1);
-		sleep(40);
-		PlayVisualEffect( "/Effects/_(Effect)/Spells/Teleport_Start.xdb#xpointer(/Effect)", 'Under_assassin', 0, 0, 0, 0, 0 );
-		sleep(30);
-		CreateMonster("Assassin_killer", CREATURE_ASSASSIN, 1, 20, 138, GROUND, MONSTER_MOOD_FRIENDLY, MONSTER_COURAGE_ALWAYS_JOIN, 90);
 		sleep(20);
+		PlayVisualEffect( "/Effects/_(Effect)/Spells/Teleport_Start.xdb#xpointer(/Effect)", 'Under_assassin', 0, 0, 0, 0, 0 );
+		sleep(15);
+		CreateMonster("Assassin_killer", CREATURE_ASSASSIN, 1, 20, 138, GROUND, MONSTER_MOOD_FRIENDLY, MONSTER_COURAGE_ALWAYS_JOIN, 90);
+		sleep(10);
 		CINEMATICS.playAndWait( 4 );
 		PlayObjectAnimation( "Assassin_killer", "attack00", ONESHOT_STILL );
-		sleep(15);
+		sleep(8);
 		PlayObjectAnimation( "Succubus_target", "death", ONESHOT_STILL );
-		sleep(5);
+		sleep(3);
 		PlayObjectAnimation( "Assassin_killer", "stir02", ONESHOT_STILL );
-		sleep(30);
+		sleep(15);
 		PlayVisualEffect( "/Effects/_(Effect)/Spells/Teleport_Start.xdb#xpointer(/Effect)", 'Under_succubus', 0, 0, 0, 0, 0 );
 		PlayVisualEffect( "/Effects/_(Effect)/Spells/Teleport_Start.xdb#xpointer(/Effect)", 'Under_assassin', 0, 0, 0, 0, 0 );
-		sleep(20);
+		sleep(10);
 		RemoveObject("Succubus_target");
 		RemoveObject("Assassin_killer");
 		UnblockGame();
@@ -430,12 +430,12 @@ CINEMATICS = {
 	destroyPortal = function()
 		BlockGame();
 		SetObjectPosition(OBJECTIVES.destroyPortal_destroyer, 19, 138, GROUND);	
-		sleep(20);			
+		sleep(10);			
 		MoveCamera(23, 138, 0, 35, 1, 4.71, 0, 0, 1);
-		sleep(20);
+		sleep(10);
 		PlayVisualEffect( "/Effects/_(Effect)/Spells/Armageddon.xdb#xpointer(/Effect)", 'Inferno_altar', 0, 0, 0, 0, 0 );
 		Play2DSound( "/Sounds/_(Sound)/Spells/Armageddon.xdb#xpointer(/Sound)" ); ----------------DESTROY_ALTAR_SDN
-		sleep(170);
+		sleep(85);
 		for i = 1, 10 do
 			pcall(RemoveObject, "Smoke_"..i);
 		end
@@ -446,7 +446,7 @@ CINEMATICS = {
 	ghostReward = function()
 		BlockGame();
 		MoveCamera(139, 128, 0, 40, 1, 0.785, 0, 0, 1);
-		sleep(20);
+		sleep(10);
 		local x_ara_scene, y_ara_scene, floor_ara_scene = GetObjectPosition( 'Arantir' );
 		local x_orn_scene, y_orn_scene, floor_orn_scene = GetObjectPosition( 'OrnellaNecro' );
 		SetObjectPosition( 'Arantir', 134, 128, GROUND );
@@ -456,19 +456,19 @@ CINEMATICS = {
 		UnblockGame();
 		CINEMATICS.playAndWait( 2 );
 		BlockGame();
-		sleep(20);
+		sleep(10);
 		SetObjectPosition( 'Arantir', x_ara_scene, y_ara_scene, floor_ara_scene );
 		SetObjectPosition( 'OrnellaNecro', x_orn_scene, y_orn_scene, floor_orn_scene );
 		MessageBox("/Maps/Scenario/A2C1M5/messagebox_006.txt");	
 		OpenCircleFog(104, 60, GROUND, 6, 1);		
 		MoveCamera(104, 60, 0, 30, 1, 0, 0, 0, 1);
-		sleep(60);
+		sleep(30);
 		OpenCircleFog(100, 64, GROUND, 6, 1);		
 		MoveCamera(100, 64, 0, 30, 1, 0, 0, 0, 1);
-		sleep(60);
+		sleep(30);
 		OpenCircleFog(97, 60, GROUND, 6, 1);		
 		MoveCamera(97, 60, 0, 30, 1, 0, 0, 0, 1);		
-		sleep(60);
+		sleep(30);
 		UnblockGame();
 	end,
 	
@@ -484,7 +484,7 @@ CINEMATICS = {
 		startThread(SetAmbientLight, 0, "Daylight", not nil, 10);
 		SetObjectRotation('Orlando', 270 );
 		MessageBox("/Maps/Scenario/A2C1M5/messagebox_020.txt");
-		sleep(20);
+		sleep(10);
 		MoveHeroRealTime('Orlando', 158, 151, GROUND);
 		EnableHeroAI("Orlando", nil);
 		UnblockGame();
@@ -493,7 +493,7 @@ CINEMATICS = {
 	showCaravan = function()
 		OpenCircleFog(130, 1, 0, 4, 1);		
 		MoveCamera(129, 0, 0, 25, 0.55, 0, 0, 0, 1);
-		sleep(30);
+		sleep(15);
 		MessageBox("/Maps/Scenario/A2C1M5/messagebox_01"..math.random(2,4)..".txt");
 	end,
 }
@@ -581,12 +581,12 @@ A2C1M5_EVIL_TOWN_REINFORCEMENTS = {
 }
 
 function A2C1M5_reinforceEvilTown( game_diff )
-	AddObjectCreatures('Flammschrein',         CREATURE_ARCH_DEMON, A2C1M5_EVIL_TOWN_REINFORCEMENTS[game_diff][1]);
-	AddObjectCreatures('Flammschrein',          CREATURE_PIT_SPAWN, A2C1M5_EVIL_TOWN_REINFORCEMENTS[game_diff][2]);
-	AddObjectCreatures('Flammschrein',           CREATURE_HELLMARE, A2C1M5_EVIL_TOWN_REINFORCEMENTS[game_diff][3]);
-	AddObjectCreatures('Flammschrein',   CREATURE_SUCCUBUS_SEDUCER, A2C1M5_EVIL_TOWN_REINFORCEMENTS[game_diff][4]);
-	AddObjectCreatures('Flammschrein', CREATURE_FIREBREATHER_HOUND, A2C1M5_EVIL_TOWN_REINFORCEMENTS[game_diff][5]);
-	AddObjectCreatures('Flammschrein',      CREATURE_HORNED_LEAPER, A2C1M5_EVIL_TOWN_REINFORCEMENTS[game_diff][6]);
+	AddObjectCreatures( 'Flammschrein',         CREATURE_ARCH_DEMON, A2C1M5_EVIL_TOWN_REINFORCEMENTS[game_diff][1] * ghost_mod );
+	AddObjectCreatures( 'Flammschrein',          CREATURE_PIT_SPAWN, A2C1M5_EVIL_TOWN_REINFORCEMENTS[game_diff][2] * ghost_mod );
+	AddObjectCreatures( 'Flammschrein',           CREATURE_HELLMARE, A2C1M5_EVIL_TOWN_REINFORCEMENTS[game_diff][3] * ghost_mod );
+	AddObjectCreatures( 'Flammschrein',   CREATURE_SUCCUBUS_SEDUCER, A2C1M5_EVIL_TOWN_REINFORCEMENTS[game_diff][4] * ghost_mod );
+	AddObjectCreatures( 'Flammschrein', CREATURE_FIREBREATHER_HOUND, A2C1M5_EVIL_TOWN_REINFORCEMENTS[game_diff][5] * ghost_mod );
+	AddObjectCreatures( 'Flammschrein',      CREATURE_HORNED_LEAPER, A2C1M5_EVIL_TOWN_REINFORCEMENTS[game_diff][6] * ghost_mod );
 end
 
 function f_activate_castle_Merlon()
@@ -745,6 +745,7 @@ DIFFICULTY = {
 		AddObjectCreatures('Chillbury', CREATURE_FOOTMAN, 18);
 		AddObjectCreatures('Vigil', CREATURE_ARCHER, 30);
 		AddObjectCreatures('Vigil', CREATURE_FOOTMAN, 18);
+		RemoveObjectCreatures("wo", CREATURE_WOLF, 1024);
 		print("Difficulty Level is NORMAL");
 	end,
 	
@@ -775,6 +776,8 @@ DIFFICULTY = {
 		ChangeHeroStat("RedHeavenHero05", STAT_DEFENCE, 5);	
 		ChangeHeroStat("RedHeavenHero05", STAT_SPELL_POWER, 2);		
 		ChangeHeroStat("RedHeavenHero05", STAT_KNOWLEDGE, 2);	
+		RemoveObjectCreatures("wo", CREATURE_WOLF, 956);	
+		AddObjectCreatures("Elemental_Out_21", CREATURE_AIR_ELEMENTAL, 400);		
 		print("Difficulty Level is HARD");
 	end,
 	
@@ -806,6 +809,8 @@ DIFFICULTY = {
 		ChangeHeroStat("RedHeavenHero05", STAT_DEFENCE, 10);	
 		ChangeHeroStat("RedHeavenHero05", STAT_SPELL_POWER, 4);		
 		ChangeHeroStat("RedHeavenHero05", STAT_KNOWLEDGE, 4);		
+		RemoveObjectCreatures("wo", CREATURE_WOLF, 796);
+		AddObjectCreatures("Elemental_Out_21", CREATURE_AIR_ELEMENTAL, 800);		
 		print("Difficulty Level is HEROIC");
 	end,
 	
@@ -840,6 +845,7 @@ DIFFICULTY = {
 		ChangeHeroStat("RedHeavenHero05", STAT_DEFENCE, 15);	
 		ChangeHeroStat("RedHeavenHero05", STAT_SPELL_POWER, 6);		
 		ChangeHeroStat("RedHeavenHero05", STAT_KNOWLEDGE, 6);		
+		AddObjectCreatures("Elemental_Out_21", CREATURE_AIR_ELEMENTAL, 1200);		
 		print("Difficulty Level is IMPOSSIBLE");
 	end,
 }
@@ -864,6 +870,7 @@ OBJECTIVES = {
     end,
 	
 	prepare = function()
+		ghost_mod = 1.0; -- used to control Orlando reinforcements when you complete the ghost quests
 		InitTeleportsPairs();
 		GameVarBonus();
 		SetPlayerStartResources( PLAYER_2, 240, 240, 80, 140, 80, 80, 100000 );
@@ -1033,6 +1040,7 @@ OBJECTIVES = {
 			OBJECTIVES.state.removeMagicBarrier[2] = 2;
 		elseif OBJECTIVES.state.removeMagicBarrier[2] == 2 and IsArantirReadyForRitual() ~= nil then
 			CINEMATICS.ArantirTalkToOrnella();
+			sleep(5);
 			CINEMATICS.performRitual();
 			SetObjectiveState( "pri4", OBJECTIVE_COMPLETED );
 			Trigger(REGION_ENTER_AND_STOP_TRIGGER, '1_block_zone_for_player2', nil);
@@ -1111,7 +1119,7 @@ OBJECTIVES = {
 			BlockGame();
 			Trigger(OBJECT_TOUCH_TRIGGER, 'Assasin', nil);
 			SetObjectEnabled('Assasin', not nil);
-			sleep(20);
+			sleep(10);
 			MakeHeroInteractWithObject( AvengerName, 'Assasin' );
 			UnblockGame();
 			OBJECTIVES.state.avengeTheGhost[2] = 6;
@@ -1124,6 +1132,7 @@ OBJECTIVES = {
 			Trigger(OBJECT_TOUCH_TRIGGER, 'Teleport_to_trees', "UseTreasurePortal");
 			SetObjectEnabled('Tomb', not nil);
 			Trigger(OBJECT_TOUCH_TRIGGER, 'Tomb', nil);
+			ghost_mod = 0.7;
 			CINEMATICS.ghostReward();
 			SetObjectiveState( "sec2", OBJECTIVE_COMPLETED );
 			OBJECTIVES.state.avengeTheGhost[2] = 10;

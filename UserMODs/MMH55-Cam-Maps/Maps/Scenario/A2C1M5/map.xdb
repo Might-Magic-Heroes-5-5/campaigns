@@ -79649,16 +79649,16 @@
 				</Pos>
 				<Rot>0</Rot>
 				<Floor>0</Floor>
-				<Name/>
+				<Name>wo</Name>
 				<CombatScript/>
 				<pointLights/>
 				<Shared href="/MapObjects/Neutral/Wolf.(AdvMapMonsterShared).xdb#xpointer(/AdvMapMonsterShared)"/>
 				<Custom>true</Custom>
-				<Amount>43</Amount>
-				<Amount2>49</Amount2>
+				<Amount>400</Amount>
+				<Amount2>400</Amount2>
 				<AttackType>ATTACK_ANY</AttackType>
 				<MoveType>MOVE_ANY</MoveType>
-				<DoesNotGrow>false</DoesNotGrow>
+				<DoesNotGrow>true</DoesNotGrow>
 				<MessageFileRef href=""/>
 				<Script/>
 				<Resources>
@@ -79682,10 +79682,22 @@
 				<AdditionalStacks>
 					<Item>
 						<Creature>CREATURE_WOLF</Creature>
-						<Amount>29</Amount>
-						<Amount2>35</Amount2>
+						<Amount>400</Amount>
+						<Amount2>400</Amount2>
 						<CustomAmount>true</CustomAmount>
 					</Item>
+					<Item>
+						<Creature>CREATURE_WOLF</Creature>
+						<Amount>400</Amount>
+						<Amount2>400</Amount2>
+						<CustomAmount>true</CustomAmount>
+					</Item>
+					<Item>
+						<Creature>CREATURE_WOLF</Creature>
+						<Amount>400</Amount>
+						<Amount2>400</Amount2>
+						<CustomAmount>true</CustomAmount>
+					</Item>					
 				</AdditionalStacks>
 			</AdvMapMonster>
 		</Item>
@@ -137777,11 +137789,11 @@
 				<pointLights/>
 				<Shared href="/MapObjects/Neutral/Air_Elemental.(AdvMapMonsterShared).xdb#xpointer(/AdvMapMonsterShared)"/>
 				<Custom>true</Custom>
-				<Amount>25</Amount>
-				<Amount2>35</Amount2>
+				<Amount>200</Amount>
+				<Amount2>200</Amount2>
 				<AttackType>ATTACK_ANY</AttackType>
 				<MoveType>MOVE_ANY</MoveType>
-				<DoesNotGrow>false</DoesNotGrow>
+				<DoesNotGrow>true</DoesNotGrow>
 				<MessageFileRef href=""/>
 				<Script/>
 				<Resources>
