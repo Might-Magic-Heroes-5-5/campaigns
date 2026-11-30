@@ -1053,6 +1053,7 @@ Changes that affect quality of dialogue scenes or lore. Credit goes to Rommy and
 	- fix(cinematics): Jezbeth and Maeve occasionally T-posing
 ### Refugee (SXL1)
 	- fix(cinematics): when Yrbeth appears next to the Dragonteeth artifact sometimes did not complete and blocked the game.
+	- fix: (SXL1): misplaced Obsidian Golem guard at 82,87,0 Woodmill
 ### The Days of Fire (A2S2)
     - fix: Removed Unicorn Horn Bow and Treeborn Quiver from vault rewards as they are part of a questline
 	- fix(cinematics): Treant T-posing instead of having a dead posture in the intro scene
