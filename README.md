@@ -331,7 +331,6 @@ The name-to-ID mappings for all in-game objects can be found in the `types.xml` 
 	
 ### C2M3 – Inferno: The Conquest
 - fix: Druid weekly growth magic did not start unless player captured Wenlan, now that happens on any captured Sylvan town.
-- fix: Player 2 heroes no longer flee battles
 - change: Elven magic spawn count from 4 to random 5-7 stacks, where ancient treant stacks are up from 1 to 3, the stack size formula is:
 	- druids: GetDate(DAY) - 10
 	- treants: (GetDate(DAY) - 10)/2
@@ -412,6 +411,7 @@ The name-to-ID mappings for all in-game objects can be found in the `types.xml` 
 ### C3M4 – Necropolis: The Regicide
 - change: Level cap increased from 40 to 41
 - change: Cyrus skills reworked, he will gain more of them as well as his army will be more challenging on higher game difficulty
+- change: Spawn traps have more Titans
 - new: Added Hill Fort
 - change: Starting bonus choices:
 	- increased army bonus from 20 to 30 Spectres
@@ -436,10 +436,13 @@ The name-to-ID mappings for all in-game objects can be found in the `types.xml` 
 
 ### C4M1 – Dungeon: The Clanlord
 - change: Level cap raised from 14 to 18
+- change: Raelag starting army has more Assassins
+- change: Virbeth town starts with Marketplace
 - change: Improved army power of some contestants (Erina, Vayshan,Yrbeth) and in addition also scales based on difficulty
 - change: When Raelag win the competition and take the ring he also gains 500 xp
 - change: Starting bonus choices:
 	- increased army bonus from 7 to 15 Assasins
+	- replaced building bonus Marketplace with Resource Silo
 	- increased resource bonus from 10 ore to 10 wood, 10 ore
 
 ### C4M2 – Dungeon: The Expansion
@@ -467,7 +470,7 @@ The name-to-ID mappings for all in-game objects can be found in the `types.xml` 
 - change: Replaced enemy hero Sorgal with Yrwanna due to lore incombatibility (mentioned in conversations)
 - change: The enemy garrison is more challenging on higher game difficulty
 - change: Lethos is now town defender, has redesigned skillset,  more fortified town and more challenging army on higher game difficulty
-- change: Graal build will be built in Sorfail on hard and imposisble difficulty
+- change: Graal build will be built in Sorfail on hard, heroic and imposisble difficulty
 - change: The game will start with the 4 mines around Sorfail being owned by the Soulscar player
 - change: Other Soulscar heroes have specific skill and army builds which are more developed and stronger on higher game difficulty
 - new: Added Memory Mentor
@@ -518,10 +521,11 @@ The name-to-ID mappings for all in-game objects can be found in the `types.xml` 
 
 ### C5M2 – Sylvan: The Emerald Ones
 - change: Level cap from 24 to 28
+- change: Findan starting army gets 10 more Hunters but has no War Dancers
+- change: Findan starting town Mensyl Magic Guild max limit from 3 to 5 
 - change: Deleb skill tree redesigned and is more skillful on higher game difficulty
 - change: Alastor is more skillful on higher game difficulty
 - change: Deleb and Alastor armies are more challenging on higher game difficulty
-- change: Findan starting army gets 10 more Hunters but has no War Dancers
 - change: Time when enemy hero begins to roam the map from 36/28/14/2 to 29/22/15/8 based on game difficulty
 - change: Some neutral stacks are now stronger
 - change: Starting bonus choices:
@@ -562,7 +566,6 @@ The name-to-ID mappings for all in-game objects can be found in the `types.xml` 
 
 ### C5M5 - Sylvan: The Vampire Lord
 - fix: Nikolai occasionally transferred his army to other heroes due to AI not considering him the main player hero.
-- fix: Enemy heroes no longer flee from combat and fight till the very end
 - fix: Findan loosing phoenix light effect after entering town
 - change: Nikolai hero stats, known spells and army size are higher and more challenging on higher game difficulty
 - change: Enemy side heroes' army is more challenging on Heroic and Impossible game difficulties
@@ -581,14 +584,14 @@ The name-to-ID mappings for all in-game objects can be found in the `types.xml` 
 - change: Zehir starting army is bigger on Normal and Hard game difficulties
 - change: Starting bonus choices:
 	- replaced spell bonus of Fire Trap with Magic Fist
-	- replaced army bonus of 5 Djinns with artifact bonus Turban of Enlightenment
-	- replaced artifact bonus of Beginner's Magic Wand with Holy Griffin Ring
+	- replaced army bonus of 5 Djinns with artifact Orb of the Prohpet
+	- replaced artifact bonus of Beginner's Magic Wand with Angelic Voice
 
 ### C6M2 - Academy: The Liberation
 - fix: It was possible to get the outro cinematic if you directly capture Lorekeep. Now that happens only when all main objectives are accomplished.
 - fix: AI hired and cluttered many heroes on the Lorekeep island for no reason.
-- change: Zehir starting army is bigger in Normal and Hard game difficulties
-- change: Zehir starting town is more developed on Normal, Hard and Heroic game difficulties
+- change: Zehir starting army is bigger in Normal, Hard and Heroic game difficulties
+- change: Zehir starting town is more developed on Normal and Hard game difficulties
 - change: Level cap from 24 to 28
 - change: Enemy hero Dougal, guard of Lorekeep island, is more challenging on higher game difficulties
 - change: Enemy hero Zoltan is more experienced on higher game difficulties
@@ -604,6 +607,7 @@ The name-to-ID mappings for all in-game objects can be found in the `types.xml` 
 ### C6M3 - Academy: The Triumvirate
 - fix: final Markal fight (vs Findan) used dummy Markal hero instead of the one importred from C3M5
 - change: Level cap increased from 32 to 99
+- change: Zehir start with 2 Rakshasa Raja instead of 50 Gremlins and 20 Obsidian Gargoyle
 - change: enemy player 2 starts the game with more resources based on game difficulty
 - change: enemy player 2 begin with higher stats and hero level on higher game difficulty ( start at level 20/20/25/30; + stats  Att/def 4 x difficulty + SP/K 2 x difficulty)
 - change: enemy player 2 heroes army is more challenging on higher game difficulty
@@ -622,7 +626,7 @@ The name-to-ID mappings for all in-game objects can be found in the `types.xml` 
 	- replaced spell bonus of Endurance with Hypnotize
 	- replaced army bonus of 4 Rakshasas with 8 Rakshasa Rajas
 	- replaced artifact bonus of Staff of Grand Vizier has been replaced with artifact Scale Mail of Enlightenment
-- new: Enemy player 2 gets undead hero Lucretia ( griffin and undeads fight side by side under Markal control). She gains the same exp and stats as others but no extra units. After the player meets Findan, Lucretia becomes an onslaught hero and gains more vampires based on difficulty (150/250/500/750)
+- new: Enemy player 2 gets undead hero Lucretia ( griffin and undeads fight side by side under Markal control). She gains the same exp and stats as others but no extra units. After the player meets Findan, Lucretia becomes an onslaught hero and gains more vampires based on difficulty (150/400/650/900)
 
 ### C6M4 - Academy: The Alliance
 - fix: archer dwelling (at 150,148) could not transport units via caravan due to terrain block
@@ -648,11 +652,13 @@ The name-to-ID mappings for all in-game objects can be found in the `types.xml` 
 ### A1C1M1 - Freyda: Rebels
 - fix: Overlapping messages during troop desertion made them unreadable
 - change: level cap increased from 12 to 15
-- change: Freyda starting army increased and is always unupgraded
+- change: Freyda and Lazlo starting armies are always upgraded.
+- change: Freyda and Lazlo starting armies have been decreased for normal, hard and heroic
+- change: Freyda and Lazlo starting armies have been increased for impossible game difficulty
 - change: Caldwell and Randell enemy hero armies are now more challenging on higher difficulties
-- new: Starting bonus choices:
+- new: Starting bonus choices (numubers were there but Nival disabled the bonus for this mission):
 	- army bonus of 1 Paladin
-	- army bonus of 10 marksman
+	- army bonus of 10 Marksman
 	- army bonus of 4 Royal Griffins
 
 ### A1C1M2 - Freyda: The Suspicion
@@ -683,6 +689,8 @@ The name-to-ID mappings for all in-game objects can be found in the `types.xml` 
 ### A1C2M1 - Wulfstan: The Borderzone
 - change: Raised level cap from 14 to 20
 - change: Red Heaven onslaught waves have been redesigned and are more challenging on higher difficulties
+- change: Wuflstan starting army consists only for Axe Throwers (before he also had a stack of Defenders)
+- change: requirement for "Build a certain army" quest from 300 to 500 Defenders
 - change: Starting bonus choices:
 	- increased army bonus from 15 Defenders to 20 Skirmishers
 	- replaced army bonus of 5 Bear Riders with 15 Blackbear Riders
@@ -734,6 +742,7 @@ The name-to-ID mappings for all in-game objects can be found in the `types.xml` 
 
 ### A1C3M2 - Ylaya: The Break
 - change: Raised level cap from 22 to 25
+- change: Garrisons are more challenging on higher difficulty
 - change: Starting bonus choices:
 	- replaced army bonus of 8 Assassins with artifact bonus Coif of the Prophet
 	- increased army bonus from 5 to 12 Blood Maiden
@@ -789,7 +798,6 @@ The name-to-ID mappings for all in-game objects can be found in the `types.xml` 
 - change: Starting bonus choices:
 	- replaced artifact bonus Tarrot Deck with army bonus of 18 Squires 
 	- increased army bonus from 6 to 8 Liches
-- new: Removed Tavern from inferno towns; will be exchanged to deploy additional 2 inferno Heroes (need to be added)
 
 ### A2C1M2 - The Will of Asha: The Grim Crusade
 - change: enemy heroes Faiz and Gamor armies are now more challenging on higher difficulty levels.
@@ -798,6 +806,7 @@ The name-to-ID mappings for all in-game objects can be found in the `types.xml` 
 ### A2C1M3 - The Will of Asha: The Bull's Wake
 - change: Removed human player tavern hiring limit ( was 6 )
 - change: Enemy hero Orlando is now more challenging on higher difficulty levels
+- change: Giovanni castle is more challenging to conquer on higher game difficulty
 
 ### A2C1M4 - The Will of Asha: Beasts and Bones
 - fix: Stronghold onslaught heroes would stop spawning if the current wave hero was not killed in less than 7 days after he has spawned
@@ -809,19 +818,20 @@ The name-to-ID mappings for all in-game objects can be found in the `types.xml` 
 	- replaced resource bonus of 4000 gold with army bonus of 2 Shadow Dragons
 	- replaced artifact bonus Armor of Valor with Robe of Sar-Issus
 
-### A2C1M5 - The Will of Asha: The Bull's Wake
+### A2C1M5 - The Will of Asha: The Heart of Darkness
 - fix: Camera angle on Arantir caravan with reinforcements was messed up
 - change: Raised level cap from 40 to 99
 - change: Orlando army is now more challenging on higher difficulty levels and scale with time.
 - change: Enemy Haven towns are now fully built
 - change: Infernal heroes that spawn from the demon portal are now in onlaught mode and will prioritize closest player owned town
+- change: Entrances to the Assasins that slayed the Ghost have stronger guards
 - change: Starting bonus choices:
 	- replaced army bonus 8 Mummies with 8 Lich Masters
 	- replaced artifact bonus Bag of Endless Gold with Sack of Endless Gold
 	- replaced resource bonus 10 Mercury with artifact bonus Ring of Banishment
 
 ### A2C2M1 - To Honour our Fathers: Collecting Skulls
-- change: reduced skulls granted by castle and by goblins on higher difficulties
+- change: reduced skulls granted by castle and peasant hut and on higher game difficulty less are collected
 - change: reduced army size on some creature stacks on adventure map
 - change: Starting bonus choices:
 	- replaced artifact bonus Four Leaf Clover with Golden Horseshoe
