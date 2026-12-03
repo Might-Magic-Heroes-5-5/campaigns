@@ -269,7 +269,6 @@ The name-to-ID mappings for all in-game objects can be found in the `types.xml` 
 # Campaign
 
 ### Global
-- campaigns are now chained, completing Vanilla unlocks HoF, completing HoF unlocks ToE
 - added widescreen support for **Dialogues**, **Cutscenes**, **Loading Screens**  (credit Mооnst@r)
 - fixed some quests "rewarded" the hero with -100 experience instead of half-to-next-hero-level
 - fixed some missions randomly cause the player actions to not get response due to campaign scripts deadlock
@@ -325,26 +324,28 @@ The name-to-ID mappings for all in-game objects can be found in the `types.xml` 
 - change: Assassins that will join Agrael at the second secret stash from random(20-40) to 40
 - change: Stephan army is more challenging at higher game difficulties
 - change: Veyer final army is now stronger based on game difficulty
+- change: The winning condition for the mission also requires for the player to win the combat against Veyer
 - change: Starting bonus choices:
 	- replaced resource bonus of 3600 gold with artifact bonus Boots of the Swift Journey
 	- increased army bonus from 8 to 12 Succubus
 	
 ### C2M3 – Inferno: The Conquest
-- fix: Druid weekly growth magic did not start unless player captured Wenlan, now that happens on any captured Sylvan town.
-- change: Elven magic spawn count from 4 to random 5-7 stacks, where ancient treant stacks are up from 1 to 3, the stack size formula is:
+- fix: Druid weekly growth magic did not start unless player captured Wenlan, now that happens on any captured Sylvan town
+- change: Elven magic spawn count from 4 to random 7 stacks, where ancient treant stacks are up from 1 to 3, the stack size formula is:
 	- druids: GetDate(DAY) - 10
 	- treants: (GetDate(DAY) - 10)/2
-- change: Increased the strength of monster stacks from druid magic source weekly on impossible game difficulty
+- change: The Druid Magic defenders become from 4 stacks of elder druids and 1 of treant to 4 stacks of elder druids and 3 of treants 
 - change: Elder Druids circle fight is now more challenging
-- change: Removed Inferno town build restrictions. Town can be fully built.
+- change: Removed Inferno town build restrictions
 - change: Ynthil is more developed and alow recruiting any unupgraded units so Gilraen will recruit/upgrade those once he becomes active
+- change: Removed the Tavern from Ynthil so no heroes can spawn and take away army from Gilraen
 - change: Gilraen skills, spells and army are now more challenging based on game difficulty
 - change: Starting bonus choices:
 	- replaced army bonus of 2 Pit Fiends with 3 Pit Lords
 	- increased army bonus from 36 to 48 Horned Overseers
 	- replaced army bonus of 4 Hell Stallion with 12 Succubus Mistress
 - new: Added Memory Mentor
-	
+
 ### C2M4 – Inferno: The Ship
 - fix: Erewel stopped being reinforced after week 4
 - change: Increased the quantity of various stacks throughout the map that will join the player
@@ -363,6 +364,7 @@ The name-to-ID mappings for all in-game objects can be found in the `types.xml` 
 - new: Added Memory Mentor
 
 ### C2M5 – Inferno: Agrael's Decision
+- fix: Going through some locations near the fog of war will imediately put the hero into a void and fail the mission. This was original mechanic from Vanilla but was later removed
 - change: The creature stack defending Tieru bridge scales with difficulty
 - change: The creature stack defending the Cartographer scales with difficulty
 - change: Starting bonus choices:
@@ -469,25 +471,25 @@ The name-to-ID mappings for all in-game objects can be found in the `types.xml` 
 - change: Level cap raised from 32 to 40
 - change: Replaced enemy hero Sorgal with Yrwanna due to lore incombatibility (mentioned in conversations)
 - change: The enemy garrison is more challenging on higher game difficulty
-- change: Lethos is now town defender, has redesigned skillset,  more fortified town and more challenging army on higher game difficulty
+- change: Soulscar heroes have specific skill and army builds which are more developed and stronger on higher game difficulty
+- change: Lethos is now town defender, has redesigned skillset, more fortified town and more challenging army on higher game difficulty
+- change: Incomming Red player are redeisgned and come with various skill builds
 - change: Graal build will be built in Sorfail on hard, heroic and imposisble difficulty
 - change: The game will start with the 4 mines around Sorfail being owned by the Soulscar player
-- change: Other Soulscar heroes have specific skill and army builds which are more developed and stronger on higher game difficulty
 - new: Added Memory Mentor
 
 ### C4M4 – Dungeon: The March
 - fix: Storyline enemy is Grawl but the actual in-game hero was Alastor
+- fix: Raelag didnt get a level up when he escapes the Labyrinth (was removed after Vanilla)
 - change: Level cap from 40 to 99
 - change: Grawl skill build has been reworked, his stats and his army are more powerful on higher game difficulty
 - change: Reworked Raelag and Shadya starting armies based in 5.5 growth instead of vanilla 
 - change: Neutral stacks are more challenging on higher game difficulty
-- change: The stack of minotaur that can join the player has been buffed 
+- change: One of the minotaur stacks that can join the player has been buffed 
 - change: Starting bonus choices:
 	- replaced artifact bonus Ring of Lightning protection with Ring of Celerity
 	- increased army bonus from 14 to 30 Assassins
 	- increased army bonus from 8 to 15 Minotaurs
-- new: Raelag gets a level up when he finds the key
-- new: Raelag gets a level up when he escapes the Labyrinth
 
 ### C4M5 – Dungeon: Raelag's Offer
 - fix: an undeground Poltergeist stack is now removed as it could not be attacked nor it guarded any treasures
@@ -532,6 +534,7 @@ The name-to-ID mappings for all in-game objects can be found in the `types.xml` 
 	- replaced spell bonus Wasp Swarm with artifact bonus Crest of the Legion
 	- replaced army bonus of 12 sprites with 3 Ancient Treants
 	- increased army bonus from 4 to 20 Hunters
+- new: Deployed more enemy heroes on map. They are more challenging on higher game diffculty.
 
 ### C5M3 - Sylvan: The Defense
 - fix: Purple player oslaught heroes sometimes did not appear and attack Syris Thalla
@@ -611,7 +614,7 @@ The name-to-ID mappings for all in-game objects can be found in the `types.xml` 
 - change: enemy player 2 starts the game with more resources based on game difficulty
 - change: enemy player 2 begin with higher stats and hero level on higher game difficulty ( start at level 20/20/25/30; + stats  Att/def 4 x difficulty + SP/K 2 x difficulty)
 - change: enemy player 2 heroes army is more challenging on higher game difficulty
-- change: First garrison army increased by 30% and in addition 250 angels and 500 cavalery units are added who will abandon garrison when it is captured by Godric
+- change: First garrison army increased by 30% and in addition 250 angels and 500 cavalery units are added who will abandon the garrison when Godric gets released from prison
 - change: Exchanged Razzak hero with Vittorio, as at the time Griffin empire is at war with the Mages
 - change: Experience gained by Zehir for various tasks:
 	- freeing Godric from 1532 to an amount-to-level up
@@ -641,7 +644,8 @@ The name-to-ID mappings for all in-game objects can be found in the `types.xml` 
 
 ### C6M5 - Academy: Zehir's Hope
 - change: Reworked Biara and Sovereign fights, they are significantly stronger on higher difficulties
-- change: Buffed Godric's army as his army value was considerably lower then the other heroes
+- change: Godric's army was buffed as its value was considerably lower then the other heroes
+- change: Raelag and Findan armies were nerfed as their values were considerably higher then the rest
 - change: Increased Magic Wall health from 500 to 750
 - change: Starting bonus choices:
 	- replaced spell bonus of Earthquake with artifact bonus Tome of Light
@@ -782,7 +786,7 @@ The name-to-ID mappings for all in-game objects can be found in the `types.xml` 
 	- increased army bonus from 2 to 6 Black Dragons
 	- replaced artifact bonus Golden Horseshoe with Banner of the Legion
 	- replaced resource bonus of 5000 gold with artifact bonus Golden Goose
-- new: Removed Tavern from inferno towns; will be exchanged to deploy additional 2 inferno Heroes (need to be added)
+- new: Removed Tavern from inferno towns
 - new: Added Memory Mentor
 
 ### A2C0M0 - Rage of The Tribes: A Murder of Crows
@@ -845,7 +849,7 @@ The name-to-ID mappings for all in-game objects can be found in the `types.xml` 
 - change: Raised level cap from 22 to 30
 - change: Experience yield increased from 0.45 to 0.7
 - change: Buffed Kujin starting army
-- change: The first three tribe chiefs that join will gain 10/15/20 levels instead of starting at level 1.
+- change: The first three tribe chiefs that join will start at levels 10/15/20 instead of 2/7/11
 - change: The Cyclops guards count that eventually join Kujin increased from 3 to 12/10/8/6 based on game difficulty.
 - change: Final fight hero Gork gains all warcries and his level scale with game difficulty.
 
@@ -875,6 +879,7 @@ The name-to-ID mappings for all in-game objects can be found in the `types.xml` 
 - change: The army defending mage town is now more challenging on higher difficulty levels
 - change: Alaric and his army are now more challenging on higher difficulty levels
 - change: Alaric will now more agressively chase player heroes and conquer his towns
+- change: Outposts have more units depending the difficulty
 - change: Starting bonus choices:
 	- replaced artifact bonus Axe of the Mountain Lords with Horn of the Legion
 	- replaced army bonus 5 Wyverns with 15 Sky Daughters
@@ -890,10 +895,17 @@ The name-to-ID mappings for all in-game objects can be found in the `types.xml` 
 
 ### A2C3M2 - Flying to the Rescue: Tearing the Veil
 - fix: Sometimes not all affiliated heroes/mines/dwellings were transfered to the player when bottom left Heaven town capitulated
+- change: reworked the intro fight with Lorenzo
+- change: The devil spawn at the ritual is more challenging on higher difficulty
+- change: Inferno player hero Grok is more challenging based on difficulty, including levels,stats and army
+- change: Red haven units that become demons after the ritual are in higher amount based on game diffculty
+- change: Reworked Freyda and Duncan default builds if the player hasn't chosen to play HoF first
+- change: Garrisons that defend Naviglio are more challenging on  higher game difficulty
 
 ### A2C3M3 - Flying to the Rescue: Summoning the Dragon
-- change: Enemy onslaught heroes are more experienced, come in variety of class flavours and their army strength now depend on game difficulty
-- change: Starting on week 3, enemy town gets weekly reinforcements that depend on game difficulty
+- change: Enemy Fortress heroes that come through the portals are more experienced, come in variety of classes
+- change: Starting on week 3, enemy town gets weekly reinforcements that depend on game difficulty. Deployed enemy heroes decide when to pick them up and jump through the portals.
+- change: Reworked Wulfstan build if the player hasn't chosen to play HoF first
 - change: Starting bonus choices:
 	- increased resource bonus from 10 Mercury to 10 Mercury, 10 Sulfur
 	- increased army bonus from 1 to 2 Titans
