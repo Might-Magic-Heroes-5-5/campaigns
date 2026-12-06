@@ -387,7 +387,7 @@ OBJECTIVES = {
 	end,
  
 	capturedTowns = function()
-		if OBJECTIVE.state.capturedTowns[2] == 1 and GetOwnedTowns(lists.towns, 1) >= 7 then
+		if OBJECTIVES.state.capturedTowns[2] == 1 and GetOwnedTowns(lists.towns, 1) >= 7 then
 			SetObjectiveState( "prim1", OBJECTIVE_COMPLETED );
 			OBJECTIVES.state.capturedTowns[2] = 10;
 		end
