@@ -293,6 +293,9 @@ The name-to-ID mappings for all in-game objects can be found in the `types.xml` 
 
 ### C1M4 – Haven: The Trap
 - fix: Tutorial is available and updated for 5.5
+- change: spell offered by shrine at  122, 87, 0 -> from Shadow image to Resurrection 
+- change: spell offered by shrine at 139, 129, 1 -> from random to Regeneration 
+- change: spell offered by shrine at  87, 156, 1 -> from random to Deflect Missile
 - new: added Memory Mentor
 
 ### C1M5 – Haven: The Fall of the King
@@ -306,13 +309,15 @@ The name-to-ID mappings for all in-game objects can be found in the `types.xml` 
 - change: Dunmor defending army is now stronger and gets even more so on higher game difficulty levels
 - change: "Protect Dunmor" quest - Siege attacks will stop, on normal and hard difficulties - when the Grail is built, on Heroic and Impossible difficulties - when Godric has left
 - change: The garrison blocking the path to Nicolay is now stronger and scales with game difficulty
-
+- change: spell offered by shrine at 76, 92, 1 from random to Blind
+- change: spell offered by shrine at 104, 125, 1 from random to Word of Light
 - new: added Memory Mentor
 - new: increased possible grail spawn locations from 3 to 11
 
 ### C2M1 – Inferno: The Betrayal
 - change: Level cap increased from 12 to 35 so Godric can be imported from previous missions
 - change: Final fight vs Erasiel is more challenging on higher difficulties
+- change: spell offered by shrine at 79, 13, 0 from Decay to Chain Lightning
 - change: Starting bonus choices:
 	- replaced artifact bonus Necklace of the Lion with Cape of the Lion's Mane
 	- increased army bonus from 12 to 15 Cerberus
@@ -340,6 +345,9 @@ The name-to-ID mappings for all in-game objects can be found in the `types.xml` 
 - change: Ynthil is more developed and alow recruiting any unupgraded units so Gilraen will recruit/upgrade those once he becomes active
 - change: Removed the Tavern from Ynthil so no heroes can spawn and take away army from Gilraen
 - change: Gilraen skills, spells and army are now more challenging based on game difficulty
+- change: spell offered by shrine at 28, 73, 0 from random to Frenzy
+- change: spell offered by shrine at 78, 51, 0 from random to Vampirism
+- change: spell offered by shrine at 88, 32, 0 from random to Reanimate
 - change: Starting bonus choices:
 	- replaced army bonus of 2 Pit Fiends with 3 Pit Lords
 	- increased army bonus from 36 to 48 Horned Overseers
