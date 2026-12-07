@@ -219,24 +219,17 @@ OBJECTIVES = {
     end,
 
 	prepare = function()
-		SetPlayerHeroesCountNotForHire(PLAYER_1, 6);
+		SetPlayerHeroesCountNotForHire(PLAYER_2, 3);
 		CINEMATICS.intro();
 		DeployReserveHero("Tamika", 122, 42, GROUND); -- Lucretia
 		sleep(10);
 		local knights = GetDifficulty() + 1;
-		for i,hero in knights_array do
-			ChangeHeroStat(hero, STAT_EXPERIENCE, 81700);
-		end
-		H55c_SetCampaignResources( PLAYER_2, 30, 30, 15, 15, 15, 15, 25000);
+			
 		if knights > 1 then
-			for i,hero in knights_array do
-			    ChangeHeroStat(hero, STAT_ATTACK, GetDifficulty() * 4);
-			    ChangeHeroStat(hero, STAT_DEFENCE, GetDifficulty() * 4);
-			    ChangeHeroStat(hero, STAT_SPELL_POWER, GetDifficulty() * 2);
-			    ChangeHeroStat(hero, STAT_KNOWLEDGE, GetDifficulty() * 2);
-				AddHeroCreatures(hero, CREATURE_MARKSMAN, 50);
-		    end
-			H55c_SetCampaignResources( PLAYER_2, 30, 30, 15, 15, 15, 15, 50000);
+			for i=1, town_array.n do
+				UpgradeTownBuilding(town_array[i], TOWN_BUILDING_DWELLING_2, 1);
+			end
+
 			ChangeHeroStat("Tamika", STAT_ATTACK, GetDifficulty() * 4);
 	        ChangeHeroStat("Tamika", STAT_DEFENCE, GetDifficulty() * 4);
 		    ChangeHeroStat("Tamika", STAT_SPELL_POWER, GetDifficulty() * 2);
@@ -258,11 +251,14 @@ OBJECTIVES = {
         end
 		if knights > 2 then
 			for i,hero in knights_array do
-			    ChangeHeroStat(hero, STAT_EXPERIENCE, 118300);
-				AddHeroCreatures(hero, CREATURE_MARKSMAN, 30);
-				AddHeroCreatures(hero, CREATURE_SWORDSMAN, 35);
-		    end
-	        H55c_SetCampaignResources( PLAYER_2, 40, 40, 20, 20, 20, 20, 75000);
+				ChangeHeroStat(hero, STAT_EXPERIENCE, 81700);
+			end
+			
+			for i=1, town_array.n do
+				UpgradeTownBuilding(town_array[i], TOWN_BUILDING_DWELLING_3, 1);
+				UpgradeTownBuilding(town_array[i], TOWN_BUILDING_FORT, 1);
+			end
+			
 			GiveExp("Tamika", 118300);	--> level 25
 			TeachHeroSpell("Tamika", SPELL_VAMPIRISM);
 			TeachHeroSpell("Tamika", SPELL_UNHOLY_WORD);
@@ -270,12 +266,15 @@ OBJECTIVES = {
         end
 		if knights > 3 then
 			for i,hero in knights_array do
-			    ChangeHeroStat(hero, STAT_EXPERIENCE, 292000);
+			    ChangeHeroStat(hero, STAT_EXPERIENCE, 118300);
 				AddHeroCreatures(hero, CREATURE_SWORDSMAN, 20);
 				AddHeroCreatures(hero, CREATURE_CLERIC, 12);
 				AddHeroCreatures(hero, CREATURE_PALADIN, 4);
 		    end
-            H55c_SetCampaignResources( PLAYER_2, 50, 50, 25, 25, 25, 25, 100000);
+			
+			for i=1, town_array.n do
+				UpgradeTownBuilding(town_array[i], TOWN_BUILDING_DWELLING_4, 1);
+			end
 			GiveExp("Tamika", 292000);	--> level 30
 			GiveArtifact("Tamika", 91); --> Ring of Machine Affinity
 			TeachHeroSpell("Tamika", SPELL_BERSERK);
@@ -345,11 +344,7 @@ OBJECTIVES = {
 			ChangeHeroStat("Zehir", STAT_EXPERIENCE, 30000);
 			SetRegionBlocked("necro_exit", nil, PLAYER_2);
 			H55c_AIAddHero( "Tamika" ); -- To prevent Lucretia uses town spell to Bel-Zeri if Inhumatio falls,(if have already built Mage guild lv 4), she is outside and trigger "Are Heroes ready to fight Markal?" in her turn
-			local extra = GetDifficulty() + 1
-			AddHeroCreatures("Tamika", CREATURE_VAMPIRE_LORD, 150); -- Onslaught role so she will receive more vampires for the attack
-			if extra > 1 then
-			AddHeroCreatures("Tamika", CREATURE_VAMPIRE_LORD, 250 * GetDifficulty());
-			end
+			AddHeroCreatures("Tamika", CREATURE_VAMPIRE_LORD, 1 + 200 * GetDifficulty());
 			OBJECTIVES.state.defeatMarkal[2] = 1;
 			OBJECTIVES.state.meetFindan[2] = 10;
 		end
@@ -442,7 +437,7 @@ startThread(OBJECTIVES.start)
 startThread( H55c_AI_main );
 
 ------------------- DEBUG ------------------------
-function C6M3_debug(eax, player)
+function c6m3_debug(eax, player)
 	if eax == 0 then
 		H55_Speedrun(1);
 	elseif eax == 1 then

@@ -619,19 +619,13 @@ The name-to-ID mappings for all in-game objects can be found in the `types.xml` 
 - fix: final Markal fight (vs Findan) used dummy Markal hero instead of the one importred from C3M5
 - change: Level cap increased from 32 to 99
 - change: Zehir start with 2 Rakshasa Raja instead of 50 Gremlins and 20 Obsidian Gargoyle
-- change: enemy player 2 starts the game with more resources based on game difficulty
-- change: enemy player 2 begin with higher stats and hero level on higher game difficulty ( start at level 20/20/25/30; + stats  Att/def 4 x difficulty + SP/K 2 x difficulty)
-- change: enemy player 2 heroes army is more challenging on higher game difficulty
-- change: First garrison army increased by 30% and in addition 250 angels and 500 cavalery units are added who will abandon the garrison when Godric gets released from prison
+- change: enemy player 2 towns start with Magic Guild level 2 and one more dwelling for every difficulty above normal - Peasants, Archers, Footmans
+- change: First garrison army increased by 30% and in addition 250 angels and 500 cavalry units are added who will abandon the garrison when Godric gets released from prison
 - change: Exchanged Razzak hero with Vittorio, as at the time Griffin empire is at war with the Mages
 - change: Experience gained by Zehir for various tasks:
 	- freeing Godric from 1532 to an amount-to-level up
 	- meeting Findan from 1473 to 30000
 	- capturing all Haven towns from 2162 to an amount-to-level up 
-- change: Haven towns are now of higher town level:
-   - Dwellings: T1, T2, T3, T4, T5 built up to level 1 (provide non upgraded units).
-   - Magic Guilds from level 0 to 3
-   - Common buildings: Village is now Town Hall, added Marketplace, added Blacksmith, Taverns cannot be built.
 - change: Markal fights are now more challenging, scale with game difficulty and time passed
 - change: Starting bonus choices:
 	- replaced spell bonus of Endurance with Hypnotize
@@ -643,7 +637,7 @@ The name-to-ID mappings for all in-game objects can be found in the `types.xml` 
 - fix: archer dwelling (at 150,148) could not transport units via caravan due to terrain block
 - change: level cap increased from 40 to 99
 - change: Isabel army size significantly increased and is based on difficulty
-- change: All enemy garrisons are significantly stronger
+- change: Enemy garrisons are stronger
 - change: Starting bonus choices:
 	- replaced spell bonus of Shadow Image with artifact bonus War Drums of the Legion
 	- replaced army bonus of 4 Treants with artifact bonus Admiral's Hat

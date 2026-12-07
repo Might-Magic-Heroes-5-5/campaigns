@@ -1,8 +1,9 @@
 d = GetDifficulty() + 1;
 defender_turn = 0
 game_time = GetGameVar("game_time");
-army_rating = game_time/(18-3*d) -- 2.33/3/3.5/4.67 points per month
-waves = 9 + d;
+diff_multiplier = { 1.5, 2.25, 3.0, 3.75 };
+army_rating = ( game_time / 28 ) * diff_multiplier[d];
+waves = 4 + d;
 
 -- Markal summons and casts during first "wave" turns
 function DefenderHeroMove(heroName)
