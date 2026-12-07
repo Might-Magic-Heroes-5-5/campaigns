@@ -1,8 +1,9 @@
 d = GetDifficulty() + 1;
 defender_turn = 0
 game_time = GetGameVar("game_time");
-waves = 8 + d -- 1.47/1.75/2.15/2.8
-army_rating = d*(0.21 + 0.08 * GetDifficulty()) 
+diff_multiplier = { 0.21, 0.58, 1.11, 1.80 };
+army_rating = diff_multiplier[d];
+waves = 4 + d;
 
 summon = {
 	inside = {

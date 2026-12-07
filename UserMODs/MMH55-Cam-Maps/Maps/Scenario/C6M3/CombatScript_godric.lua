@@ -1,8 +1,10 @@
 d = GetDifficulty() + 1;
 defender_turn = 0
 game_time = GetGameVar("game_time");
-army_rating = game_time/(18-3*d) -- 2.33/3/3.5/4.67 points per month
-waves = 9 + d;
+diff_multiplier = { 1.5, 2.25, 3.0, 3.75 };
+army_rating = ( game_time / 28 ) * diff_multiplier[d];
+
+waves = 6 + d;
 
 summon = {
 	inside = {
@@ -44,21 +46,18 @@ function DefenderHeroMove(heroName)
 		elseif defender_turn == 2 then
 			SummonCreature(DEFENDER, 	   CREATURE_ZOMBIE, army_rating * 30, get_coords(nil));
 			SummonCreature(DEFENDER, CREATURE_VAMPIRE_LORD, army_rating *  7, get_coords(nil));
-			SummonCreature(DEFENDER,     CREATURE_SKELETON, army_rating * 20, get_coords(nil));
-			SummonCreature(DEFENDER,     CREATURE_SKELETON, army_rating * 20, get_coords(nil));
+			SummonCreature(DEFENDER,     CREATURE_SKELETON, army_rating * 30, get_coords(nil));
 			return nil	-- cast a spell
 		elseif defender_turn == 3 then
 			SummonCreature(DEFENDER,  CREATURE_SKELETON_ARCHER, army_rating * 60, get_coords(nil));
 			SummonCreature(DEFENDER,	CREATURE_SHADOW_DRAGON, army_rating *  2, get_coords(nil));
-			SummonCreature(DEFENDER, CREATURE_SKELETON_WARRIOR, army_rating * 30, get_coords(nil));
-			SummonCreature(DEFENDER, CREATURE_SKELETON_WARRIOR, army_rating * 30, get_coords(nil));
+			SummonCreature(DEFENDER, CREATURE_SKELETON_WARRIOR, army_rating * 40, get_coords(nil));
 			return nil	-- cast a spell
 		elseif defender_turn == 4 then
-			SummonCreature(DEFENDER,  CREATURE_SKELETON_ARCHER, army_rating * 50, get_coords(nil));
 			SummonCreature(DEFENDER,    CREATURE_SHADOW_DRAGON, army_rating *  2, get_coords(nil));
+			SummonCreature(DEFENDER,  CREATURE_SKELETON_ARCHER, army_rating * 60, get_coords(nil));
 			SummonCreature(DEFENDER,	 CREATURE_VAMPIRE_LORD, army_rating *  8, get_coords(nil));
-			SummonCreature(DEFENDER, CREATURE_SKELETON_WARRIOR, army_rating * 40, get_coords(nil));
-			SummonCreature(DEFENDER, CREATURE_SKELETON_WARRIOR, army_rating * 40, get_coords(nil));
+			SummonCreature(DEFENDER, CREATURE_SKELETON_WARRIOR, army_rating * 60, get_coords(nil));
 			return nil	-- cast a spell
 		elseif defender_turn == 5 then
 			SummonCreature(DEFENDER,  CREATURE_WIGHT, army_rating * 2, get_coords(nil));
