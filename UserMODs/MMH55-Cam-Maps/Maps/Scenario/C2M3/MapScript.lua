@@ -17,27 +17,27 @@ startThread(H55_InitSetArtifacts);
 H55_PlayerStatus = {0,1,2,2,2,2,2,2};
 DIFFICULTY = {
 	[0] = function()
-		print("Difficulty Level is EASY");
+		print("Difficulty Level is normal");
 		AddHeroCreatures('Agrael', CREATURE_SUCCUBUS, 20);
 		AddHeroCreatures('Agrael', CREATURE_HELL_HOUND, 20);
         H55c_SetCampaignResources(PLAYER_1, 30, 30, 15, 15, 15, 15, 20000);		
 	end,
 	
 	[1] = function()
-		print("Difficulty Level is NORMAL");
+		print("Difficulty Level is hard");
 		AddHeroCreatures('Agrael', CREATURE_SUCCUBUS, 15);
 		AddHeroCreatures('Agrael', CREATURE_FAMILIAR, 30);
         H55c_SetCampaignResources(PLAYER_1, 30, 30, 15, 15, 15, 15, 20000);		
 	end,
 	
 	[2] = function()
-		print("Difficulty Level is HARD");
+		print("Difficulty Level is heroic");
 		AddHeroCreatures('Agrael', CREATURE_SUCCUBUS, 4);
         H55c_SetCampaignResources(PLAYER_1, 15, 15, 10, 10, 10, 10, 15000);		
 	end,
 	
 	[3] = function()
-		print("Difficulty Level is HEROIC");
+		print("Difficulty Level is impossible");
         H55c_SetCampaignResources(PLAYER_1, 10, 10, 5, 5, 5, 5, 10000);
 	end,
 }
@@ -82,9 +82,14 @@ CINEMATICS = {
 BATTLES = {
 	destroySource = {
 		start = function(hero)
-			local n = GetDate(DAY) - 10 ;
-			StartCombat(hero,nil,7,CREATURE_DRUID_ELDER,n,CREATURE_DRUID_ELDER,n,CREATURE_TREANT_GUARDIAN,n/2,CREATURE_TREANT_GUARDIAN,n/2,CREATURE_TREANT_GUARDIAN,n/2,CREATURE_DRUID_ELDER,n,CREATURE_DRUID_ELDER,n,"/Maps/Scenario/C2M3/BattleVSDruids.xdb#xpointer(/Script)",'BATTLES.destroySource.finish')
-		end, 
+			local n = GetDate(ABSOLUTE_DAY) - 10;
+			if n < 1 then
+				n = 1;
+			end
+			local druids = n;
+			local treants = 1 + n/2;
+			StartCombat(hero,nil,7,CREATURE_DRUID_ELDER,druids,CREATURE_DRUID_ELDER,druids,CREATURE_TREANT_GUARDIAN,treants,CREATURE_TREANT_GUARDIAN, treants,CREATURE_TREANT_GUARDIAN,treants,CREATURE_DRUID_ELDER,druids,CREATURE_DRUID_ELDER,druids,"/Maps/Scenario/C2M3/BattleVSDruids.xdb#xpointer(/Script)",'BATTLES.destroySource.finish')
+		end,
 
 		finish = function(name, result)
 			if result == not nil then OBJECTIVES.state.destroySource[2] = 3; end
@@ -328,4 +333,10 @@ function CreaturesSpawn(num)
 end
 
 --------------------------SCRIPT MAIN PART-------------------------------------------------------
-OBJECTIVES.start();
+startThread(OBJECTIVES.start)
+
+function c2m3_dbg(var)
+	if var == 1 then
+		BATTLES.destroySource.start("Agrael");
+	end
+end
