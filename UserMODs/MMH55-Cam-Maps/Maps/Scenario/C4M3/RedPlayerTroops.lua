@@ -1,12 +1,13 @@
 function C4M3_AddTroops1()
 	local X = (GetDate(MONTH) - 1)*4 + GetDate(WEEK);
-	AddObjectCreatures('Calid', CREATURE_IMP , 16*X + 8*X*dif + 25 * GetDifficulty() );
-	AddObjectCreatures('Calid', CREATURE_HORNED_DEMON , 15*X + 7*X*dif + 20 * GetDifficulty() );
-	AddObjectCreatures('Calid', CREATURE_CERBERI , 8*X + 4*X*dif + 15 * GetDifficulty());
-	AddObjectCreatures('Calid', CREATURE_INFERNAL_SUCCUBUS , 5*X + 2*X*dif + 10 * GetDifficulty());
-	AddObjectCreatures('Calid', CREATURE_FRIGHTFUL_NIGHTMARE , 3*X + 1*X*dif + 7 * GetDifficulty() );
-	AddObjectCreatures('Calid', CREATURE_ARCHDEVIL, 3 * GetDifficulty());
-	local gra = GetDifficulty() + 1
+	local gra = GetDifficulty() + 1;
+	print(dif," - ",X);
+	AddObjectCreatures('Calid', CREATURE_IMP , 1 + 15*X + 8*X*dif + 25 * GetDifficulty() );
+	AddObjectCreatures('Calid', CREATURE_HORNED_DEMON , 1 + 14*X + 7*X*dif + 20 * GetDifficulty() );
+	AddObjectCreatures('Calid', CREATURE_CERBERI , 1 + 8*X + 4*X*dif + 15 * GetDifficulty());
+	AddObjectCreatures('Calid', CREATURE_INFERNAL_SUCCUBUS , 1 + 5*X + 2*X*dif + 10 * GetDifficulty());
+	AddObjectCreatures('Calid', CREATURE_FRIGHTFUL_NIGHTMARE , 1 + 3*X + 1*X*dif + 7 * GetDifficulty() );
+	AddObjectCreatures('Calid', CREATURE_ARCHDEVIL, 1 + 3 * GetDifficulty());
 	if gra > 1 then
 		GiveExp("Calid", 85300); -- from 20 to 24
 		ChangeHeroStat("Calid", STAT_ATTACK, GetDifficulty() * 4);
@@ -20,7 +21,7 @@ function C4M3_AddTroops1()
 		sleep(10)	
 		ChangeHeroStat("Calid", STAT_MANA_POINTS, 500);	
 		sleep(10)	
-	 end
+	end
 	if gra > 2 then
 		GiveExp("Calid", 176000); -- from 24 to 28
 		GiveHeroSkill("Calid", DEMON_FEAT_CRITICAL_STRIKE);
@@ -37,22 +38,23 @@ function C4M3_AddTroops1()
 		GiveHeroSkill("Calid", WARLOCK_FEAT_FAST_AND_FURIOUS); 
 		GiveHeroSkill("Calid", HERO_SKILL_QUICKNESS_OF_MIND);
 		GiveHeroSkill("Calid", WARLOCK_FEAT_POWER_OF_HASTE);	
-		sleep(10)	
+		sleep(10);	
 		ChangeHeroStat("Calid", STAT_MANA_POINTS, 500);	
-		sleep(10)	
+		sleep(10);
 	end
 end
 
 function C4M3_AddTroops2()
 	local X = (GetDate(MONTH) - 1)*4 + GetDate(WEEK);
-	AddObjectCreatures('Deleb', CREATURE_IMP , 16*X + 8*X*dif + 60 * GetDifficulty());
-	AddObjectCreatures('Deleb', CREATURE_HORNED_DEMON , 15*X + 7*X*dif + 50 * GetDifficulty());
-	AddObjectCreatures('Deleb', CREATURE_CERBERI , 8*X + 4*X*dif + 40 * GetDifficulty());
-	AddObjectCreatures('Deleb', CREATURE_INFERNAL_SUCCUBUS , 5*X + 2*X*dif + 30 * GetDifficulty());
-	AddObjectCreatures('Deleb', CREATURE_FRIGHTFUL_NIGHTMARE , 3*X + 1*X*dif + 20 * GetDifficulty());
-	AddObjectCreatures('Deleb', CREATURE_BALOR , 2*X + 1*X*dif + 12 * GetDifficulty());
-	AddObjectCreatures('Deleb', CREATURE_ARCHDEVIL, 8 * GetDifficulty());	
-	local del = GetDifficulty() + 1
+	local del = GetDifficulty() + 1;
+	print(dif," - ",X);
+	AddObjectCreatures('Deleb', CREATURE_IMP, 1+  16*X + 8*X*dif + 60 * GetDifficulty());
+	AddObjectCreatures('Deleb', CREATURE_HORNED_DEMON , 1 + 15*X + 7*X*dif + 50 * GetDifficulty());
+	AddObjectCreatures('Deleb', CREATURE_CERBERI , 1 + 8*X + 4*X*dif + 40 * GetDifficulty());
+	AddObjectCreatures('Deleb', CREATURE_INFERNAL_SUCCUBUS , 1 + 5*X + 2*X*dif + 30 * GetDifficulty());
+	AddObjectCreatures('Deleb', CREATURE_FRIGHTFUL_NIGHTMARE , 1 + 3*X + 1*X*dif + 20 * GetDifficulty());
+	AddObjectCreatures('Deleb', CREATURE_BALOR , 1 + 2*X + 1*X*dif + 12 * GetDifficulty());
+	AddObjectCreatures('Deleb', CREATURE_ARCHDEVIL, 1 + 8 * GetDifficulty());	
 	if del > 1 then
 		GiveExp("Deleb", 176000); -- from 24 to 28
 		ChangeHeroStat("Deleb", STAT_ATTACK, GetDifficulty() * 4);
@@ -91,14 +93,15 @@ end
 
 function C4M3_AddTroops3()
 	local X = (GetDate(MONTH) - 1)*4 + GetDate(WEEK);
-	AddObjectCreatures('Efion', CREATURE_IMP , 16*X + 8*X*dif + 150 * GetDifficulty());
-	AddObjectCreatures('Efion', CREATURE_HORNED_DEMON , 15*X + 7*X*dif + 125 * GetDifficulty());
-	AddObjectCreatures('Efion', CREATURE_CERBERI , 8*X + 4*X*dif + 100 * GetDifficulty());
-	AddObjectCreatures('Efion', CREATURE_INFERNAL_SUCCUBUS , 5*X + 2*X*dif + 75 * GetDifficulty());
-	AddObjectCreatures('Efion', CREATURE_FRIGHTFUL_NIGHTMARE , 3*X + 1*X*dif + 50 * GetDifficulty());
-	AddObjectCreatures('Efion', CREATURE_BALOR , 2*X + 1*X*dif + 30 * GetDifficulty());
-	AddObjectCreatures('Efion', CREATURE_ARCHDEVIL , 1*X + 1*X*dif + 18 * GetDifficulty());
-	local efi = GetDifficulty() + 1
+	local efi = GetDifficulty() + 1;
+	print(dif," - ",X);
+	AddObjectCreatures('Efion', CREATURE_IMP , 1 + 16*X + 8*X*dif + 150 * GetDifficulty());
+	AddObjectCreatures('Efion', CREATURE_HORNED_DEMON , 1 + 15*X + 7*X*dif + 125 * GetDifficulty());
+	AddObjectCreatures('Efion', CREATURE_CERBERI , 1 + 8*X + 4*X*dif + 100 * GetDifficulty());
+	AddObjectCreatures('Efion', CREATURE_INFERNAL_SUCCUBUS , 1 + 5*X + 2*X*dif + 75 * GetDifficulty());
+	AddObjectCreatures('Efion', CREATURE_FRIGHTFUL_NIGHTMARE , 1 + 3*X + 1*X*dif + 50 * GetDifficulty());
+	AddObjectCreatures('Efion', CREATURE_BALOR , 1 + 2*X + 1*X*dif + 30 * GetDifficulty());
+	AddObjectCreatures('Efion', CREATURE_ARCHDEVIL , 1 + 1*X + 1*X*dif + 18 * GetDifficulty());
 	if efi > 1 then
 		GiveExp("Efion", 363000); -- from 28 to 32
 		ChangeHeroStat("Efion", STAT_ATTACK, GetDifficulty() * 4);
