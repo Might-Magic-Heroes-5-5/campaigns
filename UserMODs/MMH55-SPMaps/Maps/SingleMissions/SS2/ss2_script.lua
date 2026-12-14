@@ -31,7 +31,7 @@ CINEMATICS = {
 
 OBJECTIVES = {
 	state = {
-		  defeatFalcon = { "Prim1", 0 },	-- defeat FalconEmpire
+		  defeatFalcon = { "Prim1", 1 },	-- defeat FalconEmpire
 		  isAlive	   = { "Prim2", 0 },	-- Jezbeth must survive
 		  eventManager = { 	   "_", 1 },	-- Resurrect Maeve
 	},
@@ -40,7 +40,7 @@ OBJECTIVES = {
 		OBJECTIVES.prepare();
 		OBJECTIVES.run();
     end,
-	
+
 	prepare = function()
 		CINEMATICS.intro();
 		DeployReserveHero("Maeve", 83, 73, 0);
@@ -50,8 +50,6 @@ OBJECTIVES = {
 		SetRegionBlocked("M1", 1, PLAYER_2);
 		SetRegionBlocked("M2", 1, PLAYER_2);
 		SetRegionBlocked("M3", 1, PLAYER_2); 
-		sleep(20);
-		H55_NewDayTrigger = 1;
 		sleep(20);
 	end,
 	
