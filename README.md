@@ -693,7 +693,7 @@ The name-to-ID mappings for all in-game objects can be found in the `types.xml` 
 - new: Added Memory Mentor
 
 ### A1C2M1 - Wulfstan: The Borderzone
-- change: Raised level cap from 14 to 20
+- change: Raised level cap from 14 to 24
 - change: Red Heaven onslaught waves have been redesigned and are more challenging on higher difficulties
 - change: Wuflstan starting army consists only for Axe Throwers (before he also had a stack of Defenders)
 - change: requirement for "Build a certain army" quest from 300 to 500 Defenders
@@ -705,7 +705,7 @@ The name-to-ID mappings for all in-game objects can be found in the `types.xml` 
 ### A1C2M2 - Wulfstan: The Ambush
 - change: Enemy hero leading the final attack is more challenging on higher game difficulty
 - change: Lich stack with hidden army at Dungeon entry is more challenging on higher game difficulty
-- change: Raised level cap from 22 to 25
+- change: Raised level cap from 22 to 28
 - change: Starting bonus choices:
 	- replaced artifact bonus Armor of Valor with Ring of Machine Affinity
 	- replaced resource bonus 3000 gold with artifact bonus Sack of Endless Gold
@@ -716,6 +716,7 @@ The name-to-ID mappings for all in-game objects can be found in the `types.xml` 
 - fix: Enemy hero Andreas did not patrol the underground as intended
 - fix: Quest Caravan occasionally did not appear which made the mission unable to complete
 - fix: Asking the underground dwarves to lure enemy hero Andreas made them also joining him on visit instead of getting sacrificed
+- change: Raised level cap from 30 to 32
 - change: Patroling enemy hero Andreas is now more challenging on higher difficulty levels
 - change: Enemy town defender hero Valeria is now more challenging on higher difficulty levels
 - change: Quest Caravan acompanying army is now more challenging on higher difficulty levels
