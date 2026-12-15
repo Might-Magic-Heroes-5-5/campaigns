@@ -34,64 +34,90 @@ BATTLES = {
 		size = {
 			[1] = { 1, 2, 2, 2, 1, 1, 1 }, -- 10
 			[2] = { 2, 2, 2, 2, 1, 1, 1 }, -- 11
-			[3] = { 2, 2, 3, 3, 1, 1, 1 }, -- 13
-			[4] = { 3, 3, 3, 3, 1, 1, 1 }, -- 15
+			[3] = { 2, 2, 2, 3, 1, 1, 1 }, -- 12
+			[4] = { 2, 3, 3, 3, 1, 1, 1 }, -- 14
 		},
 	},
 	heroes = { "Christian", "Maeve", "Brem", "Sarge", "Ving", "Orrin" },
-	army_idx = 1,
 	army_multiplier = 0,
 	army = {
-		{ CREATURE_LONGBOWMAN,  39, CREATURE_BATTLE_GRIFFIN,  15, CREATURE_VINDICATOR,  26 },   -- Wave 1, hero 1
-		{   CREATURE_LANDLORD, 150, CREATURE_BATTLE_GRIFFIN,  15,	  CREATURE_ZEALOT,   8 },	-- Wave 1, hero 2
-		{ CREATURE_LONGBOWMAN,  39, CREATURE_BATTLE_GRIFFIN,  15, CREATURE_VINDICATOR,  26 },	-- Wave 1, hero 3
-		{ CREATURE_LONGBOWMAN,  67, CREATURE_BATTLE_GRIFFIN,  26, CREATURE_VINDICATOR,  46 },	-- Wave 2, hero 1
-		{   CREATURE_LANDLORD, 200, CREATURE_BATTLE_GRIFFIN,  26,	  CREATURE_ZEALOT,  13 },	-- Wave 2, hero 2
-		{ CREATURE_LONGBOWMAN,  67, CREATURE_BATTLE_GRIFFIN,  26, CREATURE_VINDICATOR,  46 },	-- Wave 2, hero 3
-		{ CREATURE_LONGBOWMAN,  95, CREATURE_BATTLE_GRIFFIN,  37, CREATURE_VINDICATOR,  66 },	-- Wave 3, hero 1
-		{   CREATURE_LANDLORD, 200, CREATURE_BATTLE_GRIFFIN,  37,	  CREATURE_ZEALOT,  18 },	-- Wave 3, hero 2
-		{ CREATURE_LONGBOWMAN,  95, CREATURE_BATTLE_GRIFFIN,  37, CREATURE_VINDICATOR,  66 },	-- Wave 3, hero 3
-		{ CREATURE_LONGBOWMAN, 151, CREATURE_BATTLE_GRIFFIN,  55, CREATURE_VINDICATOR, 106 },	-- Wave 4, hero 1
-		{   CREATURE_LANDLORD, 300, CREATURE_BATTLE_GRIFFIN,  55,	  CREATURE_ZEALOT,  28 },	-- Wave 4, hero 2
-		{ CREATURE_LONGBOWMAN, 151, CREATURE_BATTLE_GRIFFIN,  55, CREATURE_VINDICATOR, 106 },	-- Wave 4, hero 3
-		{   CREATURE_LANDLORD, 390,		CREATURE_LONGBOWMAN, 180, CREATURE_VINDICATOR, 140, CREATURE_BATTLE_GRIFFIN,  65, CREATURE_CHAMPION, 10 }, -- wave 5
-		{ CREATURE_VINDICATOR, 185, CREATURE_BATTLE_GRIFFIN,  65,	  CREATURE_ZEALOT,  30,		  CREATURE_CHAMPION,  20 }, -- wave 6
-		{ CREATURE_VINDICATOR, 235, CREATURE_BATTLE_GRIFFIN,  90,	  CREATURE_ZEALOT,  45,		  CREATURE_CHAMPION,  30 }, -- wave 7
+		wave1 = {
+			{ CREATURE_LONGBOWMAN,  39, CREATURE_BATTLE_GRIFFIN, 15, CREATURE_VINDICATOR, 26 }, -- Hero 1
+			{ CREATURE_LANDLORD,   150, CREATURE_BATTLE_GRIFFIN, 15, CREATURE_ZEALOT,      8 }, -- Hero 2
+			{ CREATURE_LONGBOWMAN,  39, CREATURE_BATTLE_GRIFFIN, 15, CREATURE_VINDICATOR, 26 }, -- Hero 3
+		},
+		wave2 = {
+			{ CREATURE_LONGBOWMAN,  67, CREATURE_BATTLE_GRIFFIN, 26, CREATURE_VINDICATOR, 46 }, -- Hero 1
+			{ CREATURE_LANDLORD,   200, CREATURE_BATTLE_GRIFFIN, 26, CREATURE_ZEALOT,     13 }, -- Hero 2
+			{ CREATURE_LONGBOWMAN,  67, CREATURE_BATTLE_GRIFFIN, 26, CREATURE_VINDICATOR, 46 }, -- Hero 3
+		},
+		wave3 = {
+			{ CREATURE_LONGBOWMAN,  95, CREATURE_BATTLE_GRIFFIN, 37, CREATURE_VINDICATOR, 66 }, -- Hero 1
+			{ CREATURE_LANDLORD,   200, CREATURE_BATTLE_GRIFFIN, 37, CREATURE_ZEALOT,     18 }, -- Hero 2
+			{ CREATURE_LONGBOWMAN,  95, CREATURE_BATTLE_GRIFFIN, 37, CREATURE_VINDICATOR, 66 }, -- Hero 3
+		},
+		wave4 = {
+			{ CREATURE_LONGBOWMAN, 151, CREATURE_BATTLE_GRIFFIN, 55, CREATURE_VINDICATOR, 106 }, -- Hero 1
+			{ CREATURE_LANDLORD,   300, CREATURE_BATTLE_GRIFFIN, 55, CREATURE_ZEALOT,      28 }, -- Hero 2
+			{ CREATURE_LONGBOWMAN, 151, CREATURE_BATTLE_GRIFFIN, 55, CREATURE_VINDICATOR, 106 }, -- Hero 3
+		},
+		wave5 = {
+			{ CREATURE_LANDLORD, 290 + 30*GetDifficulty(), CREATURE_LONGBOWMAN, 120 + 20*GetDifficulty(), CREATURE_VINDICATOR, 110 + 10*GetDifficulty(), CREATURE_BATTLE_GRIFFIN, 50 + 5*GetDifficulty(), CREATURE_CHAMPION, 7 + 1*GetDifficulty() },
+		},
+		wave6 = {
+			  { CREATURE_VINDICATOR, 140 + 15*GetDifficulty(), CREATURE_BATTLE_GRIFFIN,  50 + 5*GetDifficulty(), CREATURE_ZEALOT,  21 + 3*GetDifficulty(), CREATURE_CHAMPION, 14 + 2*GetDifficulty() },
+		},
+		wave7 = {
+			 { CREATURE_VINDICATOR, 175 + 20*GetDifficulty(), CREATURE_BATTLE_GRIFFIN,  63 + 9*GetDifficulty() , CREATURE_ZEALOT,  30 + 5*GetDifficulty(), CREATURE_CHAMPION,  21 + 3*GetDifficulty() },
+		},
 	},
 
 	sources = { { 86,  3, GROUND }, { 34,  7, GROUND }, { 19, 13, GROUND } },
 
 	sendWave = function()
 		local wave = math.mod(BATTLES.wave.id - 1, table.length(BATTLES.wave.size[GetDifficulty() + 1])) + 1;
-		if wave == 1 then
-			BATTLES.army_idx = 1;
+		if wave == 1 then	
 			BATTLES.army_multiplier = BATTLES.army_multiplier + 1;
 		end
+		local selected = {};
+
 		for i = 1, BATTLES.wave.size[GetDifficulty() + 1][wave] do
-			local hero = BATTLES.chooseHero();
+			local hero = BATTLES.chooseHero(selected);
 			if hero ~= nil then
-				local xp = GetExpToLevel( 1 + 3 * (BATTLES.wave.id - 1));
-				local roster = BATTLES.army[BATTLES.army_idx];
-				startThread(BATTLES.sendHero, hero, xp, roster, BATTLES.army_multiplier, BATTLES.sources[i]);
-				BATTLES.army_idx = BATTLES.army_idx + 1;
-				sleep( 30 ); -- wait for deployment before next hero is selected
+				local xp = GetExpToLevel(1 + 3 * (BATTLES.wave.id - 1));
+				local roster = BATTLES.army["wave"..wave][i];
+				print("Deploying wave ", wave, ", slot ", i, ": ", hero);
+				startThread(BATTLES.sendHero, hero, xp, roster,
+				BATTLES.army_multiplier, BATTLES.sources[i]);
+				sleep(12);  -- wait for deployment before next hero is selected
 			end
 		end
 		BATTLES.wave.id = BATTLES.wave.id + 1;
 	end,
 
-	chooseHero = function()
-		local loop_guard = 0;
-		while loop_guard < 20 do
-			local hero = BATTLES.heroes[math.random(1, table.length(BATTLES.heroes))];
-			if IsHeroAlive(hero) == nil then return hero; end
-			loop_guard = loop_guard + 1;
+	chooseHero = function(selected)
+		local available = {};
+
+		for i = 1, table.length(BATTLES.heroes) do
+			local hero = BATTLES.heroes[i];
+			if selected[hero] == nil and IsHeroAlive(hero) == nil then
+				available[table.length(available) + 1] = hero;
+			end
 		end
+
+		local count = table.length(available);
+		if count > 0 then
+			local hero = available[math.random(1, count)];
+			selected[hero] = 1;
+			return hero;
+		end
+
+		print("No reserve heroes available");
 	end,
 	
 	sendHero = function(hero, xp, roster, multiplier, source)
 		DeployReserveHero( hero, source[1], source[2], source[3] );
-		sleep( 20 ); -- Wait until hero deployment completes
+		sleep( 12 ); -- Wait until hero deployment completes
 		SetHeroRoleMode( hero, HERO_ROLE_MODE_HERMIT );
 		GiveExp( hero, xp);
 		pcall(BATTLES.setArmy, hero, roster, multiplier);
@@ -102,7 +128,7 @@ BATTLES = {
 		for i = 1, table.length(roster), 2 do
 			AddHeroCreatures( hero, roster[i], roster[i+1] * multiplier );
 		end
-		sleep(40);
+		sleep(15);
 		RemoveHeroCreatures( hero, CREATURE_LANDLORD, 1 );
 	end,
 }
