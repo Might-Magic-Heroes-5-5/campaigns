@@ -17,8 +17,8 @@ end
 
 startThread(H55_InitSetArtifacts);
 
+THORHRAL_ARMY_RATIO = { 0.75, 1.5, 2.25, 3 };
 REINFORCE_DWARVES = 10;
-ENEMY_TOWN_TOR_HALLR = "Tor_Hallr";
 POSSIBLE_PRICES = {{"Maps/Scenario/A1C2M4/MessageBox_WantToPayGold.txt", GOLD, 3000},
 				   {"Maps/Scenario/A1C2M4/MessageBox_WantToPayOre.txt", ORE, 25},
 				   {"Maps/Scenario/A1C2M4/MessageBox_WantToPayWood.txt", WOOD, 25},
@@ -56,11 +56,11 @@ assembledDwarves = 0;
 waitUntilAnswer = 1;
 
 function A1C2M4_SetEenmyHeroesArmy(koef)
-	AddObjectCreatures( ENEMY_TOWN_TOR_HALLR, CREATURE_LONGBOWMAN, 125 * koef );
-	AddObjectCreatures( ENEMY_TOWN_TOR_HALLR, CREATURE_VINDICATOR, 100 * koef );
-	AddObjectCreatures( ENEMY_TOWN_TOR_HALLR,     CREATURE_ZEALOT,  35 * koef );
-	AddObjectCreatures( ENEMY_TOWN_TOR_HALLR,   CREATURE_CHAMPION,  20 * koef );
-	AddObjectCreatures( ENEMY_TOWN_TOR_HALLR,     CREATURE_SERAPH,   6 * koef );
+	AddObjectCreatures( "Tor_Hallr", CREATURE_LONGBOWMAN, 125 * koef );
+	AddObjectCreatures( "Tor_Hallr", CREATURE_VINDICATOR, 100 * koef );
+	AddObjectCreatures( "Tor_Hallr",     CREATURE_ZEALOT,  35 * koef );
+	AddObjectCreatures( "Tor_Hallr",   CREATURE_CHAMPION,  20 * koef );
+	AddObjectCreatures( "Tor_Hallr",     CREATURE_SERAPH,   6 * koef );
 	GiveExp( "Brem", 1 + 80000 * math.pow(2,koef));
 	ChangeHeroStat("Brem",      STAT_ATTACK, 4 * koef);
 	ChangeHeroStat("Brem",     STAT_DEFENCE, 4 * koef);
@@ -110,7 +110,7 @@ function enableObjects()
 	EnableHeroAI("Duncan",nil);
 	EnableHeroAI("Brem",nil);
 	EnableHeroAI("Rolf",nil);
-	EnableAIHeroHiring(PLAYER_2,ENEMY_TOWN_TOR_HALLR,nil);
+	EnableAIHeroHiring(PLAYER_2,"Tor_Hallr",nil);
 	SetObjectEnabled("gnomig02",nil);
 	SetObjectEnabled("axe_thrower01",nil);
 	SetObjectEnabled("axe_thrower02",nil);
@@ -210,7 +210,6 @@ function MeetingWithDuncan(HeroName)
 		startThread(DuncanMustSurvive);
 	end
 end
-
 
 function wantToPay()
 	print("yes");
@@ -315,7 +314,6 @@ function pursuitWulfstan()
 	end
 end
 
--- ========== OBJECTIVES =================== --
 function WulfstanMustSurvive(HeroName)
 	if HeroName == "Wulfstan" then 
 		SetObjectiveState("wulfstan_must_survive",OBJECTIVE_FAILED);
@@ -327,7 +325,7 @@ end
 function DuncanMustSurvive()
 	print("Thread DuncanMustSurvive has been started...");
 	while IsHeroAlive("Duncan") == not nil do
-		sleep(5);
+		sleep(10);
 	end
 	print("Our hero Duncan is dead");
 	SetObjectiveState("duncan_must_survive",OBJECTIVE_FAILED);
@@ -337,7 +335,7 @@ end
 
 function CaptureTorHallr(OldOwner,NewOwner,HeroName)
 	if NewOwner == PLAYER_1 then 
-		Trigger(OBJECT_CAPTURE_TRIGGER, ENEMY_TOWN_TOR_HALLR, nil);
+		Trigger(OBJECT_CAPTURE_TRIGGER, "Tor_Hallr", nil);
 		SaveHeroAllSetArtifactsEquipped( "Wulfstan", "A1C2M4" );
 		sleep(10);
 		SaveHeroAllSetArtifactsEquipped( "Duncan", "A1C2M4" );
@@ -398,15 +396,15 @@ Trigger(OBJECT_TOUCH_TRIGGER,"magma_dragon","GnomigRequest");
 
 -- OBJECTIVES
 Trigger(PLAYER_REMOVE_HERO_TRIGGER , PLAYER_1, "WulfstanMustSurvive");
-Trigger(OBJECT_CAPTURE_TRIGGER, ENEMY_TOWN_TOR_HALLR, "CaptureTorHallr");
+Trigger(OBJECT_CAPTURE_TRIGGER, "Tor_Hallr", "CaptureTorHallr");
 print("All triggers and functions run");
 
 reinforce_day = 8;
 function reinforceRutger() 
-	local diff = GetDifficulty() + 1;
+	local diff = THORHRAL_ARMY_RATIO[GetDifficulty() + 1];
 	while 1 do
 		if reinforce_day <= GetDate(ABSOLUTE_DAY) then
-			AddHeroCreatures( "Brem", 	  CREATURE_SERAPH,  1 * diff );
+			AddHeroCreatures( "Brem", 	  CREATURE_SERAPH,  0.5 + 1 * diff );
 			AddHeroCreatures( "Brem", 	CREATURE_CHAMPION,  2 * diff );
 			AddHeroCreatures( "Brem", 	  CREATURE_ZEALOT,  4 * diff );
 			AddHeroCreatures( "Brem", CREATURE_VINDICATOR, 10 * diff );
