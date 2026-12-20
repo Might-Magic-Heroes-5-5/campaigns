@@ -737,7 +737,9 @@ The name-to-ID mappings for all in-game objects can be found in the `types.xml` 
 ### A1C2M5 - Wulfstan: Laszlo
 - fix: Duncan artifacts from previous mission were not loaded
 - fix: Dwarven Treasury could not be entered/attacked.
+- change: Imporved Prison hero Brand stats and army
 - change: Laszlo is now is now more challenging on higher difficulty levels and will agressively attack the player as intended
+- change: Visiting Library and Treasury no longer trigger Laszlo invasion. Only defeating the garrison will do.
 - change: Starting bonus choices:
 	- replaced artifact bonus Phoenix Feather Cape with Magic Box of the Dragon Breeder
 	- replaced spell bonus Resurrection with artifact bonus Holy Griffin Ring

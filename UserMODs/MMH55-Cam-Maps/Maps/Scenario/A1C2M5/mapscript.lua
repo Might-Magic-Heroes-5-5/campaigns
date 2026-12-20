@@ -134,27 +134,11 @@ startThread(RH_Respawn);
 
 --###################################### END #########################################################
 --===================================== MAIN SCRIPT BODY =============================================
-function diffsetup()
-	for creatureID = 1, CREATURES_COUNT-1 do 
-		CreatureSetUp = GetHeroCreatures("Laszlo", creatureID);
-		if GetHeroCreatures("Laszlo", creatureID) > 2 then
-			RemoveHeroCreatures("Laszlo", creatureID, CreatureSetUp);
-			AddHeroCreatures("Laszlo", creatureID, CreatureSetUp * diff);
-			ChangeHeroStat("Laszlo", 	   STAT_ATTACK, 4 * diff);
-			ChangeHeroStat("Laszlo", 	  STAT_DEFENCE, 4 * diff);
-			ChangeHeroStat("Laszlo", STAT_SPELL_POWER, 2 * diff);
-			ChangeHeroStat("Laszlo", 	STAT_KNOWLEDGE, 2 * diff);
-			ChangeHeroStat("Laszlo",  STAT_EXPERIENCE, 260000 * diff);
-		end
-	end
-end
-
 function portal()
 	ShowFlyingSign("/Maps/Scenario/A1C2M5/portal.txt", "portal", 1, 5);
 end
 
 ---------Main Objective 1----------
-
 function objective1()
 	if GetObjectiveState("obj1") == OBJECTIVE_ACTIVE then
 		if GetObjectOwner("stug_dutchy") == PLAYER_1 then
@@ -165,7 +149,6 @@ function objective1()
 end
 
 ---------Main Objective 2----------
-
 function objective2()
 	if IsHeroAlive("Laszlo") == nil and GetObjectiveState("obj2") == OBJECTIVE_ACTIVE then
 		StartDialogScene("/DialogScenes/A1C2/M5/S1/DialogScene.xdb#xpointer(/DialogScene)", "d_scene", "autosave");
@@ -179,7 +162,6 @@ function d_scene()
 end
 
 ---------Main Objective 4----------
-
 function objective4()
 	while 1 do
 		if IsHeroAlive("Wulfstan") == nil or IsHeroAlive("Duncan") == nil then
@@ -193,7 +175,6 @@ function objective4()
 end
 
 -----------------Win------------------
-
 function win_check()
 	while 1 do
 		if GetObjectiveState("obj1") == OBJECTIVE_COMPLETED and GetObjectiveState("obj2") == OBJECTIVE_COMPLETED then
@@ -208,19 +189,11 @@ function win_check()
 end
 
 ------Laszlo Activation------
-
 function laszlo_ai_enabled(hero)
 	print("######### enable Laszlo");
 	H55c_AIAddHero( "Laszlo" );
-	local gain = 1 + GetDifficulty() + 0.25 * GetDate(MONTH);
+	local gain = 1 + 0.85 * GetDifficulty()+ 0.25 * GetDate(MONTH);
 	H55c_updateArmy( "Laszlo", gain, H55c_CREATURES.HAVEN );
-	if IsObjectExists("dummy") then
-		RemoveObject("dummy");
-	end
-	if IsObjectExists("laszlo_trigger") then
-		Trigger(OBJECT_TOUCH_TRIGGER, "laszlo_trigger", nil);
-	end
-	Trigger(OBJECT_TOUCH_TRIGGER,  "library", nil);
 	Trigger(OBJECT_TOUCH_TRIGGER, "garrison", nil);
 end
 
@@ -240,9 +213,7 @@ SetObjectiveState("obj2", OBJECTIVE_ACTIVE);
 SetObjectiveState("obj4", OBJECTIVE_ACTIVE);
 Trigger (OBJECT_CAPTURE_TRIGGER, "stug_dutchy", "objective1");
 Trigger (PLAYER_REMOVE_HERO_TRIGGER, PLAYER_2, "objective2");
-Trigger (OBJECT_TOUCH_TRIGGER, "library", "laszlo_ai_enabled");
 Trigger (OBJECT_TOUCH_TRIGGER, "garrison", "laszlo_ai_enabled");
-Trigger (OBJECT_TOUCH_TRIGGER, "laszlo_trigger", "laszlo_ai_enabled");
 H55_NewDayTrigger = 1;
 startThread (objective4);
 startThread (win_check);
