@@ -32,7 +32,7 @@ CINEMATICS = {
 OBJECTIVES = {
 	state = {
 		  defeatFalcon = { "Prim1", 1 },	-- defeat FalconEmpire
-		  isAlive	   = { "Prim2", 0 },	-- Jezbeth must survive
+		  isAlive	   = { "Prim2", 1 },	-- Jezbeth must survive
 		  eventManager = { 	   "_", 1 },	-- Resurrect Maeve
 	},
 
