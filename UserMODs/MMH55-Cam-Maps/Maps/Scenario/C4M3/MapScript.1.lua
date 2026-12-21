@@ -376,7 +376,7 @@ OBJECTIVES = {
     
 			if GetObjectiveState( 'prim1') == OBJECTIVE_COMPLETED then
 				SaveHeroAllSetArtifactsEquipped(  "Raelag", "C4M3" );
-				--SaveHeroAllSetArtifactsEquipped( "Kelodin", "C4M3" );
+				SaveHeroAllSetArtifactsEquipped( "Kelodin", "C4M3" );
 				sleep(40);
 				Save("quicksave");
 				CINEMATICS.outro();
