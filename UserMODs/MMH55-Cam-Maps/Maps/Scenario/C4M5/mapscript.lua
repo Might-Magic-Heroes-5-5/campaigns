@@ -48,6 +48,7 @@ local extra = GetDifficulty() + 1
 GiveExp("Jazaz", 200000);
 GiveExp("Efion", 200000);
 if extra > 1 then
+	-- Extra skills, units and stats for inferno heroes
 	for i, hero in blue_player_heroes do  -- Marbas, Deleb, Grawl, Nebiros, Alastor
 	  ChangeHeroStat(hero, STAT_ATTACK, GetDifficulty() * 5);
 	  ChangeHeroStat(hero, STAT_DEFENCE, GetDifficulty() * 5);
@@ -295,8 +296,8 @@ if extra > 2 then
 	GiveHeroSkill("Efion", DEMON_FEAT_CRITICAL_GATING);
 	GiveHeroSkill("Efion", SKILL_LEARNING);
 	GiveHeroSkill("Efion", PERK_INTELLIGENCE);
-	end
-	if extra > 3 then
+end
+if extra > 3 then
 	-- Marbas
 	GiveExp("Marder", 1550000);
 	GiveHeroSkill("Marder", HERO_SKILL_RUNIC_MACHINES);
@@ -441,20 +442,16 @@ function PrepareVeyerCombat()
 	AddHeroCreatures( "Veyer", CREATURE_IMP, 499);
     AddHeroCreatures( "Veyer",	  CREATURE_CERBERI, 400);
     AddHeroCreatures( "Veyer", CREATURE_FRIGHTFUL_NIGHTMARE, 100);
-    AddHeroCreatures( "Veyer",	CREATURE_ARCHDEVIL,  25);
+    AddHeroCreatures( "Veyer",	CREATURE_ARCHDEVIL,  20);
     AddHeroCreatures( "Veyer", CREATURE_FIRE_ELEMENTAL, 100);
-	ChangeHeroStat( "Veyer", STAT_ATTACK, koef * 5 );
-    ChangeHeroStat( "Veyer",     STAT_DEFENCE, koef * 5 );
-    ChangeHeroStat( "Veyer", STAT_SPELL_POWER, koef * 5 );
-    ChangeHeroStat( "Veyer", STAT_KNOWLEDGE, koef * 5 );
-    sleep(7);
+    sleep(3);
     ChangeHeroStat( "Veyer", STAT_MANA_POINTS, 500);
-	sleep(7);
-	GiveArtifact("Veyer", 9); -- Shield of Crystal Ice = +40% fire protection  
-	GiveArtifact("Veyer", 43); -- Dragon Flame Tongue = +40% cold protection 
-	GiveArtifact("Veyer",20) -- Ring of Lightning Protection = +40% lightning protection
-	GiveArtifact("Veyer", 62); -- Cloak of Sylanna = +40% earth protection
+	sleep(3);	
 	if koef > 1 then
+		ChangeHeroStat( "Veyer", STAT_ATTACK, GetDifficulty() * 5 );
+		ChangeHeroStat( "Veyer",     STAT_DEFENCE, GetDifficulty() * 5 );
+		ChangeHeroStat( "Veyer", STAT_SPELL_POWER, GetDifficulty() * 5 );
+		ChangeHeroStat( "Veyer", STAT_KNOWLEDGE, GetDifficulty() * 5 );		
 		GiveHeroSkill( "Veyer", NECROMANCER_FEAT_LAST_AID );
 		GiveHeroSkill( "Veyer", PERK_INTELLIGENCE );
 		GiveHeroSkill( "Veyer", WIZARD_FEAT_WILDFIRE );
@@ -466,15 +463,20 @@ function PrepareVeyerCombat()
 		GiveHeroSkill( "Veyer", HERO_SKILL_SHATTER_DESTRUCTIVE_MAGIC );
 		GiveHeroSkill( "Veyer", PERK_RESISTANCE );
 		AddHeroCreatures( "Veyer", CREATURE_IMP, 300 );
-		AddHeroCreatures( "Veyer", CREATURE_CERBERI, 250 );
+		AddHeroCreatures( "Veyer", CREATURE_CERBERI, 150 );
 		AddHeroCreatures( "Veyer", CREATURE_FRIGHTFUL_NIGHTMARE, 50);
-		AddHeroCreatures( "Veyer", CREATURE_ARCHDEVIL,  20 );
+		AddHeroCreatures( "Veyer", CREATURE_ARCHDEVIL,  10 );
 		AddHeroCreatures( "Veyer", CREATURE_FIRE_ELEMENTAL, 100);
 		sleep(7);
 		ChangeHeroStat( "Veyer", STAT_MANA_POINTS, 500);
 		sleep(7);
 	end
 	if koef > 2 then
+		GiveArtifact("Veyer", 9); -- Shield of Crystal Ice = +40% fire protection  
+		GiveArtifact("Veyer", 43); -- Dragon Flame Tongue = +40% cold protection 
+		GiveArtifact("Veyer",20) -- Ring of Lightning Protection = +40% lightning protection
+		GiveArtifact("Veyer", 62); -- Cloak of Sylanna = +40% earth protection	
+		GiveArtifact("Veyer", 25); -- Golden Horseshoe = +3 luck				
 		GiveHeroSkill( "Veyer", WIZARD_FEAT_MAGIC_CUSHION); -- protection from shatter dark magic
 		GiveHeroSkill( "Veyer", KNIGHT_FEAT_ANCIENT_SMITHY );
 		GiveHeroSkill( "Veyer", HERO_SKILL_RUNIC_MACHINES );
@@ -484,8 +486,7 @@ function PrepareVeyerCombat()
 		GiveHeroSkill( "Veyer", HERO_SKILL_SHATTER_DARK_MAGIC );
 		GiveHeroSkill( "Veyer", HERO_SKILL_SHATTER_DESTRUCTIVE_MAGIC );	
 		GiveHeroSkill( "Veyer", DEMON_FEAT_GATING_MASTERY );	
-		GiveHeroSkill( "Veyer", DEMON_FEAT_QUICK_GATING );	
-		GiveArtifact("Veyer", 25); -- Golden Horseshoe = +3 luck				
+		GiveHeroSkill( "Veyer", DEMON_FEAT_QUICK_GATING );
 		AddHeroCreatures( "Veyer", CREATURE_IMP, 200 );
 		AddHeroCreatures( "Veyer", CREATURE_CERBERI, 200 );
 		AddHeroCreatures( "Veyer", CREATURE_FRIGHTFUL_NIGHTMARE, 50);
@@ -506,7 +507,7 @@ function PrepareVeyerCombat()
 		GiveHeroSkill( "Veyer", HERO_SKILL_DWARVEN_LUCK);
 		GiveHeroSkill( "Veyer", KNIGHT_FEAT_TRIPLE_BALLISTA);				
 		AddHeroCreatures( "Veyer", CREATURE_IMP, 100 );
-		AddHeroCreatures( "Veyer", CREATURE_CERBERI, 150 );
+		AddHeroCreatures( "Veyer", CREATURE_CERBERI, 250 );
 		AddHeroCreatures( "Veyer", CREATURE_FRIGHTFUL_NIGHTMARE, 40);
 		AddHeroCreatures( "Veyer", CREATURE_ARCHDEVIL, 15 );
 		AddHeroCreatures( "Veyer", CREATURE_FIRE_ELEMENTAL, 50);
