@@ -296,6 +296,7 @@ OBJECTIVES = {
 				SetRegionBlocked( "fighting"..a, 1, b );
 			end
 		end
+		SetPlayerHeroesCountNotForHire( AI_PLAYER, 2 );
 		CINEMATICS.intro();
 		startThread(DIFFICULTY[GetDifficulty()]);
 		Trigger(OBJECT_TOUCH_TRIGGER, "hut", "StartSeerQuest");
